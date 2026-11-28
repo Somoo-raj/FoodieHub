@@ -116,3 +116,25 @@ code {
   color: red;
   font-weight: bold;
 }
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app > footer {
+  margin-top: auto;
+}

@@ -8,11 +8,12 @@ import Checkout from "./Pages/CheckOut";
 import OrderDetails from "./Pages/OrderDetails";
 import Admin from "./Pages/Admin";
 import MenuManagenent from "./Pages/MenuManagenent";
+import Footer from "./components/Footer";
 
 function App() {
 
   return (
-    <>
+    <div className="app">
       <Navbar />
       {/* Routes */}
       <Routes>
@@ -25,7 +26,8 @@ function App() {
         <Route path="/admin" element={<Admin />} />
         <Route path="/menu-management" element={<MenuManagenent />} />
       </Routes>
-    </>
+      <Footer />
+    </div>
   )
 }
 
