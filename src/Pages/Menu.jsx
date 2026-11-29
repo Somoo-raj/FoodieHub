@@ -36,7 +36,11 @@ function Menu() {
             </div>
 
             <div className="menu-foods">
-                {filteredFood.map((food) => (<FoodCard key={food.id} food={food} />))}
+                {filteredFood.length === 0 ? (
+                    <p>No food found. Try another search!</p>
+                ) : (
+                    filteredFood.map((food) => (<FoodCard key={food.id} food={food} />))
+                )}
             </div>
         </div>
     )
