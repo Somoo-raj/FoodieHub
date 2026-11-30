@@ -24,26 +24,32 @@ function Admin() {
 
             <div className="admin-summary">
                 <div className="summary-card">
+                    <span>🍽️</span>
                     <h3>Total Orders</h3>
                     <h2>{totalOrders}</h2>
                 </div>
                 <div className="summary-card">
+                    <span>📍</span>
                     <h3>Placed</h3>
                     <h2>{placedOrders}</h2>
                 </div>
                 <div className="summary-card">
+                    <span>👩‍🍳</span>
                     <h3>Preparing</h3>
                     <h2>{preparingOrders}</h2>
                 </div>
                 <div className="summary-card">
+                    <span>🚚</span>
                     <h3>Delivered</h3>
                     <h2>{deliveredOrders}</h2>
                 </div>
                 <div className="summary-card">
+                    <span>❌</span>
                     <h3>Cancel Orders</h3>
                     <h2>{cancelledOrders}</h2>
                 </div>
                 <div className="summary-card">
+                    <span>₹</span>
                     <h3>Total Revenue</h3>
                     <h2>{totalRevenue}</h2>
                 </div>
