@@ -143,14 +143,27 @@
   transform: translateY(-2px);
 }
 
+.admin-order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 15px 0;
+}
+
 .admin-order-item {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 30px;
-  margin-top: 12px;
+  gap: 15px;
   padding: 10px;
   background: #292929;
   border-radius: 10px;
+}
+
+.admin-order-item > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .admin-order-item img {
@@ -161,10 +174,8 @@
   flex-shrink: 0;
 }
 
-.admin-order-item span {
-  color: white;
-  font: 15px;
-  font-weight: 600;
+.admin-order-item p {
+  margin: 0;
 }
 
 @media (max-width: 600px) {

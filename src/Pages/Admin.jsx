@@ -75,14 +75,18 @@ function Admin() {
                             <p>Total : ₹ {order.total}</p>
                             <p>Status : {order.status}</p>
 
+                            <div className="admin-order-items">
+                                {order.items?.map((item) => (
+                                    <div key={item.id} className="admin-order-item">
+                                        <img src={item.image} alt={item.name} />
+                                        <div>
+                                            <p>{item.name}</p>
+                                            <p>Quantity : {item.quantity}</p>
+                                        </div>
+                                    </div>
+                                ))}
 
-                            {order.items?.map((item) => (
-                                <div key={item.id} className="admin-order-item">
-                                    <img src={item.image} alt={item.name} width="65" />
-
-                                    <span>{item.name}</span>
-                                </div>
-                            ))}
+                            </div>
 
                         </div>
                     ))
@@ -102,13 +106,19 @@ function Admin() {
                         <p>Total : ₹ {order.total}</p>
                         <p>Status : {order.status || "Placed"}</p>
 
-                        {order.items?.map((item) => (
-                            <div key={item.id} className="admin-order-item">
-                                <img src={item.image} alt={item.name} width="65" />
 
-                                <span>{item.name}</span>
-                            </div>
-                        ))}
+                        <div className="admin-order-items">
+                            {order.items?.map((item) => (
+                                <div key={item.id} className="admin-order-item">
+                                    <img src={item.image} alt={item.name} />
+                                    <div>
+                                        <p>{item.name}</p>
+                                        <p>Quantity : {item.quantity}</p>
+                                    </div>
+                                </div>
+                            ))}
+
+                        </div>
 
                         {order.status === "Cancelled" ? (
                             <p>Order Cancelled</p>

@@ -79,6 +79,41 @@
   transform: translateY(-2px);
 }
 
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.order-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  background: #292929;
+  border-radius: 10px;
+}
+
+.order-item > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.order-item img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.order-item p {
+  margin: 0;
+}
+
 @media (max-width: 600px) {
   .order-page {
     padding: 12px;

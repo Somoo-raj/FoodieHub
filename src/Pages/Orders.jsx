@@ -40,6 +40,19 @@ function Orders() {
 
                         <h3>Total : ₹ {order.total}</h3>
                         <p>Status : {order.status || "Placed"}</p>
+
+                        <div className="order-items">
+                            {order.items.map((item) => (
+                                <div className="order-item" key={item.id}>
+                                    <img src={item.image} alt={item.name} />
+                                    <div>
+                                        <p>{item.name}</p>
+                                        <p>Quantity : {item.quantity}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
                         <Link to={`/order/${order.id}`}>
                             View Details
                         </Link>
