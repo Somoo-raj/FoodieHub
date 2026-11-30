@@ -121,7 +121,9 @@ function Admin() {
                         </div>
 
                         {order.status === "Cancelled" ? (
-                            <p>Order Cancelled</p>
+                            <p className="order-cancelled">Order Cancelled</p>
+                        ) : order.status === "Delivered" ? (
+                            <p className="order-deliverd">Delivered Successfully ✓</p>
                         ) : (
                             <select value={order.status || "Placed"} onChange={(e) => {
                                 const newStatus = e.target.value;
