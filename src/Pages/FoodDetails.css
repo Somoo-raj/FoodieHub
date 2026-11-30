@@ -1,0 +1,99 @@
+.food-details {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  background: #1e1e1e;
+  border-radius: 15px;
+  color: white;
+}
+
+.food-details h1 {
+  flex: 0 0 100%;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.food-details-image img {
+  width: 350px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.food-details-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.food-details-info h2 {
+  font-size: 28px;
+  color: #ff8a32;
+}
+
+.food-details-info p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.food-price {
+  font-size: 24px !important;
+  font-weight: bold;
+  color: #ff8a32;
+}
+
+.add-cart-btn {
+  background: #ff8a32;
+  color: white;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-cart-btn:hover {
+  background: #e66b16;
+  transform: translateY(-2px);
+}
+
+.back-menu-btn {
+  background: transparent;
+  color: #ff8a32;
+  border: 2px solid #ff8a32;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.back-menu-btn:hover {
+  background: #ff8a32;
+  color: wheat;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .food-details {
+    flex-direction: column;
+    margin: 20px 12px;
+    padding: 15px;
+  }
+
+  .food-details-image img {
+    width: 100%;
+    height: 230px;
+  }
+
+  .food-details-info {
+    width: 100%;
+  }
+}
