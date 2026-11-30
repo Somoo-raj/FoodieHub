@@ -43,6 +43,10 @@ function FoodDetails() {
                     <button onClick={() => setQuantity((prev) => prev + 1)}>+</button>
                 </div>
 
+                <p className="total-price">
+                    Total : ₹ {selectedFood.price * quantity}
+                </p>
+
                 <button onClick={handleAddCart} className="add-cart-btn">Add to Cart</button>
                 <button onClick={() => navigate("/menu")} className="back-menu-btn">Back to Menu</button>
             </div>

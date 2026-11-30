@@ -69,7 +69,7 @@
   justify-content: center;
   align-items: center;
   gap: 10px;
-  margin: 10px 0;
+  margin: 5px 0;
 }
 
 .quantity-selector button {
@@ -93,6 +93,13 @@
   font-size: 20px;
   font-weight: bold;
   color: white;
+}
+
+.total-price {
+  font-size: 22px !important;
+  font-weight: bold;
+  color: #ff8a32;
+  margin: 5px 0;
 }
 
 .back-menu-btn {
