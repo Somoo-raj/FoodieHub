@@ -6,11 +6,13 @@ import "./FoodDetails.css";
 
 function FoodDetails() {
     const { id } = useParams();
-    const { setCart } = useContext(CartContext);
+    const { setCart, menuFoods } = useContext(CartContext);
     const navigate = useNavigate();
     const [quantity, setQuantity] = useState(1);
 
-    const selectedFood = foodsData.find((food) => food.id === Number(id));
+    const allFoods = [...foodsData, ...menuFoods];
+
+    const selectedFood = allFoods.find((food) => food.id === Number(id));
 
     const handleAddCart = () => {
         setCart((prevCart) => {
@@ -37,18 +39,26 @@ function FoodDetails() {
                 <p className="food-price">₹ {selectedFood.price}</p>
                 <p>{selectedFood.description}</p>
 
-                <div className="quantity-selector">
-                    <button onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}>-</button>
-                    <span>{quantity}</span>
-                    <button onClick={() => setQuantity((prev) => prev + 1)}>+</button>
-                </div>
+                {selectedFood.isAvailable === false ? (
+                    <p className="unavailable-text">Currently Unavailable</p>
+                ) : (
+                    <>
+                        <div className="quantity-selector">
+                            <button onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}>-</button>
+                            <span>{quantity}</span>
+                            <button onClick={() => setQuantity((prev) => prev + 1)}>+</button>
+                        </div>
 
-                <p className="total-price">
-                    Total : ₹ {selectedFood.price * quantity}
-                </p>
+                        <p className="total-price">
+                            Total : ₹ {selectedFood.price * quantity}
+                        </p>
 
-                <button onClick={handleAddCart} className="add-cart-btn">Add to Cart</button>
+                        <button onClick={handleAddCart} className="add-cart-btn">Add to Cart</button>
+                    </>
+                )}
+
                 <button onClick={() => navigate("/menu")} className="back-menu-btn">Back to Menu</button>
+
             </div>
         </div>
     )
