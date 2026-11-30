@@ -17,6 +17,23 @@
   margin-bottom: 25px;
 }
 
+.menu-container button {
+  background: #ff6b35;
+  border: 1px solid #444;
+  color: white;
+  font-size: 14px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu-container button:hover {
+  background: #e66d00;
+  transform: translateY(-2px);
+}
+
 .menu-container input {
   width: 100%;
   max-width: 450px;

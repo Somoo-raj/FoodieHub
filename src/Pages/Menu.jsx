@@ -29,6 +29,10 @@ function Menu() {
                 placeholder="Search Food..."
             />
 
+            {searchFood !== "" && (
+                <button onClick={() => setSearchFood("")}>Clear Search</button>
+            )}
+
             <div className="menu-categories">
                 {categories.map((item) => (
                     <button key={item} onClick={() => setCategory(item)} className={category === item ? "active" : ""}>{item}</button>
