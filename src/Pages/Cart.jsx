@@ -21,7 +21,12 @@ function Cart() {
 
     return (
         <div className="cart-page">
-            {cart.length === 0 ? (<h2>Your cart is empty</h2>) : (<h2>Your Cart</h2>)}
+            {cart.length === 0 ? (
+                <div className="empty-cart-navigation">
+                    <h2>Your Cart is Hungry! 🍔</h2>
+                    <button onClick={() => navigate("/menu")}>Explore Menu</button>
+                </div>
+            ) : (<h2>Your Cart</h2>)}
 
             {cart.map((food, index) => (
                 <div key={food.id} className="cart-item">

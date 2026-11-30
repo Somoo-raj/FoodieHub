@@ -11,6 +11,23 @@
   margin-bottom: 30px;
 }
 
+.empty-cart-navigation button {
+  background: #ff6b35;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  padding: 10px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.empty-cart-navigation button:hover {
+  background: #e65320;
+  transform: translateY(-2px);
+}
+
 .cart-item {
   display: flex;
   align-items: center;
@@ -34,6 +51,7 @@
 
 .cart-item button:hover {
   background: #e65320;
+  transform: translateY(-2px);
 }
 
 .cart-item img {
