@@ -74,6 +74,16 @@ function Admin() {
                             <p>Customer : {order.customer.name}</p>
                             <p>Total : ₹ {order.total}</p>
                             <p>Status : {order.status}</p>
+
+
+                            {order.items?.map((item) => (
+                                <div key={item.id} className="admin-order-item">
+                                    <img src={item.image} alt={item.name} width="65" />
+
+                                    <span>{item.name}</span>
+                                </div>
+                            ))}
+
                         </div>
                     ))
                 )}
@@ -90,7 +100,15 @@ function Admin() {
                         <p>Customer : {order.customer.name}</p>
                         <p>Phone : {order.customer.phone}</p>
                         <p>Total : ₹ {order.total}</p>
-                        <p>Status : {order.status || "{Placed"}</p>
+                        <p>Status : {order.status || "Placed"}</p>
+
+                        {order.items?.map((item) => (
+                            <div key={item.id} className="admin-order-item">
+                                <img src={item.image} alt={item.name} width="65" />
+
+                                <span>{item.name}</span>
+                            </div>
+                        ))}
 
                         {order.status === "Cancelled" ? (
                             <p>Order Cancelled</p>
