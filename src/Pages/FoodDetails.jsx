@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { CartContext } from "../context/CartContext";
 import foodsData from "../data/foods";
 import FoodCard from "../components/FoodCard";
@@ -13,6 +13,10 @@ function FoodDetails() {
     const navigate = useNavigate();
 
     const [quantity, setQuantity] = useState(1);
+
+    useEffect(() => {
+        setQuantity(1);
+    }, [id]);
 
     const allFoods = [...foodsData, ...menuFoods];
 

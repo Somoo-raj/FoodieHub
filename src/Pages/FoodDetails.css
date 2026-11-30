@@ -133,10 +133,12 @@
 }
 
 .similar-foods-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 250px));
+  display: flex;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 20px;
+  width: 100%;
 }
 
 @media (max-width: 600px) {
