@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { CartContext } from "../context/CartContext";
 import foodsData from "../data/foods";
 import "./FoodDetails.css";
@@ -8,6 +8,7 @@ function FoodDetails() {
     const { id } = useParams();
     const { setCart } = useContext(CartContext);
     const navigate = useNavigate();
+    const [quantity, setQuantity] = useState(1);
 
     const selectedFood = foodsData.find((food) => food.id === Number(id));
 
@@ -16,10 +17,10 @@ function FoodDetails() {
             const existingFood = prevCart.find((item) => item.id === selectedFood.id);
 
             if (existingFood) {
-                return prevCart.map((item) => item.id === selectedFood.id ? { ...item, quantity: item.quantity + 1 } : item);
+                return prevCart.map((item) => item.id === selectedFood.id ? { ...item, quantity: item.quantity + quantity } : item);
             }
 
-            return [...prevCart, { ...selectedFood, quantity: 1 }];
+            return [...prevCart, { ...selectedFood, quantity }];
         });
     }
 
@@ -35,6 +36,13 @@ function FoodDetails() {
                 <h2>{selectedFood.name}</h2>
                 <p className="food-price">₹ {selectedFood.price}</p>
                 <p>{selectedFood.description}</p>
+
+                <div className="quantity-selector">
+                    <button onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}>-</button>
+                    <span>{quantity}</span>
+                    <button onClick={() => setQuantity((prev) => prev + 1)}>+</button>
+                </div>
+
                 <button onClick={handleAddCart} className="add-cart-btn">Add to Cart</button>
                 <button onClick={() => navigate("/menu")} className="back-menu-btn">Back to Menu</button>
             </div>

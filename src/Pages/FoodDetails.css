@@ -64,6 +64,37 @@
   transform: translateY(-2px);
 }
 
+.quantity-selector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.quantity-selector button {
+  width: 30px;
+  height: 30px;
+  background: #ff8a32;
+  color: #ffffff;
+  opacity: 1;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.quantity-selector button:hover {
+  background: #e66b16;
+}
+
+.quantity-selector span {
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+}
+
 .back-menu-btn {
   background: transparent;
   color: #ff8a32;
