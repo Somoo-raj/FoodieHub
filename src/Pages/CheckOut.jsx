@@ -56,6 +56,7 @@ function Checkout() {
                 customer: submittedData,
                 deliveryType: deliveryType,
                 paymentMethod: paymentMethod,
+                selectedUPIApp: paymentMethod === "UPI" ? selectedUPIApp : "",
                 items: cart,
                 total: totalPrice,
                 date: new Date().toLocaleString(),
@@ -230,17 +231,24 @@ function Checkout() {
                     </div>
 
                     {showUPIApps && (
-                        <div className="upi-apps">
-                            <h2>Select UPI App</h2>
+                        <>
+                            <div className="upi-apps">
+                                <h2>Select UPI App</h2>
 
-                            <button type="button" className={selectedUPIApp === "PhonePe" ? "upi-active" : ""} onClick={() => setSelectedUPIApp("PhonePe")}>PhonePe</button>
+                                <button type="button" className={selectedUPIApp === "PhonePe" ? "upi-active" : ""} onClick={() => setSelectedUPIApp("PhonePe")}>PhonePe</button>
 
-                            <button type="button" className={selectedUPIApp === "Google Pay" ? "upi-active" : ""} onClick={() => setSelectedUPIApp("Google Pay")}>Google Pay</button>
+                                <button type="button" className={selectedUPIApp === "Google Pay" ? "upi-active" : ""} onClick={() => setSelectedUPIApp("Google Pay")}>Google Pay</button>
 
-                            <button type="button" className={selectedUPIApp === "Paytm" ? "upi-active" : ""} onClick={() => setSelectedUPIApp("Paytm")}>Paytm</button>
+                                <button type="button" className={selectedUPIApp === "Paytm" ? "upi-active" : ""} onClick={() => setSelectedUPIApp("Paytm")}>Paytm</button>
 
-                            <button type="button" className={selectedUPIApp === "Other UPI" ? "upi-active" : ""} onClick={() => setSelectedUPIApp("Other UPI")}>Other UPI</button>
-                        </div>
+                                <button type="button" className={selectedUPIApp === "Other UPI" ? "upi-active" : ""} onClick={() => setSelectedUPIApp("Other UPI")}>Other UPI</button>
+                            </div>
+
+                            {selectedUPIApp && (
+                                <button type="button" className="pay-now-btn" onClick={handlePlaceOrder}>Pay Now</button>
+                            )}
+
+                        </>
                     )}
 
                 </>
@@ -331,7 +339,9 @@ function Checkout() {
                     ))}
 
                     <h3 className="summary-total">Total : ₹ {totalPrice}</h3>
-                    <button className="place-order-btn" onClick={handlePlaceOrder}>Place Order</button>
+                    {paymentMethod !== "UPI" && (
+                        <button className="place-order-btn" onClick={handlePayment}>Place Order</button>
+                    )}
                 </div>
             )}
 

@@ -42,6 +42,9 @@ function OrderDetails() {
             <p>Phone : {order.customer.phone}</p>
             <p>Delivery : {order.deliveryType === "delivery" ? "Home Delivery" : "Self Pickup"}</p>
             <p>Payment Method : {order.paymentMethod || "N/A"}</p>
+            {order.paymentMethod === "UPI" && (
+                <p>UPI App : {order.selectedUPIApp || "N/A"}</p>
+            )}
 
             {order.deliveryType === "delivery" && (
                 <>

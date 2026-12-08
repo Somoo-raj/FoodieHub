@@ -148,6 +148,46 @@
   box-shadow: 0 0 12px rgba(255, 107, 53, 0.25);
 }
 
+.upi-apps > button:last-child {
+  margin-bottom: 10px;
+}
+
+.upi-apps button {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.upi-apps button:hover {
+  transform: translateY(-2px);
+}
+
+.pay-now-btn {
+  display: block;
+  width: 100%;
+  max-width: 550px;
+  margin: 20px auto;
+  padding: 15px;
+  background: linear-gradient(135 deg, #ff6b35, #ff8a32);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.25);
+}
+
+.pay-now-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(255, 107, 53, 0.45);
+  background: linear-gradient(135 deg, #ff8a32, #ff6b35);
+}
+
+.pay-now-btn:active {
+  transform: scale(0.98);
+}
+
 .customer-details {
   max-width: 550px;
   width: 100%;
