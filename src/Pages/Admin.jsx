@@ -119,6 +119,7 @@ function Admin() {
                         <p>Phone : {order.customer.phone}</p>
                         <p>Total : ₹ {order.total}</p>
                         <p>Status : {order.status || "Placed"}</p>
+                        <p>Payment Method : {order.paymentMethode}</p>
 
 
                         <div className="admin-order-items">

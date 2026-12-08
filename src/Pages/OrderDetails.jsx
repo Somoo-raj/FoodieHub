@@ -6,19 +6,20 @@ import "./OrderDetails.css";
 
 function OrderDetails() {
     const { id } = useParams();
+
     const { orders, setOrders } = useContext(CartContext);
+
     const navigate = useNavigate();
 
     const order = orders.find((item) => item.id === Number(id));
 
     const statusSteps = ["Placed", "Preparing", "Ready", "Delivered"];
 
-    const currentStep = statusSteps.indexOf(order.status || "Placed");
-
-
     if (!order) {
         return <h2>Order not found!</h2>
     }
+
+    const currentStep = statusSteps.indexOf(order.status || "Placed");
 
     const handleCancelOrder = () => {
         const confirmCancel = window.confirm("Are you sure you want to cancel this order?");
@@ -40,6 +41,7 @@ function OrderDetails() {
             <p>Name : {order.customer.name}</p>
             <p>Phone : {order.customer.phone}</p>
             <p>Delivery : {order.deliveryType === "delivery" ? "Home Delivery" : "Self Pickup"}</p>
+            <p>Payment Method : {order.paymentMethode || "N/A"}</p>
 
             {order.deliveryType === "delivery" && (
                 <>

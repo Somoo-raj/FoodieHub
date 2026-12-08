@@ -1,5 +1,5 @@
 import React from "react";
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { CartContext } from "../context/CartContext";
 import "./CheckOut.css";
 
@@ -21,6 +21,14 @@ function Checkout() {
 
     const [deliveryType, setDeliveryType] = useState("delivery");
 
+    useEffect(() => {
+        setPaymentMethode(
+            deliveryType === "delivery" ? "COD" : "Cash at Counter"
+        );
+    }, [deliveryType]);
+
+    const [paymentMethode, setPaymentMethode] = useState("COD");
+
     const [orderPlaced, setOrderPlaced] = useState(false);
 
     const totalPrice = cart.reduce((total, item) => {
@@ -33,6 +41,7 @@ function Checkout() {
                 id: Date.now(),
                 customer: submittedData,
                 deliveryType: deliveryType,
+                paymentMethode: paymentMethode,
                 items: cart,
                 total: totalPrice,
                 date: new Date().toLocaleString(),
@@ -112,43 +121,87 @@ function Checkout() {
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 />
                 {deliveryType === "delivery" && (
-                    <textarea
-                        type="text"
-                        placeholder="Enter delivery address"
-                        value={formData.address}
-                        onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                    />
+                    <>
+                        <textarea
+                            type="text"
+                            placeholder="Enter delivery address"
+                            value={formData.address}
+                            onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                        />
+
+                        <input
+                            type="text"
+                            placeholder="Enter Landmark"
+                            value={formData.landmark}
+                            onChange={(e) => setFormData({
+                                ...formData, landmark: e.target.value
+                            })}
+                        />
+
+                        <input
+                            type="text"
+                            placeholder="Enter your city"
+                            value={formData.city}
+                            onChange={(e) => setFormData({
+                                ...formData, city: e.target.value
+                            })}
+                        />
+
+                        <input
+                            type="text"
+                            placeholder="Enter PIN Code"
+                            value={formData.pincode}
+                            onChange={(e) => setFormData({
+                                ...formData, pincode: e.target.value
+                            })}
+                        />
+                    </>
                 )}
-
-                <input
-                    type="text"
-                    placeholder="Enter Landmark"
-                    value={formData.landmark}
-                    onChange={(e) => setFormData({
-                        ...formData, landmark: e.target.value
-                    })}
-                />
-
-                <input
-                    type="text"
-                    placeholder="Enter your city"
-                    value={formData.city}
-                    onChange={(e) => setFormData({
-                        ...formData, city: e.target.value
-                    })}
-                />
-
-                <input
-                    type="text"
-                    placeholder="Enter PIN Code"
-                    value={formData.pincode}
-                    onChange={(e) => setFormData({
-                        ...formData, pincode: e.target.value
-                    })}
-                />
 
                 <button type="submit">Continue</button>
             </form>
+
+            {submittedData && (
+                <div className="payment-options">
+                    <h2>Select Payment Method</h2>
+
+                    {deliveryType === "delivery" ? (
+                        <label>
+                            <input
+                                type="radio"
+                                name="payment"
+                                value="COD"
+                                checked={paymentMethode === "COD"}
+                                onChange={(e) => setPaymentMethode(e.target.value)}
+                            />
+                            Cash on Delivery
+                        </label>
+                    ) : (
+                        <label>
+                            <input
+                                type="radio"
+                                name="payment"
+                                value="Cash at Counter"
+                                checked={paymentMethode === "Cash at Counter"}
+                                onChange={(e) => setPaymentMethode(e.target.value)}
+                            />
+                            Cash at Counter
+                        </label>
+                    )}
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="UPI"
+                            checked={paymentMethode === "UPI"}
+                            onChange={(e) => setPaymentMethode(e.target.value)}
+                        />
+                        UPI
+                    </label>
+
+                </div>
+            )}
 
             {submittedData && (
                 <div className="customer-details">
