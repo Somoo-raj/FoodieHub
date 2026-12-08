@@ -88,6 +88,7 @@ function Admin() {
                             <p>Customer : {order.customer.name}</p>
                             <p>Total : ₹ {order.total}</p>
                             <p>Status : {order.status}</p>
+                            <p>Payment Method : {order.paymentMethod}</p>
 
                             <div className="admin-order-items">
                                 {order.items?.map((item) => (
@@ -119,7 +120,7 @@ function Admin() {
                         <p>Phone : {order.customer.phone}</p>
                         <p>Total : ₹ {order.total}</p>
                         <p>Status : {order.status || "Placed"}</p>
-                        <p>Payment Method : {order.paymentMethode}</p>
+                        <p>Payment Method : {order.paymentMethod}</p>
 
 
                         <div className="admin-order-items">

@@ -22,12 +22,12 @@ function Checkout() {
     const [deliveryType, setDeliveryType] = useState("delivery");
 
     useEffect(() => {
-        setPaymentMethode(
+        setPaymentMethod(
             deliveryType === "delivery" ? "COD" : "Cash at Counter"
         );
     }, [deliveryType]);
 
-    const [paymentMethode, setPaymentMethode] = useState("COD");
+    const [paymentMethod, setPaymentMethod] = useState("COD");
 
     const [orderPlaced, setOrderPlaced] = useState(false);
 
@@ -41,7 +41,7 @@ function Checkout() {
                 id: Date.now(),
                 customer: submittedData,
                 deliveryType: deliveryType,
-                paymentMethode: paymentMethode,
+                paymentMethod: paymentMethod,
                 items: cart,
                 total: totalPrice,
                 date: new Date().toLocaleString(),
@@ -171,8 +171,8 @@ function Checkout() {
                                 type="radio"
                                 name="payment"
                                 value="COD"
-                                checked={paymentMethode === "COD"}
-                                onChange={(e) => setPaymentMethode(e.target.value)}
+                                checked={paymentMethod === "COD"}
+                                onChange={(e) => setPaymentMethod(e.target.value)}
                             />
                             Cash on Delivery
                         </label>
@@ -182,8 +182,8 @@ function Checkout() {
                                 type="radio"
                                 name="payment"
                                 value="Cash at Counter"
-                                checked={paymentMethode === "Cash at Counter"}
-                                onChange={(e) => setPaymentMethode(e.target.value)}
+                                checked={paymentMethod === "Cash at Counter"}
+                                onChange={(e) => setPaymentMethod(e.target.value)}
                             />
                             Cash at Counter
                         </label>
@@ -194,8 +194,8 @@ function Checkout() {
                             type="radio"
                             name="payment"
                             value="UPI"
-                            checked={paymentMethode === "UPI"}
-                            onChange={(e) => setPaymentMethode(e.target.value)}
+                            checked={paymentMethod === "UPI"}
+                            onChange={(e) => setPaymentMethod(e.target.value)}
                         />
                         UPI
                     </label>

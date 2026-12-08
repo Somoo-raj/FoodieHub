@@ -41,7 +41,7 @@ function OrderDetails() {
             <p>Name : {order.customer.name}</p>
             <p>Phone : {order.customer.phone}</p>
             <p>Delivery : {order.deliveryType === "delivery" ? "Home Delivery" : "Self Pickup"}</p>
-            <p>Payment Method : {order.paymentMethode || "N/A"}</p>
+            <p>Payment Method : {order.paymentMethod || "N/A"}</p>
 
             {order.deliveryType === "delivery" && (
                 <>
