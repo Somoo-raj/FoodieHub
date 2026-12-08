@@ -99,8 +99,16 @@
   background: #30271e;
 }
 
+.payment-option:has(input:checked) {
+  border: 1px solid #ff6b35;
+  background: #30231d;
+  box-shadow: 0 0 12px rgba(255, 107, 53, 0.25);
+}
+
 .payment-option input {
-  accent-color: #ff8c00;
+  accent-color: #ff6b35;
+  width: 18px;
+  height: 18px;
   cursor: pointer;
 }
 
