@@ -78,20 +78,37 @@
   white-space: nowrap;
 }
 
+.order-total {
+  text-align: center;
+  color: #ff8c00;
+  background: #252525;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #444;
+  margin-top: 20px;
+}
+
 .cancel-order-btn {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  margin: 20px auto;
   background: #dc3545;
   color: white;
   border: none;
-  padding: 10px 20px;
-  border-radius: 6px;
+  padding: 12px 20px;
+  border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
-  transition: 0.3s;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
 }
 
 .cancel-order-btn:hover {
   background: #b02a37;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(220, 53, 69, 0.35);
 }
 
 .order-tracking {
@@ -172,6 +189,40 @@
 @media (max-width: 600px) {
   .order-details {
     margin: 15px auto;
-    padding: 15px;
+    padding: 18px 14px;
+    border-radius: 12px;
+  }
+
+  .order-details h1 {
+    font-size: 24px;
+  }
+
+  .order-details h2 {
+    font-size: 19px;
+  }
+
+  .order-details h3 {
+    font-size: 17px;
+  }
+
+  .order-item-card {
+    padding: 12px 10px;
+    gap: 8px;
+  }
+
+  .order-item-card p {
+    font-size: 14px;
+  }
+
+  .order-total {
+    font-size: 18px;
+  }
+
+  .order-tracking {
+    padding: 16px 12px;
+  }
+
+  .cancel-order-btn {
+    max-width: 100%;
   }
 }

@@ -61,7 +61,7 @@ function OrderDetails() {
                 </div>
             ))}
 
-            <h2>Total : ₹ {order.total}</h2>
+            <h2 className="order-total">Total Amount : ₹ {order.total}</h2>
 
             <div className="order-tracking">
                 <h3>Track Your Order</h3>
