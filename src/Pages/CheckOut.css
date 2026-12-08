@@ -64,6 +64,46 @@
   background: #e85a24;
 }
 
+.payment-options {
+  max-width: 550px;
+  width: 100%;
+  box-sizing: border-box;
+  background: #1c1c1c;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 25px auto;
+}
+
+.payment-options h2 {
+  color: #ff8c00;
+  margin-bottom: 18px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  margin: 10px 0;
+  background: #252525;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.payment-option:hover {
+  border-color: #ff8c00;
+  background: #30271e;
+}
+
+.payment-option input {
+  accent-color: #ff8c00;
+  cursor: pointer;
+}
+
 .customer-details {
   max-width: 550px;
   width: 100%;
@@ -262,6 +302,10 @@
   }
 
   .checkout-form {
+    padding: 16px;
+  }
+
+  .payment-options {
     padding: 16px;
   }
 

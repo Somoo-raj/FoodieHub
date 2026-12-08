@@ -166,7 +166,7 @@ function Checkout() {
                     <h2>Select Payment Method</h2>
 
                     {deliveryType === "delivery" ? (
-                        <label>
+                        <label className="payment-option">
                             <input
                                 type="radio"
                                 name="payment"
@@ -177,7 +177,7 @@ function Checkout() {
                             Cash on Delivery
                         </label>
                     ) : (
-                        <label>
+                        <label className="payment-option">
                             <input
                                 type="radio"
                                 name="payment"
@@ -189,7 +189,7 @@ function Checkout() {
                         </label>
                     )}
 
-                    <label>
+                    <label className="payment-option">
                         <input
                             type="radio"
                             name="payment"
