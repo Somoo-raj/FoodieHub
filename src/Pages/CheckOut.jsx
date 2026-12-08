@@ -4,6 +4,7 @@ import { CartContext } from "../context/CartContext";
 import "./CheckOut.css";
 
 function Checkout() {
+
     const [formData, setFormData] = useState({
         name: "",
         phone: "",
@@ -31,9 +32,22 @@ function Checkout() {
 
     const [orderPlaced, setOrderPlaced] = useState(false);
 
+    const [showUPIApps, setShowUPIApps] = useState(false);
+
+    const [selectedUPIApp, setSelectedUPIApp] = useState("");
+
     const totalPrice = cart.reduce((total, item) => {
         return total + item.price * item.quantity;
     }, 0);
+
+    const handlePayment = () => {
+        if (paymentMethod === "UPI") {
+            setShowUPIApps(true);
+            return;
+        }
+
+        handlePlaceOrder();
+    }
 
     const handlePlaceOrder = () => {
         setOrders((prevOrders) => [
@@ -162,45 +176,74 @@ function Checkout() {
             </form>
 
             {submittedData && (
-                <div className="payment-options">
-                    <h2>Select Payment Method</h2>
+                <>
+                    <div className="payment-options">
+                        <h2>Select Payment Method</h2>
 
-                    {deliveryType === "delivery" ? (
+                        {deliveryType === "delivery" ? (
+                            <label className="payment-option">
+                                <input
+                                    type="radio"
+                                    name="payment"
+                                    value="COD"
+                                    checked={paymentMethod === "COD"}
+                                    onChange={(e) => {
+                                        setPaymentMethod(e.target.value);
+                                        setShowUPIApps(false);
+                                        setSelectedUPIApp("");
+                                    }}
+                                />
+                                Cash on Delivery
+                            </label>
+                        ) : (
+                            <label className="payment-option">
+                                <input
+                                    type="radio"
+                                    name="payment"
+                                    value="Cash at Counter"
+                                    checked={paymentMethod === "Cash at Counter"}
+                                    onChange={(e) => {
+                                        setPaymentMethod(e.target.value);
+                                        setShowUPIApps(false);
+                                        setSelectedUPIApp("");
+                                    }}
+                                />
+                                Cash at Counter
+                            </label>
+                        )}
+
                         <label className="payment-option">
                             <input
                                 type="radio"
                                 name="payment"
-                                value="COD"
-                                checked={paymentMethod === "COD"}
-                                onChange={(e) => setPaymentMethod(e.target.value)}
+                                value="UPI"
+                                checked={paymentMethod === "UPI"}
+                                onChange={(e) => {
+                                    setPaymentMethod(e.target.value);
+                                    setShowUPIApps(e.target.value === "UPI");
+                                    setSelectedUPIApp("");
+                                }}
                             />
-                            Cash on Delivery
+                            UPI
                         </label>
-                    ) : (
-                        <label className="payment-option">
-                            <input
-                                type="radio"
-                                name="payment"
-                                value="Cash at Counter"
-                                checked={paymentMethod === "Cash at Counter"}
-                                onChange={(e) => setPaymentMethod(e.target.value)}
-                            />
-                            Cash at Counter
-                        </label>
+
+                    </div>
+
+                    {showUPIApps && (
+                        <div className="upi-apps">
+                            <h2>Select UPI App</h2>
+
+                            <button type="button" className={selectedUPIApp === "PhonePe" ? "upi-active" : ""} onClick={() => setSelectedUPIApp("PhonePe")}>PhonePe</button>
+
+                            <button type="button" className={selectedUPIApp === "Google Pay" ? "upi-active" : ""} onClick={() => setSelectedUPIApp("Google Pay")}>Google Pay</button>
+
+                            <button type="button" className={selectedUPIApp === "Paytm" ? "upi-active" : ""} onClick={() => setSelectedUPIApp("Paytm")}>Paytm</button>
+
+                            <button type="button" className={selectedUPIApp === "Other UPI" ? "upi-active" : ""} onClick={() => setSelectedUPIApp("Other UPI")}>Other UPI</button>
+                        </div>
                     )}
 
-                    <label className="payment-option">
-                        <input
-                            type="radio"
-                            name="payment"
-                            value="UPI"
-                            checked={paymentMethod === "UPI"}
-                            onChange={(e) => setPaymentMethod(e.target.value)}
-                        />
-                        UPI
-                    </label>
-
-                </div>
+                </>
             )}
 
             {submittedData && (

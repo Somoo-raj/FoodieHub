@@ -112,6 +112,42 @@
   cursor: pointer;
 }
 
+.upi-apps {
+  max-width: 550px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 25px auto;
+  padding: 22px;
+  background: #1c1c1c;
+  border: 1px solid #333;
+  border-radius: 12px;
+  color: white;
+}
+
+.upi-apps h2 {
+  color: #ff6b35;
+  margin-bottom: 18px;
+}
+
+.upi-apps button {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  background: #292929;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.upi-apps button:hover,
+.upi-apps button.upi-active {
+  border-color: #ff6b35;
+  background: #30231d;
+  box-shadow: 0 0 12px rgba(255, 107, 53, 0.25);
+}
+
 .customer-details {
   max-width: 550px;
   width: 100%;
