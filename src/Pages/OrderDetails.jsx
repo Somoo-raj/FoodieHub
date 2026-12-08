@@ -55,8 +55,8 @@ function OrderDetails() {
             <h3>Order Items</h3>
 
             {order.items.map((item) => (
-                <div key={item.id}>
-                    <p> {item.name} x {item.quantity}</p>
+                <div key={item.id} className="order-item-card">
+                    <p> {item.name} x {item.quantity} Qty.</p>
                     <p>₹ {item.price * item.quantity}</p>
                 </div>
             ))}

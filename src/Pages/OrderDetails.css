@@ -49,6 +49,35 @@
   margin: 8px 0;
 }
 
+.order-item-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 15px;
+  margin: 12px 0;
+  background: #252525;
+  border: 1px solid #383838;
+  border-radius: 10px;
+  transition: 0.3s ease;
+}
+
+.order-item-card:hover {
+  border-color: #ff8c00;
+  transform: translateY(-2px);
+}
+
+.order-item-card p {
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.order-item-card p:last-child {
+  color: #ff8c00;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
 .cancel-order-btn {
   background: #dc3545;
   color: white;
