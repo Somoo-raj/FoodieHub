@@ -69,6 +69,14 @@
   border-radius: 10px;
   padding: 18px;
   text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-5px);
+  border-color: #ff8a32;
+  box-shadow: 0 0 15px rgba(255, 138, 50, 0.5);
 }
 
 .summary-card h3 {

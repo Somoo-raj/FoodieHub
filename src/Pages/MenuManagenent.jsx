@@ -36,7 +36,9 @@ function MenuManagenent() {
     const { menuFoods, setMenuFoods } = useContext(CartContext);
 
     const [searchFood, setSearchFood] = useState("");
+
     const [filterCategory, setFilterCayegory] = useState("All");
+
     const [filterStatus, setFilterStatus] = useState("All");
 
     const handleAddFood = (e) => {

@@ -8,6 +8,9 @@ function Checkout() {
         name: "",
         phone: "",
         address: "",
+        landmark: "",
+        city: "",
+        pincode: "",
     });
 
     const [submittedData, setSubmittedData] = useState(null);
@@ -57,6 +60,9 @@ function Checkout() {
             name: "",
             phone: "",
             address: "",
+            landmark: "",
+            city: "",
+            pincode: "",
         });
 
     }
@@ -114,6 +120,33 @@ function Checkout() {
                     />
                 )}
 
+                <input
+                    type="text"
+                    placeholder="Enter Landmark"
+                    value={formData.landmark}
+                    onChange={(e) => setFormData({
+                        ...formData, landmark: e.target.value
+                    })}
+                />
+
+                <input
+                    type="text"
+                    placeholder="Enter your city"
+                    value={formData.city}
+                    onChange={(e) => setFormData({
+                        ...formData, city: e.target.value
+                    })}
+                />
+
+                <input
+                    type="text"
+                    placeholder="Enter PIN Code"
+                    value={formData.pincode}
+                    onChange={(e) => setFormData({
+                        ...formData, pincode: e.target.value
+                    })}
+                />
+
                 <button type="submit">Continue</button>
             </form>
 
@@ -136,13 +169,36 @@ function Checkout() {
                                 value={submittedData.address}
                                 onChange={(e) => setSubmittedData({ ...submittedData, address: e.target.value })}
                             />
+
+                            <input
+                                type="text"
+                                placeholder="Enter City"
+                                value={submittedData.city || ""}
+                                onChange={(e) => setSubmittedData({
+                                    ...submittedData, city: e.target.value
+                                })}
+                            />
+
+                            <input
+                                type="text"
+                                placeholder="Enter PIN Code"
+                                value={submittedData.pincode || ""}
+                                onChange={(e) => setSubmittedData({
+                                    ...submittedData, pincode: e.target.value
+                                })}
+                            />
                         </>
                     ) : (
                         <>
                             <p>Name : {submittedData.name}</p>
                             <p>Phone : {submittedData.phone}</p>
                             {deliveryType === "delivery" && (
-                                <p>Address : {submittedData.address}</p>
+                                <>
+                                    <p>Address : {submittedData.address}</p>
+                                    <p>Landmark : {submittedData.landmark || "N/A"}</p>
+                                    <p>City : {submittedData.city}</p>
+                                    <p>PIN Code : {submittedData.pincode}</p>
+                                </>
                             )}
                         </>
                     )}

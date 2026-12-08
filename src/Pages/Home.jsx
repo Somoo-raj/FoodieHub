@@ -9,9 +9,13 @@ import "./Home.css";
 
 function Home() {
     const navigate = useNavigate();
+
     const [category, setCategory] = useState("All");
+
     const [search, setSearch] = useState("");
+
     const [apiFoods, setApiFoods] = useState([]);
+
     const { menuFoods } = useContext(CartContext);
 
     useEffect(() => {

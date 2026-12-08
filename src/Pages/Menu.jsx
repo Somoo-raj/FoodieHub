@@ -6,7 +6,9 @@ import "./Menu.css";
 
 function Menu() {
     const [searchFood, setSearchFood] = useState("");
+
     const { menuFoods } = useContext(CartContext);
+
     const [category, setCategory] = useState("All");
 
     const allFoods = [...foodsData, ...menuFoods];

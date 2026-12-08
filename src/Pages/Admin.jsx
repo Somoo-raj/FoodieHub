@@ -1,18 +1,32 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { CartContext } from "../context/CartContext";
 import "./Admin.css";
 import { Link } from "react-router-dom";
 
 function Admin() {
+
     const { orders, setOrders } = useContext(CartContext);
 
+    const [selectedStatus, setSelectedStatus] = useState("All");
+
     const totalOrders = orders.filter((order) => order.status !== "Cancelled").length;
+
     const placedOrders = orders.filter((order) => order.status === "Placed").length;
+
     const preparingOrders = orders.filter((order) => order.status === "Preparing").length;
+
     const deliveredOrders = orders.filter((order) => order.status === "Delivered").length;
+
     const cancelledOrders = orders.filter((order) => order.status === "Cancelled").length;
+
     const totalRevenue = orders.filter((order) => order.status === "Delivered")
         .reduce((total, order) => total + order.total, 0);
+
+    const filteredOrders = orders.filter((order) => {
+        if (selectedStatus === "All") return true;
+
+        return order.status === selectedStatus;
+    });
 
     const recentOrders = [...orders]
         .sort((a, b) => b.id - a.id)
@@ -23,27 +37,27 @@ function Admin() {
             <h1>Admin Dashboard</h1>
 
             <div className="admin-summary">
-                <div className="summary-card">
+                <div className="summary-card" onClick={() => setSelectedStatus("All")}>
                     <span>🍽️</span>
                     <h3>Total Orders</h3>
                     <h2>{totalOrders}</h2>
                 </div>
-                <div className="summary-card">
+                <div className="summary-card" onClick={() => setSelectedStatus("Placed")}>
                     <span>📍</span>
                     <h3>Placed</h3>
                     <h2>{placedOrders}</h2>
                 </div>
-                <div className="summary-card">
+                <div className="summary-card" onClick={() => setSelectedStatus("Preparing")}>
                     <span>👩‍🍳</span>
                     <h3>Preparing</h3>
                     <h2>{preparingOrders}</h2>
                 </div>
-                <div className="summary-card">
+                <div className="summary-card" onClick={() => setSelectedStatus("Delivered")}>
                     <span>🚚</span>
                     <h3>Delivered</h3>
                     <h2>{deliveredOrders}</h2>
                 </div>
-                <div className="summary-card">
+                <div className="summary-card" onClick={() => setSelectedStatus("Cancelled")}>
                     <span>❌</span>
                     <h3>Cancel Orders</h3>
                     <h2>{cancelledOrders}</h2>
@@ -97,7 +111,7 @@ function Admin() {
             {orders.length === 0 ? (
                 <p>No orders available.</p>
             ) : (
-                orders.map((order) => (
+                filteredOrders.map((order) => (
                     <div className="admin-order-card" key={order.id}>
                         <h3>Order #{order.id}</h3>
                         <p>Date : {order.date}</p>

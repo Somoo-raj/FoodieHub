@@ -42,7 +42,12 @@ function OrderDetails() {
             <p>Delivery : {order.deliveryType === "delivery" ? "Home Delivery" : "Self Pickup"}</p>
 
             {order.deliveryType === "delivery" && (
-                <p>Address : {order.customer.address}</p>
+                <>
+                    <p>Address : {order.customer.address}</p>
+                    <p>Landmark : {order.customer.landmark || "N/A"}</p>
+                    <p>City : {order.customer.city}</p>
+                    <p>PIN Code : {order.customer.pincode}</p>
+                </>
             )}
 
             <h3>Order Items</h3>
