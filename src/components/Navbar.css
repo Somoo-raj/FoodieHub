@@ -2,11 +2,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #1c1c1c;
+  background: linear-gradient(135deg, #243f014d, #0f0e0e);
   padding: 16px clamp(12px, 3vw, 40px);
   gap: 20px;
   flex-wrap: wrap;
   border-bottom: 1px solid #383838;
+  border-bottom-right-radius: 15px;
+  border-bottom-left-radius: 15px;
 }
 
 .nav a {

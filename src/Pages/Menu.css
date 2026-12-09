@@ -4,7 +4,9 @@
   justify-content: center;
   align-items: center;
   text-align: center;
+  background: linear-gradient(135deg, #243f014d, #0f0e0e);
   padding: 40px 20px;
+  border-radius: 20px;
 }
 
 .menu-container h2 {
