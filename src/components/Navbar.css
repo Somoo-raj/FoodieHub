@@ -94,7 +94,7 @@
   .nav-links {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
+    align-items: start;
     width: 100%;
     flex-basis: 100%;
     gap: 5px;
