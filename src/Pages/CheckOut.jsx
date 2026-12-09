@@ -36,6 +36,8 @@ function Checkout() {
 
     const [selectedUPIApp, setSelectedUPIApp] = useState("");
 
+    const [isOrderPlaced, setIsOrderPlaced] = useState(false);
+
     const totalPrice = cart.reduce((total, item) => {
         return total + item.price * item.quantity;
     }, 0);
@@ -56,6 +58,7 @@ function Checkout() {
                 customer: submittedData,
                 deliveryType: deliveryType,
                 paymentMethod: paymentMethod,
+                paymentStatus: paymentMethod === "UPI" ? "Payment Successful" : paymentMethod === "COD" ? "Pay on Delivery" : "Pay at Counter",
                 selectedUPIApp: paymentMethod === "UPI" ? selectedUPIApp : "",
                 items: cart,
                 total: totalPrice,
@@ -65,6 +68,7 @@ function Checkout() {
         ]);
 
         setOrderPlaced(true);
+        setIsOrderPlaced(true);
         setCart([]);
     }
 
@@ -244,8 +248,12 @@ function Checkout() {
                                 <button type="button" className={selectedUPIApp === "Other UPI" ? "upi-active" : ""} onClick={() => setSelectedUPIApp("Other UPI")}>Other UPI</button>
                             </div>
 
-                            {selectedUPIApp && (
+                            {selectedUPIApp && !isOrderPlaced && (
                                 <button type="button" className="pay-now-btn" onClick={handlePlaceOrder}>Pay Now</button>
+                            )}
+
+                            {isOrderPlaced && (
+                                <p className="payment-success">✓ Payment Successful!</p>
                             )}
 
                         </>

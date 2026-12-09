@@ -89,6 +89,10 @@ function Admin() {
                             <p>Total : ₹ {order.total}</p>
                             <p>Status : {order.status}</p>
                             <p>Payment Method : {order.paymentMethod}</p>
+                            {order.paymentMethod === "UPI" && (
+                                <p>UPI App : {order.selectedUPIApp || "N/A"}</p>
+                            )}
+                            <p className="payment-status">Payment Status : {order.paymentStatus || "N/A"}</p>
 
                             <div className="admin-order-items">
                                 {order.items?.map((item) => (
@@ -121,6 +125,10 @@ function Admin() {
                         <p>Total : ₹ {order.total}</p>
                         <p>Status : {order.status || "Placed"}</p>
                         <p>Payment Method : {order.paymentMethod}</p>
+                        {order.paymentMethod === "UPI" && (
+                            <p>UPI App : {order.selectedUPIApp || "N/A"}</p>
+                        )}
+                        <p className="payment-status">Payment Status : {order.paymentStatus || "N/A"}</p>
 
 
                         <div className="admin-order-items">

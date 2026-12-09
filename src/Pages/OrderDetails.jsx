@@ -45,6 +45,7 @@ function OrderDetails() {
             {order.paymentMethod === "UPI" && (
                 <p>UPI App : {order.selectedUPIApp || "N/A"}</p>
             )}
+            <p className="payment-status">Payment Status : {order.paymentStatus || "N/A"}</p>
 
             {order.deliveryType === "delivery" && (
                 <>
