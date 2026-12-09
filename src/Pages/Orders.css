@@ -1,16 +1,16 @@
-.order-page {
+.orders-page {
   width: 100%;
   max-width: 900px;
-  margin: 30px auto;
-  padding: 20px;
+  margin: 10px auto;
+  padding: 10px;
   box-sizing: border-box;
   color: white;
 }
 
-.order-page h1 {
+.orders-page h1 {
   text-align: center;
   color: #ff8c00;
-  margin-bottom: 25px;
+  margin-bottom: 30px;
 }
 
 .order-card {
