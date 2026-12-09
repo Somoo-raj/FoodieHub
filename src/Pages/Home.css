@@ -6,14 +6,32 @@
   align-items: center;
   text-align: center;
   padding: 40px 20px;
+  border: none;
+  margin-bottom: 0;
   background:
-    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65)),
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.2) 35%,
+      rgba(0, 0, 0, 0.2) 65%,
+      rgba(0, 0, 0, 1) 100%
+    ),
     url(../../public/images/food-background-1.jpg);
 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  border-radius: 15px;
+}
+
+.hero-section {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -5px;
+}
+
+.popular-dishes {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-section h1 {
@@ -50,8 +68,15 @@
 .popular-dishes {
   padding: 40px 20px;
   text-align: center;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #080808, #11182779);
+  margin-top: 0;
+  border: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.2) 35%,
+    rgba(0, 0, 0, 0.2) 65%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
 }
 
 .popular-dishes h2 {
