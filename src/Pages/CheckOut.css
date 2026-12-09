@@ -167,7 +167,7 @@
   max-width: 550px;
   margin: 20px auto;
   padding: 15px;
-  background: linear-gradient(135 deg, #ff6b35, #ff8a32);
+  background: linear-gradient(135deg, #fa581d, #ff8a32) !important;
   color: white;
   border: none;
   border-radius: 10px;
@@ -181,7 +181,7 @@
 .pay-now-btn:hover {
   transform: translateY(-3px);
   box-shadow: 0 6px 18px rgba(255, 107, 53, 0.45);
-  background: linear-gradient(135 deg, #ff8a32, #ff6b35);
+  background: linear-gradient(135deg, #ff8a32, #fa581d) !important;
 }
 
 .pay-now-btn:active {
