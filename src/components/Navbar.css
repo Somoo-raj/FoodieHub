@@ -58,7 +58,7 @@
   cursor: pointer;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .nav {
     flex-direction: row;
     flex-wrap: wrap;
