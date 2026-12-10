@@ -1,5 +1,7 @@
 .food-details {
+  width: 100%;
   max-width: 800px;
+  box-sizing: border-box;
   margin: 40px auto;
   padding: 25px;
   display: flex;
@@ -17,9 +19,17 @@
   margin-bottom: 15px;
 }
 
+.food-details-image {
+  width: 100%;
+  max-width: 350px;
+  min-width: 0;
+}
+
 .food-details-image img {
-  width: 350px;
-  height: 300px;
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 7 / 6;
+  height: auto;
   object-fit: cover;
   border-radius: 12px;
 }
@@ -133,19 +143,39 @@
 }
 
 .similar-foods-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.similar-foods-list .food-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* .similar-foods-list {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 20px;
   width: 100%;
-}
+} */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .food-details {
-    flex-direction: column;
+    width: auto;
+    max-width: 100%;
+    box-sizing: border-box;
     margin: 20px 12px;
     padding: 15px;
+    flex-direction: column;
   }
 
   .food-details-image img {

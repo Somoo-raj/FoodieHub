@@ -85,11 +85,15 @@ function FoodDetails() {
             <div className="similar-foods">
                 <h2>Similar Foods</h2>
 
-                <div className="similar-foods-list">
-                    {similarFoods.map((food) => (
-                        <FoodCard key={food.id} food={food} />
-                    ))}
-                </div>
+                {similarFoods.length > 0 ? (
+                    <div className="similar-foods-list">
+                        {similarFoods.map((food) => (
+                            <FoodCard key={food.id} food={food} />
+                        ))}
+                    </div>
+                ) : (
+                    <p>No similar food available</p>
+                )}
             </div>
 
         </>
