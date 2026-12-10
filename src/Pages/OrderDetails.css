@@ -79,10 +79,10 @@
 }
 
 .order-item-card img {
-  width: 80px;
+  width: 70px;
   height: 70px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 5px;
   flex-shrink: 0;
 }
 
