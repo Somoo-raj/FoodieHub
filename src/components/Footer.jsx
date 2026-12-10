@@ -24,6 +24,7 @@ function Footer() {
                 <p>📍 India</p>
                 <p>✉ support@foodiehub.com</p>
                 <p>📞 +91 XXXXX XXXXX</p>
+                <p>🧑‍💻 : SONU KUMAR</p>
             </div>
 
             <div className="footer-bottom">
