@@ -24,12 +24,6 @@ function Menu() {
         })
     }, [allFoods, searchFood, category]);
 
-    // const filteredFood = allFoods.filter((food) => {
-    //     const matchSearch = food.name.toLowerCase().includes(searchFood.toLowerCase());
-    //     const matchCategory = category === "All" || food.category === category;
-    //     return matchSearch && matchCategory;
-    // });
-
     // Define the categories shown by the menu filter controls.
     const categories = ["All", "Fast Food", "Pizza", "Pasta", "Other"];
 
