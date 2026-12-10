@@ -90,6 +90,13 @@
 }
 
 @media (max-width: 600px) {
+  .menu-foods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+
   .menu-container input {
     width: 100%;
     padding: 10px 14px;
