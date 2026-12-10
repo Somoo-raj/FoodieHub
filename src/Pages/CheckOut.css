@@ -381,7 +381,9 @@
 }
 
 .payment-success {
+  display: block;
   width: 100%;
+  max-width: 550px;
   box-sizing: border-box;
   padding: 15px;
   margin: 20px auto;

@@ -60,6 +60,7 @@ function OrderDetails() {
 
             {order.items.map((item) => (
                 <div key={item.id} className="order-item-card">
+                    <img src={item.image} alt={item.name} />
                     <p> {item.name} x {item.quantity} Qty.</p>
                     <p>₹ {item.price * item.quantity}</p>
                 </div>
