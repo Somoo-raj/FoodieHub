@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useMemo } from "react";
 import { CartContext } from "../context/CartContext";
 import foodsData from "../data/foods";
 import FoodCard from "../components/FoodCard";
@@ -13,14 +13,22 @@ function Menu() {
     const [category, setCategory] = useState("All");
 
     // Combine built-in and administrator-created foods.
-    const allFoods = [...foodsData, ...menuFoods];
+    const allFoods = useMemo(() => [...foodsData, ...menuFoods], [menuFoods]);
 
     // Keep only foods that match both search and category filters.
-    const filteredFood = allFoods.filter((food) => {
-        const matchSearch = food.name.toLowerCase().includes(searchFood.toLowerCase());
-        const matchCategory = category === "All" || food.category === category;
-        return matchSearch && matchCategory;
-    });
+    const filteredFood = useMemo(() => {
+        return allFoods.filter((food) => {
+            const matchSearch = food.name.toLowerCase().includes(searchFood.toLowerCase());
+            const matchCategory = category === "All" || food.category === category;
+            return matchSearch && matchCategory;
+        })
+    }, [allFoods, searchFood, category]);
+
+    // const filteredFood = allFoods.filter((food) => {
+    //     const matchSearch = food.name.toLowerCase().includes(searchFood.toLowerCase());
+    //     const matchCategory = category === "All" || food.category === category;
+    //     return matchSearch && matchCategory;
+    // });
 
     // Define the categories shown by the menu filter controls.
     const categories = ["All", "Fast Food", "Pizza", "Pasta", "Other"];
