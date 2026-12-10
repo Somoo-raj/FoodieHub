@@ -20,7 +20,7 @@ function Navbar() {
         <nav className="nav">
             <h2 className="nav-brand">Foodie<span>Hub</span></h2>
             {/* Toggle the mobile menu icon and visibility state. */}
-            <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "❌" : "☰"}</button>
+            <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "✘" : "☰"}</button>
             {/* Render navigation links and show the current cart item count. */}
             <div className={`nav-links ${menuOpen ? "show" : ""}`}>
                 <NavLink to="/" onClick={closeMenu}>Home</NavLink>
