@@ -4,23 +4,28 @@ import { CartContext } from "../context/CartContext";
 import "./Cart.css";
 
 function Cart() {
+    // Access the shared cart and its updater.
     const { cart, setCart } = useContext(CartContext);
     const navigate = useNavigate();
 
+    // Remove a cart item by its position in the array.
     const handleRemove = (index) => {
         setCart((prevCart) => prevCart.filter((_, i) => i !== index));
     };
 
+    // Increase or decrease item quantity and remove items that reach zero.
     const handleQuantityChange = (id, change) => {
         setCart((prevCart) => prevCart.map((item) => item.id === id ? { ...item, quantity: item.quantity + change } : item).filter((item) => item.quantity > 0));
     };
 
+    // Calculate the total price of every item in the cart.
     const totalPrice = cart.reduce((total, item) => {
         return total + item.price * item.quantity;
     }, 0);
 
     return (
         <div className="cart-page">
+            {/* Show an empty-cart message or the cart heading. */}
             {cart.length === 0 ? (
                 <div className="empty-cart-navigation">
                     <h2>Your Cart is Hungry! 🍔</h2>
@@ -28,6 +33,7 @@ function Cart() {
                 </div>
             ) : (<h2>Your Cart</h2>)}
 
+            {/* Render each cart item with quantity controls and removal action. */}
             {cart.map((food, index) => (
                 <div key={food.id} className="cart-item">
                     <img src={food.image} alt={food.name} />
@@ -44,6 +50,7 @@ function Cart() {
                 </div>
             ))}
 
+            {/* Show the total and checkout action only when the cart has items. */}
             {cart.length > 0 && (
                 <div className="cart-total">
                     <h2>Total: ₹ {totalPrice}</h2>

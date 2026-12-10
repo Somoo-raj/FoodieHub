@@ -5,10 +5,13 @@ import { Link } from "react-router-dom";
 
 function Admin() {
 
+    // Read orders and provide an updater for changing their statuses.
     const { orders, setOrders } = useContext(CartContext);
 
+    // Track the status selected for filtering the complete order list.
     const [selectedStatus, setSelectedStatus] = useState("All");
 
+    // Calculate dashboard totals from the saved orders.
     const totalOrders = orders.filter((order) => order.status !== "Cancelled").length;
 
     const placedOrders = orders.filter((order) => order.status === "Placed").length;
@@ -22,12 +25,14 @@ function Admin() {
     const totalRevenue = orders.filter((order) => order.status === "Delivered")
         .reduce((total, order) => total + order.total, 0);
 
+    // Filter orders according to the selected dashboard card.
     const filteredOrders = orders.filter((order) => {
         if (selectedStatus === "All") return true;
 
         return order.status === selectedStatus;
     });
 
+    // Sort orders by ID and show only the five newest entries.
     const recentOrders = [...orders]
         .sort((a, b) => b.id - a.id)
         .slice(0, 5);
@@ -36,6 +41,7 @@ function Admin() {
         <div className="admin-page">
             <h1>Admin Dashboard</h1>
 
+            {/* Display order counts and revenue summary cards. */}
             <div className="admin-summary">
                 <div className="summary-card" onClick={() => setSelectedStatus("All")}>
                     <span>🍽️</span>
@@ -69,12 +75,14 @@ function Admin() {
                 </div>
             </div>
 
+            {/* Link to the page that manages custom menu items. */}
             <div className="menu-management-link">
                 <h2>Menu Management</h2>
 
                 <Link to="/menu-management">Manage Food Menu</Link>
             </div>
 
+            {/* Show a compact list of the most recent orders. */}
             <div className="recent-orders">
                 <h2>Recent Orders</h2>
 
@@ -112,6 +120,7 @@ function Admin() {
                 )}
             </div>
 
+            {/* Show all orders or the status-filtered order list. */}
             <h2>Manage Orders</h2>
             {orders.length === 0 ? (
                 <p>No orders available.</p>
@@ -149,6 +158,7 @@ function Admin() {
                         ) : order.status === "Delivered" ? (
                             <p className="order-deliverd">Delivered Successfully ✓</p>
                         ) : (
+                            // Allow admins to move active orders through fulfillment statuses.
                             <select value={order.status || "Placed"} onChange={(e) => {
                                 const newStatus = e.target.value;
 

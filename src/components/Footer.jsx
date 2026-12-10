@@ -2,6 +2,7 @@ import "./Footer.css";
 
 function Footer() {
     return (
+        // Display brand information, navigation links, social links, and contact details.
         <footer className="footer">
             <h2>Foodie<span>Hub</span></h2>
 

@@ -10,14 +10,18 @@ import "./Home.css";
 function Home() {
     const navigate = useNavigate();
 
+    // Track the selected category and search text.
     const [category, setCategory] = useState("All");
 
     const [search, setSearch] = useState("");
 
+    // Store foods fetched from the external meal API.
     const [apiFoods, setApiFoods] = useState([]);
 
+    // Read administrator-created menu foods from shared context.
     const { menuFoods } = useContext(CartContext);
 
+    // Fetch Canadian meals once when the home page mounts.
     useEffect(() => {
         const fetchFood = async () => {
             try {
@@ -25,6 +29,7 @@ function Home() {
 
                 const data = await response.json();
 
+                // Convert API fields into the format used by FoodCard.
                 const formattedFoods = (data.meals || []).map((meal) => ({
                     id: meal.idMeal,
                     name: meal.strMeal,
@@ -36,6 +41,7 @@ function Home() {
                 setApiFoods(formattedFoods);
 
             } catch (error) {
+                // Report API failures without stopping the rest of the page.
                 console.log("API Error:", error);
             }
         };
@@ -43,8 +49,10 @@ function Home() {
         fetchFood();
     }, []);
 
+    // Combine built-in, API, and custom menu foods.
     const allFoods = [...foodData, ...apiFoods, ...menuFoods];
 
+    // Apply both category and name-search filters.
     const filteredFood = allFoods.filter((food) => {
         const matchCategory = category === "All" || food.category === category;
         const matchSearch = food.name.toLowerCase().includes(search.toLowerCase());
@@ -54,12 +62,14 @@ function Home() {
 
     return (
         <>
+            {/* Display the main promotional section and menu navigation action. */}
             <section className="hero-section">
                 <h1>Delicious Food, Delivered Fast</h1>
                 <p>Fresh, tasty meals delivered straight to your door.</p>
                 <button onClick={() => navigate("/menu")}>Order Now</button>
             </section>
 
+            {/* Display searchable and filterable popular dishes. */}
             <section className="popular-dishes">
                 <h2>Popular Dishes</h2>
 

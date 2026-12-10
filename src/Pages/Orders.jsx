@@ -4,8 +4,10 @@ import { CartContext } from "../context/CartContext";
 import "./Orders.css";
 
 function Orders() {
+    // Access saved orders and the cart updater.
     const { orders, setCart } = useContext(CartContext);
 
+    // Add every item from a cancelled order back into the cart.
     const handleReorder = (order) => {
         setCart((prevCart) => {
             const updatedCart = [...prevCart];
@@ -14,8 +16,10 @@ function Orders() {
                 const existingFood = updatedCart.find((food) => food.id === item.id);
 
                 if (existingFood) {
+                    // Increase quantity when the item already exists in the cart.
                     existingFood.quantity += 1;
                 } else {
+                    // Add a new item with one unit.
                     updatedCart.push({ ...item, quantity: 1 });
                 }
             });
@@ -27,6 +31,7 @@ function Orders() {
         <div className="orders-page">
             <h1>My Orders</h1>
 
+            {/* Show an empty state or render the customer's order history. */}
             {orders.length === 0 ? (
                 <p>No orders yet.</p>
             ) : (
@@ -42,6 +47,7 @@ function Orders() {
                         <p>Status : {order.status || "Placed"}</p>
 
                         <div className="order-items">
+                            {/* Render every item included in the order. */}
                             {order.items.map((item) => (
                                 <div className="order-item" key={item.id}>
                                     <img src={item.image} alt={item.name} />
@@ -56,6 +62,7 @@ function Orders() {
                         <Link to={`/order/${order.id}`}>
                             View Details
                         </Link>
+                        {/* Allow cancelled orders to be added to the cart again. */}
                         {order.status === "Cancelled" && (
                             <button className="reorder-btn" onClick={() => handleReorder(order)}>Order Again</button>
                         )}

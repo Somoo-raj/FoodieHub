@@ -2,6 +2,7 @@ import "./SearchBar.css";
 
 function SearchBar({ search, setSearch }) {
     return (
+        // Keep the input value synchronized with the parent search state.
         <div className="search-bar">
             <input
                 type="text"

@@ -2,13 +2,14 @@ import "./MenuManagenent.css";
 import { useState, useContext } from "react";
 import { CartContext } from "../context/CartContext";
 
-// Compression function
+// Compress an uploaded image before storing it in browser local storage.
 async function compressImage(file) {
     const bitmap = await createImageBitmap(file);
 
     const canvas = document.createElement("canvas");
 
     const maxSize = 800;
+    // Scale the image down only when it exceeds the maximum dimension.
     const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
 
     canvas.width = Math.round(bitmap.width * scale);
@@ -20,10 +21,12 @@ async function compressImage(file) {
 
     bitmap.close();
 
+    // Convert the resized image to a compact JPEG data URL.
     return canvas.toDataURL("image/jpeg", 0.7);
 }
 
 function MenuManagenent() {
+    // Store values for adding or editing one custom food.
     const [foodData, setFoodData] = useState({
         name: "",
         price: "",
@@ -31,16 +34,20 @@ function MenuManagenent() {
         image: null,
     });
 
+    // Track the ID being edited; null means a new food is being added.
     const [editId, setEditId] = useState(null);
 
+    // Access custom menu items and their updater.
     const { menuFoods, setMenuFoods } = useContext(CartContext);
 
+    // Track menu search and filter selections.
     const [searchFood, setSearchFood] = useState("");
 
     const [filterCategory, setFilterCayegory] = useState("All");
 
     const [filterStatus, setFilterStatus] = useState("All");
 
+    // Validate the form and either add a food or update the selected food.
     const handleAddFood = (e) => {
         e.preventDefault();
 
@@ -50,10 +57,10 @@ function MenuManagenent() {
         }
 
         if (editId !== null) {
-            // Existing food update
+            // Replace the matching food while preserving its availability status.
             setMenuFoods((prevFoods) => prevFoods.map((food) => food.id === editId ? { ...foodData, id: editId, price: Number(foodData.price), isAvailable: food.isAvailable ?? true, } : food));
         } else {
-            // New food add
+            // Append a new food with a timestamp-based ID and available status.
             setMenuFoods((prevFoods) => [
                 ...prevFoods, {
                     ...foodData, id: Date.now(), price: Number(foodData.price), isAvailable: true,
@@ -70,6 +77,7 @@ function MenuManagenent() {
         setEditId(null);
     };
 
+    // Apply search, category, and availability filters to custom foods.
     const filterFoods = menuFoods.filter((food) => {
         const matchSearch = food.name.toLowerCase().includes(searchFood.toLowerCase());
         const matchCategory = filterCategory === "All" || food.category === filterCategory;
@@ -118,6 +126,7 @@ function MenuManagenent() {
 
                         if (!file) return;
 
+                        // Compress the selected image and save it in form state.
                         const compressedImage = await compressImage(file);
                         console.log(compressedImage.slice(0, 50));
 
@@ -132,7 +141,7 @@ function MenuManagenent() {
             </form>
 
             <div className="food-filters">
-                {/* Admin serach input */}
+                {/* Provide search and filter controls for the admin menu list. */}
                 <input
                     type="text"
                     placeholder="Search Food..."
@@ -156,6 +165,7 @@ function MenuManagenent() {
                     <option value="Unavailable">Unavailable</option>
                 </select>
 
+                {/* Reset every menu filter to its default value. */}
                 <button onClick={() => {
                     setSearchFood("");
                     setFilterCayegory("All");
@@ -166,6 +176,7 @@ function MenuManagenent() {
             <div className="food-list">
                 <h2>Food List</h2>
 
+                {/* Render filtered menu items and their management actions. */}
                 {filterFoods.map((food) => (
                     <div key={food.id} className="managed-food-card">
                         {typeof food.image === "string" && food.image.startsWith("data:image/") && (
@@ -181,9 +192,11 @@ function MenuManagenent() {
                         <p>{food.category}</p>
                         <p>Status : {food.isAvailable ? "Available" : "Unavailable"}</p>
 
+                        {/* Toggle availability without removing the food. */}
                         <button onClick={() => setMenuFoods((prevFoods) =>
                             prevFoods.map((item) => item.id === food.id ? { ...item, isAvailable: !item.isAvailable } : item))}>{food.isAvailable ? "Mark Unavailable" : "Mark Available"}</button>
 
+                        {/* Populate the form with the selected food for editing. */}
                         <button onClick={() => {
                             setFoodData({
                                 name: food.name,
@@ -195,6 +208,7 @@ function MenuManagenent() {
                             setEditId(food.id);
 
                         }}>Edit</button>
+                        {/* Remove the selected custom food from the menu. */}
                         <button onClick={() => setMenuFoods((prevFoods) => prevFoods.filter((item) => item.id !== food.id))}>Delete</button>
                     </div>
                 ))}

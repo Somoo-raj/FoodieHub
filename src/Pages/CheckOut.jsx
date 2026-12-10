@@ -5,6 +5,7 @@ import "./CheckOut.css";
 
 function Checkout() {
 
+    // Store customer details while the checkout form is being edited.
     const [formData, setFormData] = useState({
         name: "",
         phone: "",
@@ -14,34 +15,46 @@ function Checkout() {
         pincode: "",
     });
 
+    // Store the validated customer details used for the order.
     const [submittedData, setSubmittedData] = useState(null);
 
+    // Control whether submitted customer details can be edited.
     const [isEditing, setIsEditing] = useState(false);
 
+    // Access cart data and the functions that update cart and orders.
     const { cart, setCart, setOrders } = useContext(CartContext);
 
+    // Track whether the customer chooses delivery or pickup.
     const [deliveryType, setDeliveryType] = useState("delivery");
 
+    // Set the default payment option whenever the delivery type changes.
     useEffect(() => {
         setPaymentMethod(
             deliveryType === "delivery" ? "COD" : "Cash at Counter"
         );
     }, [deliveryType]);
 
+    // Store the selected payment method.
     const [paymentMethod, setPaymentMethod] = useState("COD");
 
+    // Track whether the order has been successfully placed.
     const [orderPlaced, setOrderPlaced] = useState(false);
 
+    // Control visibility of the UPI application choices.
     const [showUPIApps, setShowUPIApps] = useState(false);
 
+    // Store the UPI application selected by the customer.
     const [selectedUPIApp, setSelectedUPIApp] = useState("");
 
+    // Prevent repeated order placement after a successful UPI payment.
     const [isOrderPlaced, setIsOrderPlaced] = useState(false);
 
+    // Calculate the complete cart amount.
     const totalPrice = cart.reduce((total, item) => {
         return total + item.price * item.quantity;
     }, 0);
 
+    // Open UPI choices first, or place the order for other payment methods.
     const handlePayment = () => {
         if (paymentMethod === "UPI") {
             setShowUPIApps(true);
@@ -51,6 +64,7 @@ function Checkout() {
         handlePlaceOrder();
     }
 
+    // Create a new order, clear the cart, and display the success state.
     const handlePlaceOrder = () => {
         setOrders((prevOrders) => [
             ...prevOrders, {
@@ -72,6 +86,7 @@ function Checkout() {
         setCart([]);
     }
 
+    // Validate customer details and prepare them for payment and order creation.
     const handleSubmit = (e) => {
         e.preventDefault();
 
@@ -82,6 +97,7 @@ function Checkout() {
 
         setSubmittedData(formData);
 
+        // Log submitted details for development debugging.
         console.log(formData);
 
         setFormData({
@@ -99,6 +115,7 @@ function Checkout() {
         <div className="checkout-page">
             <h1>Checkout</h1>
 
+            {/* Let the customer choose home delivery or self pickup. */}
             <div className="delivery-options">
                 <h2>Choose Delivery Option</h2>
 
@@ -126,6 +143,7 @@ function Checkout() {
 
             </div>
 
+            {/* Collect required customer details and delivery address fields. */}
             <form className="checkout-form" onSubmit={handleSubmit}>
                 <input
                     type="text"
@@ -180,6 +198,7 @@ function Checkout() {
                 <button type="submit">Continue</button>
             </form>
 
+            {/* Show payment choices only after customer details are submitted. */}
             {submittedData && (
                 <>
                     <div className="payment-options">
@@ -236,6 +255,7 @@ function Checkout() {
 
                     {showUPIApps && (
                         <>
+                            {/* Let the customer select a UPI application. */}
                             <div className="upi-apps">
                                 <h2>Select UPI App</h2>
 
@@ -262,6 +282,7 @@ function Checkout() {
                 </>
             )}
 
+            {/* Display submitted details in editable or read-only form. */}
             {submittedData && (
                 <div className="customer-details">
                     <h2>Customer Details</h2>
@@ -330,6 +351,7 @@ function Checkout() {
                 </div>
             )}
 
+            {/* Show cart items, totals, and the final order action. */}
             {submittedData && !orderPlaced && (
                 <div className="order-summary">
                     <h2>Order Summary</h2>
@@ -353,6 +375,7 @@ function Checkout() {
                 </div>
             )}
 
+            {/* Confirm successful order placement. */}
             {orderPlaced && (
                 <div className="order-success">
                     <h2>🎉 Order Placed Successfully!</h2>

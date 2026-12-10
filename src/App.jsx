@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+// Shared layout and page components used by the application routes.
 import Navbar from "./components/Navbar";
 import Home from "./Pages/Home";
 import Menu from "./Pages/Menu";
@@ -15,8 +16,9 @@ function App() {
 
   return (
     <div className="app">
+      {/* Render the navigation bar on every page. */}
       <Navbar />
-      {/* Routes */}
+      {/* Define the page shown for each application URL. */}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/menu" element={<Menu />} />
@@ -28,6 +30,7 @@ function App() {
         <Route path="/menu-management" element={<MenuManagenent />} />
         <Route path="/food/:id" element={<FoodDetails />} />
       </Routes>
+      {/* Render the footer on every page. */}
       <Footer />
     </div>
   )

@@ -6,24 +6,32 @@ import FoodCard from "../components/FoodCard";
 import "./FoodDetails.css";
 
 function FoodDetails() {
+    // Read the selected food ID from the route.
     const { id } = useParams();
 
+    // Access the cart updater and administrator-created menu items.
     const { setCart, menuFoods } = useContext(CartContext);
 
     const navigate = useNavigate();
 
+    // Track the quantity selected by the customer.
     const [quantity, setQuantity] = useState(1);
 
+    // Reset quantity when a different food route is opened.
     useEffect(() => {
         setQuantity(1);
     }, [id]);
 
+    // Combine built-in foods with custom menu foods.
     const allFoods = [...foodsData, ...menuFoods];
 
+    // Find the food that matches the route parameter.
     const selectedFood = allFoods.find((food) => food.id === Number(id));
 
+    // Find other foods in the same category for recommendations.
     const similarFoods = allFoods.filter((food) => food.category === selectedFood.category && food.id !== selectedFood.id);
 
+    // Add the selected quantity to the cart or increase an existing item.
     const handleAddCart = () => {
         setCart((prevCart) => {
             const existingFood = prevCart.find((item) => item.id === selectedFood.id);
@@ -54,6 +62,7 @@ function FoodDetails() {
                         <p className="unavailable-text">Currently Unavailable</p>
                     ) : (
                         <>
+                            {/* Allow quantity selection and show the calculated total. */}
                             <div className="quantity-selector">
                                 <button onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}>-</button>
                                 <span>{quantity}</span>
@@ -72,6 +81,7 @@ function FoodDetails() {
 
                 </div>
             </div>
+            {/* Display foods from the same category as recommendations. */}
             <div className="similar-foods">
                 <h2>Similar Foods</h2>
 

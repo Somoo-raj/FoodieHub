@@ -5,22 +5,29 @@ import { useNavigate } from "react-router-dom";
 import "./OrderDetails.css";
 
 function OrderDetails() {
+    // Read the order ID from the route.
     const { id } = useParams();
 
+    // Access saved orders and the order updater.
     const { orders, setOrders } = useContext(CartContext);
 
     const navigate = useNavigate();
 
+    // Find the order matching the route parameter.
     const order = orders.find((item) => item.id === Number(id));
 
+    // Define the sequence used for order tracking.
     const statusSteps = ["Placed", "Preparing", "Ready", "Delivered"];
 
+    // Display a fallback when the requested order does not exist.
     if (!order) {
         return <h2>Order not found!</h2>
     }
 
+    // Convert the current status into its progress-step index.
     const currentStep = statusSteps.indexOf(order.status || "Placed");
 
+    // Ask for confirmation and mark the order as cancelled.
     const handleCancelOrder = () => {
         const confirmCancel = window.confirm("Are you sure you want to cancel this order?");
 
@@ -58,6 +65,7 @@ function OrderDetails() {
 
             <h3>Order Items</h3>
 
+            {/* Render each item with quantity and subtotal. */}
             {order.items.map((item) => (
                 <div key={item.id} className="order-item-card">
                     <img src={item.image} alt={item.name} />
@@ -71,6 +79,7 @@ function OrderDetails() {
             <div className="order-tracking">
                 <h3>Track Your Order</h3>
 
+                {/* Show cancellation status or the fulfillment progress steps. */}
                 {order.status === "Cancelled" ? (
                     <p>Order Canelled</p>
                 ) : (
@@ -85,6 +94,7 @@ function OrderDetails() {
                 )}
             </div>
 
+            {/* Allow cancellation only for active, non-delivered orders. */}
             {order.status !== "Cancelled" && order.status !== "Delivered" && (
                 <button className="cancel-order-btn" onClick={handleCancelOrder}>Cancel Order</button>
             )}
