@@ -11,7 +11,6 @@
   );
   padding: 16px clamp(12px, 3vw, 40px);
   gap: 20px;
-  flex-wrap: wrap;
   border-bottom: 1px solid #383838;
 }
 
@@ -103,8 +102,8 @@
     opacity: 0;
     visibility: hidden;
     transition:
-      max-height 0.3s ease,
-      opacity 0.3s ease;
+      max-height 0.25s ease,
+      opacity 0.2s ease;
   }
 
   .nav-links.show {
