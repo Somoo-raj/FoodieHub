@@ -80,8 +80,10 @@ function FoodDetails() {
                                 Total : ₹ {selectedFood.price * quantity}
                             </p>
 
-                            {!isAdded && (
+                            {!isAdded ? (
                                 <button onClick={handleAddCart} className="add-cart-btn">Add to Cart</button>
+                            ) : (
+                                <button onClick={() => navigate("/cart")} className="view-cart-btn">View Cart 🛒</button>
                             )}
                         </>
                     )}
