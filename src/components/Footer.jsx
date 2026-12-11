@@ -4,7 +4,7 @@ function Footer() {
     return (
         // Display brand information, navigation links, social links, and contact details.
         <footer className="footer">
-            <h2>Foodie<span>Hub</span></h2>
+            <h2>Yum<span>Ora</span></h2>
 
             <p>Delicious food, delivered with love ❤️</p>
 
@@ -22,7 +22,7 @@ function Footer() {
 
             <div className="footer-contact">
                 <p>📍 India</p>
-                <p>✉ support@foodiehub.com</p>
+                <p>✉ support@yumora.com</p>
                 <p>📞 +91 XXXXX XXXXX</p>
                 <p>🧑‍💻 : SONU KUMAR</p>
             </div>

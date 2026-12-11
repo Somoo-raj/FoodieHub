@@ -64,7 +64,7 @@ function Home() {
         <>
             {/* Display the main promotional section and menu navigation action. */}
             <section className="hero-section">
-                <h1>Delicious Food, Delivered Fast</h1>
+                <h1>Every Bite, A Little Happiness.</h1>
                 <p>Fresh, tasty meals delivered straight to your door.</p>
                 <button onClick={() => navigate("/menu")}>Order Now</button>
             </section>

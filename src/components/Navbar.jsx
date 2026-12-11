@@ -18,7 +18,7 @@ function Navbar() {
 
     return (
         <nav className="nav">
-            <h2 className="nav-brand">Foodie<span>Hub</span></h2>
+            <h2 className="nav-brand">Yum<span>ora</span></h2>
             {/* Toggle the mobile menu icon and visibility state. */}
             <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "✘" : "☰"}</button>
             {/* Render navigation links and show the current cart item count. */}
