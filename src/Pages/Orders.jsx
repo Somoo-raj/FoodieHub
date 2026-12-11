@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import "./Orders.css";
@@ -6,6 +6,8 @@ import "./Orders.css";
 function Orders() {
     // Access saved orders and the cart updater.
     const { orders, setCart } = useContext(CartContext);
+
+    const navigate = useNavigate();
 
     // Add every item from a cancelled order back into the cart.
     const handleReorder = (order) => {
@@ -48,8 +50,8 @@ function Orders() {
 
                         <div className="order-items">
                             {/* Render every item included in the order. */}
-                            {order.items.map((item) => (
-                                <div className="order-item" key={item.id}>
+                            {order.items.map((item, index) => (
+                                <div className="order-item" key={item.id} onClick={() => navigate(`/order-item/${order.id}/${index}`)} style={{ cursor: "pointer" }}>
                                     <img src={item.image} alt={item.name} />
                                     <div>
                                         <p>{item.name}</p>
