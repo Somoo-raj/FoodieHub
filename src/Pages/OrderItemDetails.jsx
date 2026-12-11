@@ -11,13 +11,15 @@ function OrderItemDetails() {
 
     const { orderId, itemIndex } = useParams();
 
-    const { orders } = useContext(CartContext);
+    const { orders, menuFoods } = useContext(CartContext);
 
     const navigate = useNavigate();
 
     const order = orders.find((item) => String(item.id) === orderId);
 
     const food = isAdmin ? order?.items[Number(itemIndex)] : order?.items[Number(itemIndex)];
+
+    const currentFood = menuFoods.find((item) => item.id === food.id);
 
     if (!food) {
         return (
@@ -52,9 +54,11 @@ function OrderItemDetails() {
                         </div>
                         <div>
                             <dt>Quantity</dt>
-                            {!isAdmin && (
-                                <dd>{food.quantity}</dd>
-                            )}
+                            <dd>{food.quantity}</dd>
+                        </div>
+                        <div>
+                            <dt>Availability</dt>
+                            {currentFood?.isAvailable ? <dd style={{ color: "green" }}>Available</dd> : <dd style={{ color: "red" }}>Unavailable</dd>}
                         </div>
                         <div className="order-item-total">
                             <dt>Total</dt>
