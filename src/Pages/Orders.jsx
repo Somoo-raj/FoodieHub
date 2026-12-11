@@ -5,7 +5,7 @@ import "./Orders.css";
 
 function Orders() {
     // Access saved orders and the cart updater.
-    const { orders, setCart } = useContext(CartContext);
+    const { orders, setCart, menuFoods } = useContext(CartContext);
 
     const navigate = useNavigate();
 
@@ -53,9 +53,11 @@ function Orders() {
                             {order.items.map((item, index) => (
                                 <div className="order-item" key={item.id} onClick={() => navigate(`/order-item/${order.id}/${index}`)} style={{ cursor: "pointer" }}>
                                     <img src={item.image} alt={item.name} />
+
                                     <div>
                                         <p>{item.name}</p>
                                         <p>Quantity : {item.quantity}</p>
+                                        <p>{menuFoods.find((menuItem) => menuItem.id === item.id)?.isAvailable ? "Available" : <span style={{ color: "red" }}>Unavailable</span>}</p>
                                     </div>
                                 </div>
                             ))}
