@@ -6,7 +6,8 @@ function Footer() {
         <footer className="footer">
             <h2>Yum<span>Ora</span></h2>
 
-            <p>Delicious food, delivered with love ❤️</p>
+            <p className="heading">Every Bite, A Little Happiness ❤️</p>
+            <p className="middle-heading">Food Ordering App</p>
 
             <div className="footer-links">
                 <a href="/">Home</a>
@@ -28,7 +29,7 @@ function Footer() {
             </div>
 
             <div className="footer-bottom">
-                <p>© 2026 FoodieHub. All rights reserved.</p>
+                <p>© 2026 Yumora. All rights reserved.</p>
             </div>
         </footer>
     )

@@ -39,7 +39,7 @@
   color: #ff6b35;
   font-size: 35px;
   font-weight: 800;
-  padding: 12px 14px;
+  padding: 10px 12px;
   margin: 0;
   letter-spacing: 1px;
 }
@@ -83,7 +83,7 @@
   .nav-brand {
     order: 1;
     font-size: 27px;
-    padding: 10px 12px;
+    padding: 8px 10px;
   }
 
   .menu-toggle {

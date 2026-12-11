@@ -16,9 +16,14 @@
   color: #ff7a00;
 }
 
-.footer p {
+.heading {
   color: #aaa;
-  margin-bottom: 20px;
+  font-size: 17px;
+}
+
+.middle-heading {
+  color: #aaa;
+  font-size: 12px;
 }
 
 .footer-links {
@@ -38,13 +43,13 @@
   color: #ff7a00;
 }
 
-.footer-button {
+.footer-bottom {
   border-top: 1px solid #333;
   padding-top: 20px;
   margin-top: 25px;
 }
 
-.footer-button p {
+.footer-bottom p {
   margin: 0;
   font-size: 14px;
 }
@@ -91,7 +96,7 @@
     gap: 18px;
   }
 
-  .footer-button p {
+  .footer-bottom p {
     font-size: 12px;
   }
 }
