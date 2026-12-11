@@ -17,6 +17,9 @@ function FoodDetails() {
     // Track the quantity selected by the customer.
     const [quantity, setQuantity] = useState(1);
 
+    // For hide cart and increment or decrement buttons 
+    const [isAdded, setIsAdded] = useState(false);
+
     // Reset quantity when a different food route is opened.
     useEffect(() => {
         setQuantity(1);
@@ -42,7 +45,9 @@ function FoodDetails() {
 
             return [...prevCart, { ...selectedFood, quantity }];
         });
-    }
+
+        setIsAdded(true);
+    };
 
     return (
         <>
@@ -63,17 +68,21 @@ function FoodDetails() {
                     ) : (
                         <>
                             {/* Allow quantity selection and show the calculated total. */}
-                            <div className="quantity-selector">
-                                <button onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}>-</button>
-                                <span>{quantity}</span>
-                                <button onClick={() => setQuantity((prev) => prev + 1)}>+</button>
-                            </div>
+                            {!isAdded && (
+                                <div className="quantity-selector">
+                                    <button onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}>-</button>
+                                    <span>{quantity}</span>
+                                    <button onClick={() => setQuantity((prev) => prev + 1)}>+</button>
+                                </div>
+                            )}
 
                             <p className="total-price">
                                 Total : ₹ {selectedFood.price * quantity}
                             </p>
 
-                            <button onClick={handleAddCart} className="add-cart-btn">Add to Cart</button>
+                            {!isAdded && (
+                                <button onClick={handleAddCart} className="add-cart-btn">Add to Cart</button>
+                            )}
                         </>
                     )}
 
