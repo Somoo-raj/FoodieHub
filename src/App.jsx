@@ -29,6 +29,7 @@ function App() {
         <Route path="/order/:id" element={<OrderDetails />} />
         <Route path="/order-item/:orderId/:itemIndex" element={<OrderItemDetails />} />
         <Route path="/admin" element={<Admin />} />
+        <Route path="/admin-item/:orderId/:itemIndex" element={<OrderItemDetails />} />
         <Route path="/menu-management" element={<MenuManagenent />} />
         <Route path="/food/:id" element={<FoodDetails />} />
       </Routes>

@@ -1,9 +1,13 @@
 import { useContext } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { CartContext } from "../context/CartContext";
 import "./OrderItemDetails.css";
 
 function OrderItemDetails() {
+
+    const location = useLocation();
+
+    const isAdmin = location.pathname.startsWith("/admin-item");
 
     const { orderId, itemIndex } = useParams();
 
@@ -13,7 +17,7 @@ function OrderItemDetails() {
 
     const order = orders.find((item) => String(item.id) === orderId);
 
-    const food = order?.items[Number(itemIndex)];
+    const food = isAdmin ? order?.items[Number(itemIndex)] : order?.items[Number(itemIndex)];
 
     if (!food) {
         return (
@@ -48,16 +52,20 @@ function OrderItemDetails() {
                         </div>
                         <div>
                             <dt>Quantity</dt>
-                            <dd>{food.quantity}</dd>
+                            {!isAdmin && (
+                                <dd>{food.quantity}</dd>
+                            )}
                         </div>
                         <div className="order-item-total">
                             <dt>Total</dt>
-                            <dd>₹{food.price * food.quantity}</dd>
+                            {!isAdmin && (
+                                <dd>₹{food.price * food.quantity}</dd>
+                            )}
                         </div>
                     </dl>
 
-                    <button type="button" onClick={() => navigate("/orders")}>
-                        Back to Orders
+                    <button type="button" onClick={() => navigate(isAdmin ? "/admin" : "/orders")}>
+                        {isAdmin ? "Back to Admin" : "Back to Orders"}
                     </button>
                 </div>
             </section>
