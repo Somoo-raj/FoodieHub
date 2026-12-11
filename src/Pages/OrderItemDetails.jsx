@@ -39,6 +39,7 @@ function OrderItemDetails() {
                 <div className="order-item-content">
                     <p className="order-item-eyebrow">Order item</p>
                     <h1 id="order-item-title">{food.name}</h1>
+                    <span>{food.description}</span>
 
                     <dl className="order-item-summary">
                         <div>

@@ -6,7 +6,11 @@
   align-items: center;
   padding: 48px 20px;
   background:
-    radial-gradient(circle at top left, rgba(255, 140, 0, 0.12), transparent 34%),
+    radial-gradient(
+      circle at top left,
+      rgba(255, 140, 0, 0.12),
+      transparent 34%
+    ),
     #0b0b0b;
 }
 
@@ -61,6 +65,11 @@
   letter-spacing: -0.8px;
 }
 
+.order-item-content span {
+  color: #aaa;
+  font-size: 15px;
+}
+
 .order-item-summary {
   margin: 0 0 30px;
 }
@@ -110,7 +119,10 @@
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .order-item-content button:hover,

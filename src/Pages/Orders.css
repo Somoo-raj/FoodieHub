@@ -90,9 +90,17 @@
   flex-direction: row;
   align-items: center;
   gap: 15px;
-  padding: 10px;
-  background: #292929;
+  padding: 10px 15px;
+  margin: 12px 0;
+  background: #252525;
+  border: 1px solid #383838;
   border-radius: 10px;
+  transition: 0.3s ease;
+}
+
+.order-item:hover {
+  border-color: #ff8c00;
+  transform: translateY(-2px);
 }
 
 .order-item > div {
