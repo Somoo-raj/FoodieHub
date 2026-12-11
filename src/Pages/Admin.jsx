@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 import { CartContext } from "../context/CartContext";
 import "./Admin.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Admin() {
 
@@ -10,6 +10,8 @@ function Admin() {
 
     // Track the status selected for filtering the complete order list.
     const [selectedStatus, setSelectedStatus] = useState("All");
+
+    const navigate = useNavigate();
 
     // Calculate dashboard totals from the saved orders.
     const totalOrders = orders.filter((order) => order.status !== "Cancelled").length;
@@ -103,8 +105,8 @@ function Admin() {
                             <p className="payment-status">Payment Status : {order.paymentStatus || "N/A"}</p>
 
                             <div className="admin-order-items">
-                                {order.items?.map((item) => (
-                                    <div key={item.id} className="admin-order-item">
+                                {order.items?.map((item, index) => (
+                                    <div key={item.id} className="admin-order-item" onClick={() => navigate(`/order-item/${order.id}/${index}`)} style={{ cursor: "pointer" }}>
                                         <img src={item.image} alt={item.name} />
                                         <div>
                                             <p>{item.name}</p>
@@ -141,8 +143,8 @@ function Admin() {
 
 
                         <div className="admin-order-items">
-                            {order.items?.map((item) => (
-                                <div key={item.id} className="admin-order-item">
+                            {order.items?.map((item, index) => (
+                                <div key={item.id} className="admin-order-item" onClick={() => navigate(`/order-item/${order.id}/${index}`)} style={{ cursor: "pointer" }}>
                                     <img src={item.image} alt={item.name} />
                                     <div>
                                         <p>{item.name}</p>
