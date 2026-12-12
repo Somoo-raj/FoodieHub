@@ -139,11 +139,17 @@
   }
 
   .order-item > div p {
-    font-size: 14px;
+    font-size: 12px;
   }
   
   .order-item img {
     width: 70px;
     height: 70px;
   }
+  
+  .order-item {
+  gap: 15px;
+  padding: 8px 8px;
+  }
+  
   }
