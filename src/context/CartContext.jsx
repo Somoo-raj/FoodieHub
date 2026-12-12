@@ -26,14 +26,26 @@ export function CartProvider({ children }) {
   const savedFoods = localStorage.getItem("menuFoods");
 
   if (!savedFoods) {
-    return foodData;
+    return foodData.map((food) => ({
+  ...food,
+  isAvailable: food.isAvailable ?? true
+}));
   }
 
   const saved = JSON.parse(savedFoods);
 
   const permanentFoods = foodData.map((food) => {
-    return saved.find((item) => item.id === food.id) || food;
-  });
+  const savedFood = saved.find(
+    (item) => String(item.id) === String(food.id)
+  );
+
+  return {
+  ...food,
+  ...savedFood,
+  isAvailable: savedFood?.isAvailable ?? food.isAvailable ?? true
+};
+      
+});
 
   const extraFoods = saved.filter(
     (item) => !foodData.some((food) => food.id === item.id)
