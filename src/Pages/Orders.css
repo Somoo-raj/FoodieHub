@@ -133,4 +133,17 @@
   .order-card h3 {
     text-align: center;
   }
-}
+
+  .order-item > div {
+    gap: 15px;
+  }
+
+  .order-item > div p {
+    font-size: 14px;
+  }
+  
+  .order-item img {
+    width: 70px;
+    height: 70px;
+  }
+  }
