@@ -179,12 +179,12 @@ function MenuManagenent() {
                 {/* Render filtered menu items and their management actions. */}
                 {filterFoods.map((food) => (
                     <div key={food.id} className="managed-food-card">
-                        {typeof food.image === "string" && food.image.startsWith("data:image/") && (
+                        {typeof food.image === "string" && food.image && (
                             <img
-                                src={food.image}
-                                alt={food.name}
-                                width="100"
-                            />
+                             src={food.image}
+                             alt={food.name}
+                             width="100"
+                             />
                         )}
 
                         <h3>{food.name}</h3>
