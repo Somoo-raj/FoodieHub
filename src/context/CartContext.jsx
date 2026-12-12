@@ -1,4 +1,7 @@
 import { createContext, useState, useEffect } from "react";
+
+import foodData from "../data/foods";
+
 // Create a shared context for cart, order, and custom menu data.
 export const CartContext = createContext();
 
@@ -19,10 +22,25 @@ export function CartProvider({ children }) {
     });
 
     // Restore administrator-created menu items from browser storage.
-    const [menuFoods, setMenuFoods] = useState(() => {
-        const savedFoods = localStorage.getItem("menuFoods");
-        return savedFoods ? JSON.parse(savedFoods) : [];
-    });
+  const [menuFoods, setMenuFoods] = useState(() => {
+  const savedFoods = localStorage.getItem("menuFoods");
+
+  if (!savedFoods) {
+    return foodData;
+  }
+
+  const saved = JSON.parse(savedFoods);
+
+  const permanentFoods = foodData.map((food) => {
+    return saved.find((item) => item.id === food.id) || food;
+  });
+
+  const extraFoods = saved.filter(
+    (item) => !foodData.some((food) => food.id === item.id)
+  );
+
+  return [...permanentFoods, ...extraFoods];
+});
 
     // Persist order changes whenever the orders state updates.
     useEffect(() => {
