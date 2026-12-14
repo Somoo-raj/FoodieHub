@@ -52,7 +52,7 @@ function Orders() {
 
                             return (
                                 <h3 key={item.id} style={{ color: "red" }}>
-                                    {currentFood?.isAvailable === false && "Item Unavailable"}
+                                    {currentFood?.isAvailable === false && `${item.name} Unavailable`}
                                 </h3>
                             )
                         })}
