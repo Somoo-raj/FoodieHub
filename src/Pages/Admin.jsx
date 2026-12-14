@@ -141,7 +141,6 @@ function Admin() {
                         )}
                         <p className="payment-status">Payment Status : {order.paymentStatus || "N/A"}</p>
 
-
                         <div className="admin-order-items">
                             {order.items?.map((item, index) => (
                                 <div key={item.id} className="admin-order-item" onClick={() => navigate(`/admin-item/${order.id}/${index}`)} style={{ cursor: "pointer" }}>

@@ -9,7 +9,7 @@ function OrderDetails() {
     const { id } = useParams();
 
     // Access saved orders and the order updater.
-    const { orders, setOrders } = useContext(CartContext);
+    const { orders, setOrders, menuFoods } = useContext(CartContext);
 
     const navigate = useNavigate();
 
@@ -26,6 +26,12 @@ function OrderDetails() {
 
     // Convert the current status into its progress-step index.
     const currentStep = statusSteps.indexOf(order.status || "Placed");
+
+    const hasUnavailableItem = order.items.some((item) => {
+        const currentFood = menuFoods.find((food) => String(food.id) === String(item.id));
+
+        return currentFood?.isAvailable === false;
+    });
 
     // Ask for confirmation and mark the order as cancelled.
     const handleCancelOrder = () => {
@@ -76,23 +82,29 @@ function OrderDetails() {
 
             <h2 className="order-total">Total Amount : ₹ {order.total}</h2>
 
-            <div className="order-tracking">
-                <h3>Track Your Order</h3>
+            {hasUnavailableItem ? (
+                <div className="order-tracking">
+                    <h3 style={{ color: 'red', letterSpacing: '1px' }}>Unavailable</h3>
+                </div>
+            ) : (
+                <div className="order-tracking">
+                    <h3>Track Your Order</h3>
 
-                {/* Show cancellation status or the fulfillment progress steps. */}
-                {order.status === "Cancelled" ? (
-                    <p>Order Canelled</p>
-                ) : (
-                    <div className="tracking-steps">
-                        {statusSteps.map((step, index) => (
-                            <div key={step} className={index <= currentStep ? "step active" : "step"}>
-                                <span>{index + 1}</span>
-                                <p>{step}</p>
-                            </div>
-                        ))}
-                    </div>
-                )}
-            </div>
+                    {/* Show cancellation status or the fulfillment progress steps. */}
+                    {order.status === "Cancelled" ? (
+                        <p>Order Canelled</p>
+                    ) : (
+                        <div className="tracking-steps">
+                            {statusSteps.map((step, index) => (
+                                <div key={step} className={index <= currentStep ? "step active" : "step"}>
+                                    <span>{index + 1}</span>
+                                    <p>{step}</p>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            )}
 
             {/* Allow cancellation only for active, non-delivered orders. */}
             {order.status !== "Cancelled" && order.status !== "Delivered" && (

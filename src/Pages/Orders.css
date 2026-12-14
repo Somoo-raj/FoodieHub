@@ -37,7 +37,8 @@
   color: #ff8c00;
   text-align: center;
   border-top: 1px solid #333;
-  padding-top: 12px;
+  letter-spacing: 1px;
+  padding-top: 15px;
 }
 
 .order-card a,
@@ -106,7 +107,7 @@
 .order-item > div {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 20px;
 }
 
 .order-item img {
@@ -134,22 +135,8 @@
     text-align: center;
   }
 
-  .order-item > div {
-    gap: 15px;
-  }
-
-  .order-item > div p {
-    font-size: 12px;
-  }
-
   .order-item img {
-    width: 70px;
+    width: 80px;
     height: 70px;
-  }
-
-  .order-item {
-    flex-wrap: wrap;
-    gap: 15px;
-    padding: 8px 8px;
   }
 }

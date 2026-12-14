@@ -44,9 +44,18 @@ function Orders() {
                         <p>Date : {order.date}</p>
                         <p>Name : {order.customer.name}</p>
                         <p>Delivery : {" "} {order.deliveryType === "delivery" ? "Home Delivery" : "Self Pickup"}</p>
+                        <p>Status : {order.status || "Placed"}</p>
 
                         <h3>Total : ₹ {order.total}</h3>
-                        <p>Status : {order.status || "Placed"}</p>
+                        {order.items?.map((item) => {
+                            const currentFood = menuFoods.find((food) => String(food.id) === String(item.id));
+
+                            return (
+                                <h3 key={item.id} style={{ color: "red" }}>
+                                    {currentFood?.isAvailable === false && "Item Unavailable"}
+                                </h3>
+                            )
+                        })}
 
                         <div className="order-items">
                             {/* Render every item included in the order. */}
@@ -57,7 +66,6 @@ function Orders() {
                                     <div>
                                         <p>{item.name}</p>
                                         <p>Quantity : {item.quantity}</p>
-                                        <p>{menuFoods.find((menuItem) => menuItem.id === item.id)?.isAvailable ? "Available" : <span style={{ color: "red" }}>Unavailable</span>}</p>
                                     </div>
                                 </div>
                             ))}
