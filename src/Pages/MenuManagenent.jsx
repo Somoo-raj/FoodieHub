@@ -181,10 +181,10 @@ function MenuManagenent() {
                     <div key={food.id} className="managed-food-card">
                         {typeof food.image === "string" && food.image && (
                             <img
-                             src={food.image}
-                             alt={food.name}
-                             width="100"
-                             />
+                                src={food.image}
+                                alt={food.name}
+                                width="100"
+                            />
                         )}
 
                         <h3>{food.name}</h3>
@@ -194,7 +194,7 @@ function MenuManagenent() {
 
                         {/* Toggle availability without removing the food. */}
                         <button onClick={() => setMenuFoods((prevFoods) =>
-                            prevFoods.map((item) => item.id === food.id ? { ...item, isAvailable: !item.isAvailable } : item))}>{food.isAvailable ? "Mark Unavailable" : "Mark Available"}</button>
+                            prevFoods.map((item) => String(item.id) === String(food.id) ? { ...item, isAvailable: !item.isAvailable } : item))}>{food.isAvailable ? "Mark Unavailable" : "Mark Available"}</button>
 
                         {/* Populate the form with the selected food for editing. */}
                         <button onClick={() => {
