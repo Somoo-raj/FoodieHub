@@ -209,7 +209,7 @@ function MenuManagenent() {
 
                         }}>Edit</button>
                         {/* Remove the selected custom food from the menu. */}
-                        <button onClick={() => setMenuFoods((prevFoods) => prevFoods.filter((item) => item.id !== food.id))}>Delete</button>
+                        <button onClick={() => setMenuFoods((prevFoods) => prevFoods.filter((item) => String(item.id) !== String(food.id)))}>Delete</button>
                     </div>
                 ))}
             </div>
