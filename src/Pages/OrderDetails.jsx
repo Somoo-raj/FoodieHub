@@ -84,7 +84,7 @@ function OrderDetails() {
 
             {hasUnavailableItem ? (
                 <div className="order-tracking">
-                    <h3 style={{ color: 'red', letterSpacing: '1px' }}>Unavailable</h3>
+                    <h3 style={{ color: 'red', letterSpacing: '1px' }}>Item Unavailable</h3>
                 </div>
             ) : (
                 <div className="order-tracking">
