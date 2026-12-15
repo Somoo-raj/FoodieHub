@@ -35,35 +35,46 @@ function Cart() {
 
             {/* Render each cart item with quantity controls and removal action. */}
             <div className="cart-items">
-                {cart.map((food, index) => (
-                    <div key={food.id} className="cart-item">
-                        <img src={food.image} alt={food.name} />
+                {cart.map((food, index) => {
+    const currentFood = menuFoods.find(
+        (item) => String(item.id) === String(food.id)
+    );
 
-                        <h3>{food.name}</h3>
-                        <p>₹ {food.price}</p>
+    const isUnavailable = currentFood?.isAvailable === false;
 
-                        {food.isAvailable === false ? (
-                            <p className="cart-unavailbility">Currently Unavailable</p>
-                        ) : (
-                            <div className="quantity-controls">
-                                <button onClick={() => handleQuantityChange(food.id, -1)}>-</button>
+    return (
+        <div key={food.id} className="cart-item">
+            <img src={food.image} alt={food.name} />
+            <h3>{food.name}</h3>
+            <p>₹ {food.price}</p>
 
-                                <span>{food.quantity}</span>
+            {isUnavailable ? (
+                <p className="cart-unavailable">
+                    Currently Unavailable
+                </p>
+            ) : (
+                <div className="quantity-controls">
+                    <button onClick={() => handleQuantityChange(food.id, -1)}>
+                        -
+                    </button>
 
-                                <button onClick={() => handleQuantityChange(food.id, 1)}>+</button>
-                            </div>
-                        )}
+                    <span>{food.quantity}</span>
 
-                        <button
-                            className="remove-btn"
-                            onClick={() => handleRemove(index)}
-                        >
-                            Remove
-                        </button>
-                    </div>
-                ))}
-            </div>
+                    <button onClick={() => handleQuantityChange(food.id, 1)}>
+                        +
+                    </button>
+                </div>
+            )}
 
+            <button
+                className="remove-btn"
+                onClick={() => handleRemove(index)}
+            >
+                Remove
+            </button>
+        </div>
+    );
+})}
             {/* Show the total and checkout action only when the cart has items. */}
             {cart.length > 0 && (
                 <div className="cart-total">
