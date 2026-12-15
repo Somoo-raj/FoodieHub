@@ -9,6 +9,8 @@ function OrderItemDetails() {
 
     const isAdmin = location.pathname.startsWith("/admin-item");
 
+    const isOrder = location.pathname.startsWith("/order-item");
+
     const { orderId, itemIndex } = useParams();
 
     const { orders, menuFoods } = useContext(CartContext);
@@ -62,9 +64,7 @@ function OrderItemDetails() {
                         </div>
                         <div className="order-item-total">
                             <dt>Total</dt>
-                            {!isAdmin && (
-                                <dd>₹{food.price * food.quantity}</dd>
-                            )}
+                            <dd>₹{food.price * food.quantity}</dd>
                         </div>
                     </dl>
 

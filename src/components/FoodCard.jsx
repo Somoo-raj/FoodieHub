@@ -11,10 +11,10 @@ function FoodCard({ food }) {
     // Add one unit of the selected food or increase its existing cart quantity.
     const handleAddToCart = () => {
         setCart((prevCart) => {
-            const existingFood = prevCart.find((item) => item.id === food.id);
+            const existingFood = prevCart.find((item) => String(item.id) === String(food.id));
 
             if (existingFood) {
-                return prevCart.map((item) => item.id === food.id ? { ...item, quantity: item.quantity + 1 } : item);
+                return prevCart.map((item) => String(item.id) === String(food.id) ? { ...item, quantity: item.quantity + 1 } : item);
             }
 
             return [...prevCart, { ...food, quantity: 1 }];

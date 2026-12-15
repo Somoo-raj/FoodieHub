@@ -58,7 +58,7 @@ function MenuManagenent() {
 
         if (editId !== null) {
             // Replace the matching food while preserving its availability status.
-            setMenuFoods((prevFoods) => prevFoods.map((food) => food.id === editId ? { ...foodData, id: editId, price: Number(foodData.price), isAvailable: food.isAvailable ?? true, } : food));
+            setMenuFoods((prevFoods) => prevFoods.map((food) => String(food.id) === String(editId) ? { ...foodData, id: editId, price: Number(foodData.price), isAvailable: food.isAvailable ?? true, } : food));
         } else {
             // Append a new food with a timestamp-based ID and available status.
             setMenuFoods((prevFoods) => [

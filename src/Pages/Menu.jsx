@@ -1,6 +1,5 @@
 import { useState, useContext, useMemo } from "react";
 import { CartContext } from "../context/CartContext";
-import foodsData from "../data/foods";
 import FoodCard from "../components/FoodCard";
 import "./Menu.css";
 
@@ -13,7 +12,7 @@ function Menu() {
     const [category, setCategory] = useState("All");
 
     // Combine built-in and administrator-created foods.
-    const allFoods = useMemo(() => [...foodsData, ...menuFoods], [menuFoods]);
+    const allFoods = useMemo(() => [...menuFoods], [menuFoods]);
 
     // Keep only foods that match both search and category filters.
     const filteredFood = useMemo(() => {

@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState, useContext } from "react";
 import { CartContext } from "../context/CartContext";
-import foodData from "../data/foods";
 import FoodCard from "../components/FoodCard";
 import CategoryFilter from "../components/CategoryFilter";
 import SearchBar from "../components/SearchBar";
@@ -50,7 +49,7 @@ function Home() {
     }, []);
 
     // Combine built-in, API, and custom menu foods.
-    const allFoods = [...foodData, ...apiFoods, ...menuFoods];
+    const allFoods = [...apiFoods, ...menuFoods];
 
     // Apply both category and name-search filters.
     const filteredFood = allFoods.filter((food) => {

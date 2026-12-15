@@ -163,7 +163,7 @@ function Admin() {
                             <select value={order.status || "Placed"} onChange={(e) => {
                                 const newStatus = e.target.value;
 
-                                setOrders((prevOrders) => prevOrders.map((item) => item.id === order.id ? { ...item, status: newStatus } : item));
+                                setOrders((prevOrders) => prevOrders.map((item) => String(item.id) === String(order.id) ? { ...item, status: newStatus } : item));
                             }}>
                                 <option value="Placed">Placed</option>
                                 <option value="Preparing">Preparing</option>

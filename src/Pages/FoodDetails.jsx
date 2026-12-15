@@ -1,7 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useContext, useState, useEffect } from "react";
 import { CartContext } from "../context/CartContext";
-import foodsData from "../data/foods";
 import FoodCard from "../components/FoodCard";
 import "./FoodDetails.css";
 
@@ -26,21 +25,25 @@ function FoodDetails() {
     }, [id]);
 
     // Combine built-in foods with custom menu foods.
-    const allFoods = [...foodsData, ...menuFoods];
+    const allFoods = [...menuFoods];
 
     // Find the food that matches the route parameter.
-    const selectedFood = allFoods.find((food) => food.id === Number(id));
+    const selectedFood = allFoods.find((food) => String(food.id) === String(id));
+
+    if (!selectedFood) {
+        return <h2>Food not found!</h2>;
+    }
 
     // Find other foods in the same category for recommendations.
-    const similarFoods = allFoods.filter((food) => food.category === selectedFood.category && food.id !== selectedFood.id);
+    const similarFoods = allFoods.filter((food) => food.category === selectedFood.category && String(food.id) !== String(selectedFood.id));
 
     // Add the selected quantity to the cart or increase an existing item.
     const handleAddCart = () => {
         setCart((prevCart) => {
-            const existingFood = prevCart.find((item) => item.id === selectedFood.id);
+            const existingFood = prevCart.find((item) => String(item.id) === String(selectedFood.id));
 
             if (existingFood) {
-                return prevCart.map((item) => item.id === selectedFood.id ? { ...item, quantity: item.quantity + quantity } : item);
+                return prevCart.map((item) => String(item.id) === String(selectedFood.id) ? { ...item, quantity: item.quantity + quantity } : item);
             }
 
             return [...prevCart, { ...selectedFood, quantity }];
