@@ -40,7 +40,8 @@
 
 .cart-items {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 340px));
+  justify-content: center;
   gap: 20px;
 }
 
@@ -222,7 +223,6 @@
 
   .cart-items {
     grid-template-columns: 1fr;
-    gap: 15px;
   }
 
   .cart-item {
