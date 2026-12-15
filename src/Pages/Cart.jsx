@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { CartContext } from "../context/CartContext";
@@ -55,63 +54,37 @@ function Cart() {
 
                     // Find the latest food data from Menu Management.
                     const currentFood = menuFoods.find(
-                        (item) =>
-                            String(item.id) === String(food.id)
-                    );
+                        (item) => String(item.id) === String(food.id));
 
                     // Check current availability.
-                    const isUnavailable =
-                        currentFood?.isAvailable === false;
+                    const isUnavailable = currentFood?.isAvailable === false;
 
                     return (
                         <div key={food.id} className="cart-item">
-
                             <img
                                 src={food.image}
                                 alt={food.name}
                             />
 
                             <h3>{food.name}</h3>
-
                             <p>₹ {food.price}</p>
 
                             {/* Availability or Quantity Controls */}
                             {isUnavailable ? (
-                                <p className="cart-unavailable">
-                                    Currently Unavailable
-                                </p>
+                                <p className="cart-unavailable">Currently Unavailable</p>
                             ) : (
                                 <div className="quantity-controls">
-
-                                    <button
-                                        onClick={() =>
-                                            handleQuantityChange(food.id, -1)
-                                        }
-                                    >
-                                        -
-                                    </button>
+                                    <button onClick={() => handleQuantityChange(food.id, -1)}>-</button>
 
                                     <span>{food.quantity}</span>
 
-                                    <button
-                                        onClick={() =>
-                                            handleQuantityChange(food.id, 1)
-                                        }
-                                    >
-                                        +
-                                    </button>
-
+                                    <button onClick={() => handleQuantityChange(food.id, 1)}>+</button>
                                 </div>
                             )}
 
                             {/* Remove Button */}
                             <button
-                                className="remove-btn"
-                                onClick={() => handleRemove(index)}
-                            >
-                                Remove
-                            </button>
-
+                                className="remove-btn" onClick={() => handleRemove(index)}>Remove</button>
                         </div>
                     );
                 })}
