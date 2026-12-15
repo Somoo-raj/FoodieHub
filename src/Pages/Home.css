@@ -94,6 +94,13 @@
   box-sizing: border-box;
 }
 
+.food-container .no-food-found {
+  grid-column: 1 / -1;
+  width: 100%;
+  text-align: center;
+  margin: 30px 0;
+}
+
 /* .food-container {
   display: flex;
   justify-content: center;
