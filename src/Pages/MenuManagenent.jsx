@@ -186,42 +186,83 @@ function MenuManagenent() {
 
                 {/* Render filtered menu items and their management actions. */}
                 {filterFoods.map((food) => (
-                    <div key={food.id} className="managed-food-card">
-                        {typeof food.image === "string" && food.image && (
-                            <img
-                                src={food.image}
-                                alt={food.name}
-                                width="100"
-                            />
-                        )}
+    <div key={food.id} className="managed-food-card">
 
-                        <h3>{food.name}</h3>
-                        <p>₹ {food.price}</p>
-                        <p>{food.description}</p>
-                        <p>{food.category}</p>
-                        <p>Status : {food.isAvailable ? "Available" : "Unavailable"}</p>
+        {/* Food Image */}
+        {typeof food.image === "string" && food.image && (
+            <img
+                className="managed-food-image"
+                src={food.image}
+                alt={food.name}
+            />
+        )}
 
-                        {/* Toggle availability without removing the food. */}
-                        <button onClick={() => setMenuFoods((prevFoods) =>
-                            prevFoods.map((item) => String(item.id) === String(food.id) ? { ...item, isAvailable: !item.isAvailable } : item))}>{food.isAvailable ? "Mark Unavailable" : "Mark Available"}</button>
+        {/* Only name below image */}
+        <h3 className="managed-food-name">{food.name}</h3>
 
-                        {/* Populate the form with the selected food for editing. */}
-                        <button onClick={() => {
-                            setFoodData({
-                                name: food.name,
-                                price: food.price,
-                                description: food.description,
-                                category: food.category,
-                                image: food.image,
-                            });
+        <div className="managed-food-info">
 
-                            setEditId(food.id);
+            <div className="managed-food-row">
+                <span>Description</span>
+                <span>{food.description || "No description"}</span>
+            </div>
 
-                        }}>Edit</button>
-                        {/* Remove the selected custom food from the menu. */}
-                        <button onClick={() => setMenuFoods((prevFoods) => prevFoods.filter((item) => String(item.id) !== String(food.id)))}>Delete</button>
-                    </div>
-                ))}
+            <div className="managed-food-row">
+                <span>Category</span>
+                <span>{food.category}</span>
+            </div>
+
+            <div className="managed-food-row">
+                <span>Status</span>
+                <span className={food.isAvailable ? "available" : "unavailable"}>
+                    {food.isAvailable ? "Available" : "Unavailable"}
+                </span>
+            </div>
+
+            <div className="managed-food-row managed-food-price">
+                <strong>Price</strong>
+                <strong>₹{food.price}</strong>
+            </div>
+
+        </div>
+
+        <div className="managed-food-actions">
+
+            <button onClick={() => setMenuFoods((prevFoods) =>
+                prevFoods.map((item) =>
+                    String(item.id) === String(food.id)
+                        ? { ...item, isAvailable: !item.isAvailable }
+                        : item
+                )
+            )}>
+                {food.isAvailable ? "Mark Unavailable" : "Mark Available"}
+            </button>
+
+            <button onClick={() => {
+                setFoodData({
+                    name: food.name,
+                    price: food.price,
+                    description: food.description,
+                    category: food.category,
+                    image: food.image,
+                });
+
+                setEditId(food.id);
+            }}>
+                Edit
+            </button>
+
+            <button onClick={() => setMenuFoods((prevFoods) =>
+                prevFoods.filter((item) =>
+                    String(item.id) !== String(food.id)
+                )
+            )}>
+                Delete
+            </button>
+
+        </div>
+    </div>
+))}
             </div>
         </div>
     )
