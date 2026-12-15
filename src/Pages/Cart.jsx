@@ -60,8 +60,8 @@ function Cart() {
                     const isUnavailable = currentFood?.isAvailable === false;
 
                     return (
-                        <div key={food.id} className="cart-item" 
-                                onClick={() => navigate(`/order-item/${food.id}/${index}`)} style={{ cursor: "pointer" }}>
+                        <div key={food.id} className="cart-item"
+                            onClick={() => navigate(`/order-item/${food.id}/${index}`, { state: { fromCart: true } })} style={{ cursor: "pointer" }}>
                             <img
                                 src={food.image}
                                 alt={food.name}
@@ -76,24 +76,24 @@ function Cart() {
                             ) : (
                                 <div className="quantity-controls">
                                     <button onClick={(e) => {
-                                          e.stopPropagation();
-                                          handleQuantityChange(food.id, -1);
-                                     }}>-</button>
+                                        e.stopPropagation();
+                                        handleQuantityChange(food.id, -1);
+                                    }}>-</button>
 
                                     <span>{food.quantity}</span>
 
                                     <button onClick={(e) => {
-                                          e.stopPropagation();
-                                          handleQuantityChange(food.id, 1);
-                                     }}>+</button>
+                                        e.stopPropagation();
+                                        handleQuantityChange(food.id, 1);
+                                    }}>+</button>
                                 </div>
                             )}
 
                             {/* Remove Button */}
                             <button className="remove-btn" onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleRemove(index);
-                             }}>Remove</button>
+                                e.stopPropagation();
+                                handleRemove(index);
+                            }}>Remove</button>
                         </div>
                     );
                 })}

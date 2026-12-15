@@ -7,21 +7,23 @@ function OrderItemDetails() {
 
     const location = useLocation();
 
+    const isCartItem = location.state?.fromCart === true;
+
     const isAdmin = location.pathname.startsWith("/admin-item");
 
     const isOrder = location.pathname.startsWith("/order-item");
 
     const { orderId, itemIndex } = useParams();
 
-    const { orders, menuFoods } = useContext(CartContext);
+    const { orders, menuFoods, cart } = useContext(CartContext);
 
     const navigate = useNavigate();
 
-    const order = orders.find((item) => String(item.id) === orderId);
+    const order = orders.find((item) => String(item.id) === String(orderId));
 
-    const food = isAdmin ? order?.items[Number(itemIndex)] : order?.items[Number(itemIndex)];
+    const food = isCartItem ? cart[Number(itemIndex)] : order?.items[Number(itemIndex)];
 
-    const currentFood = menuFoods.find((item) => item.id === food.id);
+    const currentFood = menuFoods.find((item) => String(item.id) === String(food.id));
 
     if (!food) {
         return (
