@@ -1,3 +1,4 @@
+
 .menu-management {
   width: 90%;
   max-width: 1100px;
@@ -15,13 +16,13 @@
 /* Add Food Form */
 .add-food-form {
   width: 100%;
+  box-sizing: border-box;
   background: #242424;
   padding: 20px;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-sizing: border-box;
 }
 
 .add-food-form input,
@@ -51,78 +52,109 @@
   font-weight: bold;
 }
 
-.food-list-heading {
-  text-align: center;
-  color: white;
-  margin: 35px 0 20px;
+/* Food Filters */
+.food-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 25px 0;
 }
 
-/* Food List */
+.food-filters input,
+.food-filters select {
+  padding: 11px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #222;
+  color: white;
+  font-size: 14px;
+  outline: none;
+  flex: 1;
+  min-width: 150px;
+  box-sizing: border-box;
+}
+
+.food-filters button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #ff8c00;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
 .food-list {
   width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
+  max-width: 1100px;
+  margin: 30px auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 25px;
+  gap: 20px;
   align-items: stretch;
+}
+
+.food-list-heading {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: white;
+  margin: 0 0 10px;
 }
 
 /* Food Card */
 .managed-food-card {
   width: 100%;
   min-width: 0;
-  max-width: none;
   box-sizing: border-box;
   background: #242424;
   border: 1px solid #444;
-  border-radius: 18px;
-  padding: 0 0 20px;
+  border-radius: 14px;
+  padding: 0 14px 14px;
   margin: 0;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   overflow: hidden;
 }
 
-/* Full Width Image */
+/* Food Image */
 .managed-food-card img {
   display: block;
-  width: 100%;
-  height: 220px;
-  margin: 0;
-  padding: 0;
+  width: calc(100% + 28px);
+  max-width: none;
+  height: 150px;
+  margin-left: -14px;
   object-fit: cover;
   border-radius: 0;
-  box-sizing: border-box;
+  flex-shrink: 0;
 }
 
 /* Food Name */
 .managed-food-card h3 {
   color: #ff8c00;
-  font-size: 28px;
+  font-size: 20px;
   text-align: center;
-  margin: 18px 20px 22px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
 }
 
 /* Food Information */
 .managed-food-info {
-  width: auto;
+  width: 100%;
   min-width: 0;
-  margin: 0 20px;
-  box-sizing: border-box;
 }
 
 .managed-food-row {
-  width: 100%;
-  min-width: 0;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
-  padding: 15px 0;
+  gap: 10px;
+  padding: 9px 0;
   border-bottom: 1px solid #444;
-  color: #aaa;
-  box-sizing: border-box;
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .managed-food-row span:first-child {
@@ -130,18 +162,18 @@
 }
 
 .managed-food-row span:last-child {
-  min-width: 0;
-  max-width: 60%;
   text-align: right;
   overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .managed-food-price {
   color: #ff8c00;
-  font-size: 19px;
-  border: none;
+  font-size: 15px;
+  border-bottom: none;
 }
 
+/* Availability */
 .available {
   color: #28a745;
   font-weight: bold;
@@ -156,72 +188,41 @@
 .managed-food-actions {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin: 20px 20px 0;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .managed-food-actions button {
   width: 100%;
-  min-height: 45px;
-  padding: 10px;
-  margin: 0;
+  min-height: 36px;
+  padding: 8px;
   background: #ff8c00;
   color: white;
   border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: bold;
+  border-radius: 6px;
   cursor: pointer;
-  transition: 0.3s;
+  font-size: 13px;
+  font-weight: bold;
+  transition: 0.2s;
 }
 
 .managed-food-actions button:hover {
   background: #e67e00;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
-/* Food Filters */
-.food-filters {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 25px 0;
+/* Tablet */
+@media (max-width: 900px) {
+  .food-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.food-filters input,
-.food-filters select {
-  padding: 12px;
-  border: 1px solid #444;
-  border-radius: 8px;
-  background: #222;
-  color: white;
-  font-size: 14px;
-  outline: none;
-  flex: 1;
-  min-width: 150px;
-}
-
-.food-filters button {
-  padding: 12px 18px;
-  border: none;
-  border-radius: 8px;
-  background: #ff8c00;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.food-filters button:hover {
-  background: #e66d00;
-  transform: translateY(-2px);
-}
-
-/* Mobile Responsive */
+/* Mobile */
 @media (max-width: 600px) {
   .menu-management {
-    width: 95%;
-    margin: 25px auto;
+    width: 94%;
+    margin: 20px auto;
   }
 
   .add-food-form {
@@ -244,33 +245,20 @@
     grid-template-columns: 1fr;
   }
 
-  .managed-food-card {
-    max-width: 100%;
-  }
-
   .managed-food-card img {
-    width: 100%;
-    height: 200px;
-  }
-
-  .managed-food-info {
-    width: auto;
-    margin: 0 15px;
-  }
-
-  .managed-food-actions {
-    margin-left: 15px;
-    margin-right: 15px;
+    height: 180px;
   }
 
   .managed-food-card h3 {
-    margin-left: 15px;
-    margin-right: 15px;
+    font-size: 22px;
   }
-}
 
-@media (max-width: 900px) {
-  .food-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .managed-food-row {
+    font-size: 14px;
+    padding: 10px 0;
+  }
+
+  .managed-food-actions button {
+    min-height: 40px;
   }
 }
