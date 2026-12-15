@@ -60,7 +60,8 @@ function Cart() {
                     const isUnavailable = currentFood?.isAvailable === false;
 
                     return (
-                        <div key={food.id} className="cart-item">
+                        <div key={food.id} className="cart-item" 
+                                onClick={() => navigate(`/order-item/${food.id}/${index}`)} style={{ cursor: "pointer" }}>
                             <img
                                 src={food.image}
                                 alt={food.name}
