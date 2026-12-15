@@ -52,7 +52,7 @@ function Menu() {
             {/* Render matching foods or an empty-results message. */}
             <div className="menu-foods">
                 {filteredFood.length === 0 ? (
-                    <p>No food found. Try another search!</p>
+                    <p className="no-food-found">No food found. Try another search!</p>
                 ) : (
                     filteredFood.map((food) => (<FoodCard key={food.id} food={food} />))
                 )}
