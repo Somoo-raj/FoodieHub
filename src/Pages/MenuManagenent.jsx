@@ -181,88 +181,88 @@ function MenuManagenent() {
                 }}>Clear Filters</button>
             </div>
 
-            <div className="food-list">
-                <h2>Food List</h2>
+            <h2 className="food-list-heading">Food List</h2>
 
+            <div className="food-list">
                 {/* Render filtered menu items and their management actions. */}
                 {filterFoods.map((food) => (
-    <div key={food.id} className="managed-food-card">
+                    <div key={food.id} className="managed-food-card">
 
-        {/* Food Image */}
-        {typeof food.image === "string" && food.image && (
-            <img
-                className="managed-food-image"
-                src={food.image}
-                alt={food.name}
-            />
-        )}
+                        {/* Food Image */}
+                        {typeof food.image === "string" && food.image && (
+                            <img
+                                className="managed-food-image"
+                                src={food.image}
+                                alt={food.name}
+                            />
+                        )}
 
-        {/* Only name below image */}
-        <h3 className="managed-food-name">{food.name}</h3>
+                        {/* Only name below image */}
+                        <h3 className="managed-food-name">{food.name}</h3>
 
-        <div className="managed-food-info">
+                        <div className="managed-food-info">
 
-            <div className="managed-food-row">
-                <span>Description</span>
-                <span>{food.description || "No description"}</span>
-            </div>
+                            <div className="managed-food-row">
+                                <span>Description</span>
+                                <span>{food.description || "No description"}</span>
+                            </div>
 
-            <div className="managed-food-row">
-                <span>Category</span>
-                <span>{food.category}</span>
-            </div>
+                            <div className="managed-food-row">
+                                <span>Category</span>
+                                <span>{food.category}</span>
+                            </div>
 
-            <div className="managed-food-row">
-                <span>Status</span>
-                <span className={food.isAvailable ? "available" : "unavailable"}>
-                    {food.isAvailable ? "Available" : "Unavailable"}
-                </span>
-            </div>
+                            <div className="managed-food-row">
+                                <span>Status</span>
+                                <span className={food.isAvailable ? "available" : "unavailable"}>
+                                    {food.isAvailable ? "Available" : "Unavailable"}
+                                </span>
+                            </div>
 
-            <div className="managed-food-row managed-food-price">
-                <strong>Price</strong>
-                <strong>₹{food.price}</strong>
-            </div>
+                            <div className="managed-food-row managed-food-price">
+                                <strong>Price</strong>
+                                <strong>₹{food.price}</strong>
+                            </div>
 
-        </div>
+                        </div>
 
-        <div className="managed-food-actions">
+                        <div className="managed-food-actions">
 
-            <button onClick={() => setMenuFoods((prevFoods) =>
-                prevFoods.map((item) =>
-                    String(item.id) === String(food.id)
-                        ? { ...item, isAvailable: !item.isAvailable }
-                        : item
-                )
-            )}>
-                {food.isAvailable ? "Mark Unavailable" : "Mark Available"}
-            </button>
+                            <button onClick={() => setMenuFoods((prevFoods) =>
+                                prevFoods.map((item) =>
+                                    String(item.id) === String(food.id)
+                                        ? { ...item, isAvailable: !item.isAvailable }
+                                        : item
+                                )
+                            )}>
+                                {food.isAvailable ? "Mark Unavailable" : "Mark Available"}
+                            </button>
 
-            <button onClick={() => {
-                setFoodData({
-                    name: food.name,
-                    price: food.price,
-                    description: food.description,
-                    category: food.category,
-                    image: food.image,
-                });
+                            <button onClick={() => {
+                                setFoodData({
+                                    name: food.name,
+                                    price: food.price,
+                                    description: food.description,
+                                    category: food.category,
+                                    image: food.image,
+                                });
 
-                setEditId(food.id);
-            }}>
-                Edit
-            </button>
+                                setEditId(food.id);
+                            }}>
+                                Edit
+                            </button>
 
-            <button onClick={() => setMenuFoods((prevFoods) =>
-                prevFoods.filter((item) =>
-                    String(item.id) !== String(food.id)
-                )
-            )}>
-                Delete
-            </button>
+                            <button onClick={() => setMenuFoods((prevFoods) =>
+                                prevFoods.filter((item) =>
+                                    String(item.id) !== String(food.id)
+                                )
+                            )}>
+                                Delete
+                            </button>
 
-        </div>
-    </div>
-))}
+                        </div>
+                    </div>
+                ))}
             </div>
         </div>
     )
