@@ -61,11 +61,14 @@
 }
 
 .managed-food-card img {
+  display: block;
   width: calc(100% + 40px);
+  max-width: none;
   height: 220px;
   margin-left: -20px;
   object-fit: cover;
   border-radius: 0;
+  box-sizing: border-box;
 }
 
 .managed-food-card h3 {
