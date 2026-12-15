@@ -75,17 +75,25 @@ function Cart() {
                                 <p className="cart-unavailable">Currently Unavailable</p>
                             ) : (
                                 <div className="quantity-controls">
-                                    <button onClick={() => handleQuantityChange(food.id, -1)}>-</button>
+                                    <button onClick={(e) => {
+                                          e.stopPropagation();
+                                          handleQuantityChange(food.id, -1);
+                                     }}>-</button>
 
                                     <span>{food.quantity}</span>
 
-                                    <button onClick={() => handleQuantityChange(food.id, 1)}>+</button>
+                                    <button onClick={(e) => {
+                                          e.stopPropagation();
+                                          handleQuantityChange(food.id, 1);
+                                     }}>+</button>
                                 </div>
                             )}
 
                             {/* Remove Button */}
-                            <button
-                                className="remove-btn" onClick={() => handleRemove(index)}>Remove</button>
+                            <button className="remove-btn" onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleRemove(index);
+                             }}>Remove</button>
                         </div>
                     );
                 })}
