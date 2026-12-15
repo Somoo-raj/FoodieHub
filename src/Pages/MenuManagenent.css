@@ -136,6 +136,13 @@
   transform: translateY(-2px);
 }
 
+.managed-food-card h3,
+.managed-food-info,
+.managed-food-actions {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
 .food-filters {
   display: flex;
   align-items: center;
