@@ -1,9 +1,22 @@
-import { useContext } from "react";
+import { useContext, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { CartContext } from "../context/CartContext";
 import "./FoodCard.css";
 
 function FoodCard({ food }) {
+
+    const [showViewCart, setShowViewCart] = useState(false);
+
+    useEffect(() => {
+        if (showViewCart) {
+            const timer = setTimeout(() => {
+                setShowViewCart(false);
+            }, 5000);
+
+            return () => clearTimeout(timer);
+        }
+    }, [showViewCart]);
+
     // Access the cart updater and the route navigation function.
     const { setCart } = useContext(CartContext);
     const navigate = useNavigate();
@@ -28,13 +41,21 @@ function FoodCard({ food }) {
             <h3>{food.name}</h3>
             <p>₹ {food.price}</p>
 
+            {/* Prevent the button click from also triggering card navigation. */}
             {food.isAvailable === false ? (<p className="unavailable-text">Currently Unavailable</p>) :
-                // Prevent the button click from also triggering card navigation.
-                (<button onClick={(e) => {
-                    e.stopPropagation();
-                    handleAddToCart(food)
-                }}>
-                    Add to Cart</button>)}
+                showViewCart ? (
+                    <button onClick={(e) => {
+                        e.stopPropagation();
+                        navigate("/cart")
+                    }}>View Cart 🛒</button>
+                ) : (
+                    <button onClick={(e) => {
+                        e.stopPropagation();
+                        handleAddToCart(food);
+                        setShowViewCart(true);
+                    }}>
+                        Add to Cart</button>
+                )}
         </div>
     )
 }
