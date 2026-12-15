@@ -34,21 +34,35 @@ function Cart() {
             ) : (<h2>Your Cart</h2>)}
 
             {/* Render each cart item with quantity controls and removal action. */}
-            {cart.map((food, index) => (
-                <div key={food.id} className="cart-item">
-                    <img src={food.image} alt={food.name} />
-                    <h3>{food.name}</h3>
-                    <p>₹ {food.price}</p>
+            <div className="cart-items">
+    {cart.map((food, index) => (
+        <div key={food.id} className="cart-item">
+            <img src={food.image} alt={food.name} />
 
-                    <div className="quantity-controls">
-                        <button onClick={() => handleQuantityChange(food.id, -1)}>-</button>
-                        <span>{food.quantity}</span>
-                        <button onClick={() => handleQuantityChange(food.id, 1)}>+</button>
-                    </div>
+            <h3>{food.name}</h3>
+            <p>₹ {food.price}</p>
 
-                    <button onClick={() => handleRemove(index)}>Remove</button>
-                </div>
-            ))}
+            <div className="quantity-controls">
+                <button onClick={() => handleQuantityChange(food.id, -1)}>
+                    -
+                </button>
+
+                <span>{food.quantity}</span>
+
+                <button onClick={() => handleQuantityChange(food.id, 1)}>
+                    +
+                </button>
+            </div>
+
+            <button
+                className="remove-btn"
+                onClick={() => handleRemove(index)}
+            >
+                Remove
+            </button>
+        </div>
+    ))}
+</div>
 
             {/* Show the total and checkout action only when the cart has items. */}
             {cart.length > 0 && (
