@@ -21,6 +21,7 @@
 }
 
 .add-food-form input,
+.add-food-form textarea,
 .add-food-form select {
   padding: 12px;
   border: 1px solid #444;

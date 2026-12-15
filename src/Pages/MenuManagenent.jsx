@@ -32,6 +32,7 @@ function MenuManagenent() {
         price: "",
         category: "",
         image: null,
+        description: "",
     });
 
     // Track the ID being edited; null means a new food is being added.
@@ -72,6 +73,7 @@ function MenuManagenent() {
             price: "",
             category: "",
             image: null,
+            description: "",
         });
 
         setEditId(null);
@@ -105,6 +107,12 @@ function MenuManagenent() {
                     placeholder="Food Price"
                     value={foodData.price}
                     onChange={(e) => setFoodData({ ...foodData, price: e.target.value })}
+                />
+
+                <textarea
+                    placeholder="Enter food description"
+                    value={foodData.description}
+                    onChange={(e) => setFoodData({ ...foodData, description: e.target.value })}
                 />
 
                 <select
@@ -189,6 +197,7 @@ function MenuManagenent() {
 
                         <h3>{food.name}</h3>
                         <p>₹ {food.price}</p>
+                        <p>{food.description}</p>
                         <p>{food.category}</p>
                         <p>Status : {food.isAvailable ? "Available" : "Unavailable"}</p>
 
@@ -201,6 +210,7 @@ function MenuManagenent() {
                             setFoodData({
                                 name: food.name,
                                 price: food.price,
+                                description: food.description,
                                 category: food.category,
                                 image: food.image,
                             });
