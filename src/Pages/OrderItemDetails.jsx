@@ -11,7 +11,7 @@ function OrderItemDetails() {
 
     const isAdmin = location.pathname.startsWith("/admin-item");
 
-    const isOrder = location.pathname.startsWith("/order-item");
+    // const isOrder = location.pathname.startsWith("/order-item");
 
     const { orderId, itemIndex } = useParams();
 
@@ -23,7 +23,7 @@ function OrderItemDetails() {
 
     const food = isCartItem ? cart[Number(itemIndex)] : order?.items[Number(itemIndex)];
 
-    const currentFood = menuFoods.find((item) => String(item.id) === String(food.id));
+    const currentFood = menuFoods.find((item) => String(item.id) === String(food?.id));
 
     if (!food) {
         return (
@@ -70,8 +70,8 @@ function OrderItemDetails() {
                         </div>
                     </dl>
 
-                    <button type="button" onClick={() => navigate(isAdmin ? "/admin" : "/orders")}>
-                        {isAdmin ? "Back to Admin" : "Back to Orders"}
+                    <button type="button" onClick={() => navigate(isAdmin ? "/admin" : isCartItem ? "/cart" : "/orders")}>
+                        {isAdmin ? "Back to Admin" : isCartItem ? "Back to Cart" : "Back to Orders"}
                     </button>
                 </div>
             </section>
