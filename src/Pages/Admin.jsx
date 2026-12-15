@@ -108,10 +108,8 @@ function Admin() {
                                 {order.items?.map((item, index) => (
                                     <div key={item.id} className="admin-order-item" onClick={() => navigate(`/admin-item/${order.id}/${index}`)} style={{ cursor: "pointer" }}>
                                         <img src={item.image} alt={item.name} />
-                                        <div>
-                                            <p>{item.name}</p>
-                                            <p>Quantity : {item.quantity}</p>
-                                        </div>
+                                        <p className="item-name">{item.name}</p>
+                                        <p className="item-quantity">Quantity : {item.quantity}</p>
                                     </div>
                                 ))}
 
@@ -145,10 +143,8 @@ function Admin() {
                             {order.items?.map((item, index) => (
                                 <div key={item.id} className="admin-order-item" onClick={() => navigate(`/admin-item/${order.id}/${index}`)} style={{ cursor: "pointer" }}>
                                     <img src={item.image} alt={item.name} />
-                                    <div>
-                                        <p>{item.name}</p>
-                                        <p>Quantity : {item.quantity}</p>
-                                    </div>
+                                    <p className="item-name">{item.name}</p>
+                                    <p className="item-quantity">Quantity : {item.quantity}</p>
                                 </div>
                             ))}
 
