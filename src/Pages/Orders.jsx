@@ -50,25 +50,21 @@ function Orders() {
 
                         <div className="order-items">
                             {/* Render every item included in the order. */}
-                            {order.items.map((item, index) => (
-                                <div className="order-item" key={item.id} onClick={() => navigate(`/order-item/${order.id}/${index}`)} style={{ cursor: "pointer" }}>
-                                    <img src={item.image} alt={item.name} />
+                            {order.items.map((item, index) => {
+                                const currentFood = menuFoods.find((food) => String(food.id) === String(item.id));
 
-                                    <div>
-                                        <p>{item.name}</p>
-                                        <p>Quantity : {item.quantity}</p>
-                                        {order.items?.map((item) => {
-                                            const currentFood = menuFoods.find((food) => String(food.id) === String(item.id));
+                                return (
+                                    <div className="order-item" key={item.id} onClick={() => navigate(`/order-item/${order.id}/${index}`)} style={{ cursor: "pointer" }}>
+                                        <img src={item.image} alt={item.name} />
+                                        <p className="item-name">{item.name}</p>
+                                        <p className="item-quantity">Quantity : {item.quantity}</p>
 
-                                            return (
-                                                <p key={item.id} style={{ color: "red" }}>
-                                                    {currentFood?.isAvailable === false && "Unavailable"}
-                                                </p>
-                                            )
-                                        })}
+                                        {currentFood?.isAvailable === false && (
+                                            <p className="item-availability">Unavailable</p>
+                                        )}
                                     </div>
-                                </div>
-                            ))}
+                                )
+                            })}
                         </div>
 
                         <Link to={`/order/${order.id}`}>
