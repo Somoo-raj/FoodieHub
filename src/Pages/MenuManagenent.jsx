@@ -181,9 +181,8 @@ function MenuManagenent() {
                 }}>Clear Filters</button>
             </div>
 
-            <h2 className="food-list-heading">Food List</h2>
-
             <div className="food-list">
+                <h2 className="food-list-heading">Food List</h2>
                 {/* Render filtered menu items and their management actions. */}
                 {filterFoods.map((food) => (
                     <div key={food.id} className="managed-food-card">
