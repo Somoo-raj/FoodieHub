@@ -237,6 +237,7 @@
     width: 70px;
     height: 70px;
     object-fit: cover;
+    flex-shrink: 0;
   }
 
   .cart-item h3 {
