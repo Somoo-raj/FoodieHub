@@ -298,6 +298,10 @@
     height: 28px;
   }
 
+  .quantity-controls button:hover {
+    transform: none;
+  }
+
   .cart-total {
     padding: 22px 12px;
   }

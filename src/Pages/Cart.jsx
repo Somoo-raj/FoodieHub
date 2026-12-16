@@ -70,7 +70,7 @@ function Cart() {
                             <div className="cart-item-details">
                                 <h3>{food.name}</h3>
                                 <div className="cart-item-meta">
-                                    <p>₹ {food.price}</p>
+                                    <p>₹ {food.price * food.quantity}</p>
 
                                     {/* Availability or Quantity Controls */}
                                     {isUnavailable ? (
