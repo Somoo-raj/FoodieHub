@@ -1,5 +1,5 @@
 import "./MenuManagenent.css";
-import { useState, useContext } from "react";
+import { useState, useContext, useRef } from "react";
 import { CartContext } from "../context/CartContext";
 
 // Compress an uploaded image before storing it in browser local storage.
@@ -37,6 +37,8 @@ function MenuManagenent() {
 
     // Track the ID being edited; null means a new food is being added.
     const [editId, setEditId] = useState(null);
+
+    const formRef = useRef(null);
 
     // Access custom menu items and their updater.
     const { menuFoods, setMenuFoods } = useContext(CartContext);
@@ -92,6 +94,7 @@ function MenuManagenent() {
             <h1>Menu Management</h1>
 
             <form
+                ref={formRef}
                 className="add-food-form"
                 onSubmit={handleAddFood} >
                 <h2>Add New Food</h2>
@@ -247,6 +250,10 @@ function MenuManagenent() {
                                 });
 
                                 setEditId(food.id);
+                                formRef.current?.scrollIntoView({
+                                    behavior: "smooth",
+                                    block: "start"
+                                });
                             }}>
                                 Edit
                             </button>
