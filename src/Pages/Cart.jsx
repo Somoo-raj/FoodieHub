@@ -67,27 +67,31 @@ function Cart() {
                                 alt={food.name}
                             />
 
-                            <h3>{food.name}</h3>
-                            <p>₹ {food.price}</p>
+                            <div className="cart-item-details">
+                                <h3>{food.name}</h3>
+                                <div className="cart-item-meta">
+                                    <p>₹ {food.price}</p>
 
-                            {/* Availability or Quantity Controls */}
-                            {isUnavailable ? (
-                                <p className="cart-unavailable">Currently Unavailable</p>
-                            ) : (
-                                <div className="quantity-controls">
-                                    <button onClick={(e) => {
-                                        e.stopPropagation();
-                                        handleQuantityChange(food.id, -1);
-                                    }}>-</button>
+                                    {/* Availability or Quantity Controls */}
+                                    {isUnavailable ? (
+                                        <p className="cart-unavailable">Currently Unavailable</p>
+                                    ) : (
+                                        <div className="quantity-controls">
+                                            <button onClick={(e) => {
+                                                e.stopPropagation();
+                                                handleQuantityChange(food.id, -1);
+                                            }}>-</button>
 
-                                    <span>{food.quantity}</span>
+                                            <span>{food.quantity}</span>
 
-                                    <button onClick={(e) => {
-                                        e.stopPropagation();
-                                        handleQuantityChange(food.id, 1);
-                                    }}>+</button>
+                                            <button onClick={(e) => {
+                                                e.stopPropagation();
+                                                handleQuantityChange(food.id, 1);
+                                            }}>+</button>
+                                        </div>
+                                    )}
                                 </div>
-                            )}
+                            </div>
 
                             {/* Remove Button */}
                             <button className="remove-btn" onClick={(e) => {
