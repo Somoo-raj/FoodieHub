@@ -105,16 +105,9 @@ function Cart() {
 
                     <h2>Total: ₹ {totalPrice}</h2>
 
-                    <button
-                        className="checkout-btn"
-                        onClick={() => navigate("/checkout")}
-                    >
-                        Proceed to Checkout
-                    </button>
-
+                    <button className="checkout-btn" onClick={() => navigate("/checkout")}>Proceed to Checkout</button>
                 </div>
             )}
-
         </div>
     );
 }

@@ -226,29 +226,38 @@
   }
 
   .cart-item {
-    padding: 15px;
-    gap: 12px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 12px;
+    gap: 10px;
   }
 
   .cart-item img {
-    height: 180px;
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
   }
 
   .cart-item h3 {
-    font-size: 18px;
+    font-size: 15px;
   }
 
   .cart-item p {
-    font-size: 17px;
+    font-size: 15px;
+  }
+
+  .remove-btn {
+    width: 80px;
   }
 
   .quantity-controls {
-    gap: 15px;
+    gap: 10px;
   }
 
   .quantity-controls button {
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
   }
 
   .cart-total {
