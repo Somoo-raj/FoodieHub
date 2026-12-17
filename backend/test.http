@@ -1,0 +1,21 @@
+POST http://localhost:5000/signup
+Content-Type: application/json
+
+{
+    "name": "Test User",
+    "email": "testuser@examole.com",
+    "password": "testpass123"
+}
+
+### Login Test
+POST http://localhost:5000/login
+Content-Type: application/json
+
+{
+    "email": "testuser@examole.com",
+    "password": "testpass123"
+}
+
+### Protected Profile Test
+GET http://localhost:5000/profile
+Authorization: Bearer login_token_XXXXXXXXXXXXXXXXXX
