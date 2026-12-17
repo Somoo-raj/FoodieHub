@@ -9,10 +9,20 @@ const jwt = require("jsonwebtoken");
 // import middleware to protect routes using JWT authentication.
 const authMiddleware = require("./middleware/authMiddleware");
 
+// import CORS to allow frontend-backend communication.
+const cors = require("cors");
+
 require("dotenv").config();
 const mongoose = require("mongoose");
 
 const app = express();
+
+// allow request from local react frontend.
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+  }),
+);
 
 app.use(express.json());
 
