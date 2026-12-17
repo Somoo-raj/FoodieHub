@@ -52,6 +52,12 @@ function Login() {
             // show login success message.
             alert("Login successful!");
 
+            // clear login input fields.
+            setFormData({
+                email: "",
+                password: ""
+            });
+
             // redirect user after successful login.
             navigate("/");
 

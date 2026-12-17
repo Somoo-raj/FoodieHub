@@ -58,6 +58,14 @@ function Signup() {
             // show success message after registeration.
             alert("Account created successfully!");
 
+            // clear all signup input fields.
+            setFormData({
+                name: "",
+                email: "",
+                password: "",
+                confirmPassword: ""
+            });
+
             // redirect user to the login page.
             navigate("/login");
         } catch (error) {
