@@ -12,6 +12,8 @@ import MenuManagenent from "./Pages/MenuManagenent";
 import Footer from "./components/Footer";
 import OrderItemDetails from "./Pages/OrderItemDetails";
 import FoodDetails from "./Pages/FoodDetails";
+import Login from "./Pages/Login";
+import Signup from "./Pages/Signup";
 
 function App() {
 
@@ -32,6 +34,10 @@ function App() {
         <Route path="/admin-item/:orderId/:itemIndex" element={<OrderItemDetails />} />
         <Route path="/menu-management" element={<MenuManagenent />} />
         <Route path="/food/:id" element={<FoodDetails />} />
+        {/* Route for user login page. */}
+        <Route path="/login" element={<Login />} />
+        {/* Route for new user registeration page. */}
+        <Route path="/signup" element={<Signup />} />
       </Routes>
       {/* Render the footer on every page. */}
       <Footer />

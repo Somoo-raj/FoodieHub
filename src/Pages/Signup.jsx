@@ -1,0 +1,114 @@
+import { useState } from "react";
+
+// navigation to redirect users after successful signup.
+import { useNavigate } from "react-router-dom";
+
+import "./Signup.css";
+
+function Signup() {
+    // store all signup form values.
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        password: "",
+        confirmPassword: ""
+    });
+
+    // initialize navigation for redirecting after signup.
+    const navigate = useNavigate();
+
+    // handle signup form submission.
+    async function handleSignup(e) {
+        // prevent the browser form reloading the page.
+        e.preventDefault();
+
+        // check whether both passwords match.
+        if (formData.password !== formData.confirmPassword) {
+            alert("Password do not match!");
+            return;
+        }
+
+        // send signup details to the backend API.
+        try {
+            const response = await fetch("http://localhost:5000/signup", {
+                method: "POST",
+
+                // tell the backend that we are sending JSON data.
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                // send name, email and password to the backend.
+                body: JSON.stringify({
+                    name: formData.name,
+                    email: formData.email,
+                    password: formData.password
+                })
+            });
+
+            // convert the backend response into javaScript data.
+            const data = await response.json();
+
+            // show an error if signup was unsuccessful.
+            if (!response.ok) {
+                alert(data.message);
+                return;
+            }
+
+            // show success message after registeration.
+            alert("Account created successfully!");
+
+            // redirect user to the login page.
+            navigate("/login");
+        } catch (error) {
+            // handle network or server connection errors.
+            console.log("Signup error:", error);
+            alert("Unable to connect to the server.");
+
+        }
+
+    }
+
+    return (
+        <div className="signup-container">
+            <h2>Create Your Account</h2>
+
+            {/* call handleSignup when the form is submitted. */}
+            <form className="signup-form" onSubmit={handleSignup}>
+                <input
+                    type="text"
+                    placeholder="Enter your name"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    required
+                />
+                <input
+                    type="email"
+                    placeholder="Enter your email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    required
+                />
+                <input
+                    type="password"
+                    placeholder="Create password"
+                    value={formData.password}
+                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                    required
+                    minLength={8}
+                />
+                <input
+                    type="password"
+                    placeholder="Confirm password"
+                    value={formData.confirmPassword}
+                    onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                    required
+                    minLength={8}
+                />
+                <button type="submit">Create Account</button>
+            </form>
+        </div>
+    )
+}
+
+export default Signup;
