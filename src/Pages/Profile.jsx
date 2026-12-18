@@ -22,48 +22,49 @@ function Profile() {
             </div>
 
             <div className="profile-content">
+                <h2>My Profile</h2>
 
-    {activeSection === "Personal Information" && (
-        <>
-            <h2>Personal Information</h2>
+                {activeSection === "Personal Information" && (
+                    <>
+                        <h2>Personal Information</h2>
 
-            <div className="profile-info">
-                <p>
-                    <strong>Name:</strong> {user?.name || "Not available"}
-                </p>
+                        <div className="profile-info">
+                            <p>
+                                <strong>Name:</strong> {user?.name || "Not available"}
+                            </p>
 
-                <p>
-                    <strong>Email:</strong> {user?.email || "Not available"}
-                </p>
+                            <p>
+                                <strong>Email:</strong> {user?.email || "Not available"}
+                            </p>
 
-                <p>
-                    <strong>Phone:</strong> {user?.phone || "Not available"}
-                </p>
+                            <p>
+                                <strong>Phone:</strong> {user?.phone || "Not available"}
+                            </p>
+                        </div>
+
+                        <button className="edit-profile-btn">
+                            Edit Profile
+                        </button>
+                    </>
+                )}
+
+                {activeSection === "Manage Addresses" && (
+                    <h2>Manage Addresses</h2>
+                )}
+
+                {activeSection === "Login & Security" && (
+                    <h2>Login & Security</h2>
+                )}
+
+                {activeSection === "My Orders" && (
+                    <h2>My Orders</h2>
+                )}
+
+                {activeSection === "Wishlist" && (
+                    <h2>Wishlist</h2>
+                )}
+
             </div>
-
-            <button className="edit-profile-btn">
-                Edit Profile
-            </button>
-        </>
-    )}
-
-    {activeSection === "Manage Addresses" && (
-        <h2>Manage Addresses</h2>
-    )}
-
-    {activeSection === "Login & Security" && (
-        <h2>Login & Security</h2>
-    )}
-
-    {activeSection === "My Orders" && (
-        <h2>My Orders</h2>
-    )}
-
-    {activeSection === "Wishlist" && (
-        <h2>Wishlist</h2>
-    )}
-
-</div>
         </div>
     )
 }
