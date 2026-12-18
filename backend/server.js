@@ -26,7 +26,8 @@ app.use(
 
 app.use(express.json());
 
-const PORT = 5000;
+// use render's assigned port, or 5000 locally.
+const PORT = process.env.PORT || 5000;
 
 mongoose
   .connect(process.env.MONGO_URI)
