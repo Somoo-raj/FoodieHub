@@ -6,6 +6,7 @@ import Home from "./Pages/Home";
 import Menu from "./Pages/Menu";
 import Cart from "./Pages/Cart";
 import Orders from "./Pages/Orders";
+import Profile from "./Pages/Profile";
 import Checkout from "./Pages/CheckOut";
 import OrderDetails from "./Pages/OrderDetails";
 import Admin from "./Pages/Admin";
@@ -29,6 +30,7 @@ function App() {
           <Route path="/menu" element={<Menu />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/orders" element={<Orders />} />
+          <Route path="/profile" element={<Profile />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/order/:id" element={<OrderDetails />} />
           <Route path="/order-item/:orderId/:itemIndex" element={<OrderItemDetails />} />

@@ -73,9 +73,6 @@ function Signup() {
                 confirmPassword: ""
             });
 
-            console.log(setFormData);
-
-
             setSignupSuccess(true);
 
             // redirect user to the login page.
