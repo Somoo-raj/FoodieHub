@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { useState, useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
 import "./Login.css";
@@ -8,6 +10,12 @@ function Login() {
         email: "",
         password: ""
     });
+
+    const [loginSuccess, setLoginSuccess] = useState(false);
+
+    const [showPass, setShowPass] = useState(false);
+
+    const { login } = useContext(AuthContext);
 
     // initialize navigation for redirecting after login.
     const navigate = useNavigate();
@@ -19,7 +27,7 @@ function Login() {
 
         // send login details to the backend API.
         try {
-            const response = await fetch("https://yumora-qffa.onrender.com/login", {
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/login`, {
                 method: "POST",
 
                 // tell the backend we are sending JSON data.
@@ -46,13 +54,11 @@ function Login() {
             // save the login token for future authenticated requests.
             localStorage.setItem("token", data.token);
 
-            // save the logged-in user's details.
-            console.log("Login user data:", data.user);
-
             localStorage.setItem("user", JSON.stringify(data.user));
 
-            // show login success message.
-            alert("Login successful!");
+            login(data.user);
+
+            setLoginSuccess(true);
 
             // clear login input fields.
             setFormData({
@@ -61,7 +67,9 @@ function Login() {
             });
 
             // redirect user after successful login.
-            navigate("/");
+            setTimeout(() => {
+                navigate("/");
+            }, 2000);
 
         } catch (error) {
             // handle server connection errors.
@@ -86,17 +94,33 @@ function Login() {
                 />
 
                 {/* Password input field */}
-                <input
-                    type="password"
-                    placeholder="Enter your password"
-                    value={formData.password}
-                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    required
-                    minLength={8}
-                />
+                <div className="password-input-wrapper">
+                    <input
+                        type={showPass ? "text" : "password"}
+                        placeholder="Enter your password"
+                        value={formData.password}
+                        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                        required
+                        minLength={8}
+                    />
+
+                    <button
+                        type="button"
+                        className="pass-toggle"
+                        onClick={() => setShowPass(!showPass)}>
+                        {showPass ? <EyeOff size={20} /> : <Eye size={20} />}
+                    </button>
+                </div>
 
                 {/* Login form submit button. */}
-                <button type="submit">Login</button>
+                {loginSuccess ? (
+                    // show success message after login.
+                    <p style={{ color: "green", fontSize: "18px", fontWeight: "600" }}>
+                        Login Successful!
+                    </p>
+                ) : (
+                    <button type="submit">Login</button>
+                )}
             </form>
         </div>
     )

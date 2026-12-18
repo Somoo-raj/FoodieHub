@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
+import { AuthContext } from "../context/AuthContext";
 import { CartContext } from "../context/CartContext";
-import { NavLink } from "react-router-dom"
+import { NavLink, useNavigate } from "react-router-dom"
 import "./Navbar.css";
 
 function Navbar() {
@@ -8,6 +9,12 @@ function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     // Read cart items from shared context and calculate their total quantity.
     const { cart } = useContext(CartContext);
+
+    // read logged-in user details from localStorage.
+    const { user, logout } = useContext(AuthContext);
+
+    const navigate = useNavigate();
+
     const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
     // Close the mobile menu after a navigation link is selected.
@@ -15,17 +22,15 @@ function Navbar() {
         setMenuOpen(false);
     }
 
-    // read logged-in user details from localStorage.
-    const user = JSON.parse(localStorage.getItem("user"));
-
     // handle user logout.
     function handleLogout() {
         // remove login token from localStorage.
         localStorage.removeItem("token");
         // remove logged-in user details.
         localStorage.removeItem("user");
+        logout();
         // redirect to login page after logout.
-        window.location.href = "/login";
+        navigate("/login");
     }
 
     return (
@@ -37,8 +42,8 @@ function Navbar() {
             <div className={`nav-links ${menuOpen ? "show" : ""}`}>
                 <NavLink to="/" onClick={closeMenu}>Home</NavLink>
                 <NavLink to="/menu" onClick={closeMenu}>Menu</NavLink>
-                <NavLink to="/cart" className={({ isActive }) => isActive ? "active cart-link" : "cart-link"} onClick={closeMenu}>🛒 Cart ({cartCount})</NavLink>
                 <NavLink to="/orders" onClick={closeMenu}>Orders</NavLink>
+                <NavLink to="/cart" className={({ isActive }) => isActive ? "active cart-link" : "cart-link"} onClick={closeMenu}>🛒 Cart ({cartCount})</NavLink>
                 {/* show login and signup only when user is not logged in. */}
                 {!user && (
                     <>
@@ -50,7 +55,7 @@ function Navbar() {
                 {/* show user name and logout when user is logged in. */}
                 {user && (
                     <div className="user-menu">
-                        <span>Welcome, {user.name}</span>
+                        <span>{user.name}</span>
                         <button onClick={handleLogout}>Logout</button>
                     </div>
                 )}

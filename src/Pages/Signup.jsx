@@ -1,3 +1,4 @@
+import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 
 // navigation to redirect users after successful signup.
@@ -13,6 +14,12 @@ function Signup() {
         password: "",
         confirmPassword: ""
     });
+
+    const [signupSuccess, setSignupSuccess] = useState(false);
+
+    const [showPass, setShowPass] = useState(false);
+
+    const [showConfirmPass, setShowConfirmPass] = useState(false);
 
     // initialize navigation for redirecting after signup.
     const navigate = useNavigate();
@@ -30,7 +37,7 @@ function Signup() {
 
         // send signup details to the backend API.
         try {
-            const response = await fetch("https://yumora-qffa.onrender.com/signup", {
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/signup`, {
                 method: "POST",
 
                 // tell the backend that we are sending JSON data.
@@ -55,9 +62,6 @@ function Signup() {
                 return;
             }
 
-            // show success message after registeration.
-            alert("Account created successfully!");
-
             // clear all signup input fields.
             setFormData({
                 name: "",
@@ -66,8 +70,13 @@ function Signup() {
                 confirmPassword: ""
             });
 
+            setSignupSuccess(true);
+
             // redirect user to the login page.
-            navigate("/login");
+            setTimeout(() => {
+                navigate("/login");
+            }, 2000);
+
         } catch (error) {
             // handle network or server connection errors.
             console.log("Signup error:", error);
@@ -97,23 +106,50 @@ function Signup() {
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     required
                 />
-                <input
-                    type="password"
-                    placeholder="Create password"
-                    value={formData.password}
-                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    required
-                    minLength={8}
-                />
-                <input
-                    type="password"
-                    placeholder="Confirm password"
-                    value={formData.confirmPassword}
-                    onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                    required
-                    minLength={8}
-                />
-                <button type="submit">Create Account</button>
+
+                <div className="password-input-wrapper">
+                    <input
+                        type={showPass ? "text" : "password"}
+                        placeholder="Create password"
+                        value={formData.password}
+                        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                        required
+                        minLength={8}
+                    />
+                    <button
+                        type="button"
+                        className="pass-toggle"
+                        onClick={() => setShowPass(!showPass)}>
+                        {showPass ? <EyeOff size={20} /> : <Eye size={20} />}
+                    </button>
+                </div>
+
+                <div className="password-input-wrapper">
+                    <input
+                        type={showConfirmPass ? "text" : "password"}
+                        placeholder="Confirm password"
+                        value={formData.confirmPassword}
+                        onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                        required
+                        minLength={8}
+                    />
+
+                    <button
+                        type="button"
+                        className="pass-toggle"
+                        onClick={() => setShowConfirmPass(!showConfirmPass)}>
+                        {showConfirmPass ? <EyeOff size={20} /> : <Eye size={20} />}
+                    </button>
+                </div>
+
+                {signupSuccess ? (
+                    // show success message after registeration.
+                    <p style={{ color: "green", fontSize: "18px", fontWeight: "600" }}>
+                        Account created successfully!
+                    </p>
+                ) : (
+                    <button type="submit">Create Account</button>
+                )}
             </form>
         </div>
     )

@@ -20,7 +20,7 @@ const app = express();
 // allow request from local react frontend.
 app.use(
   cors({
-    origin: "https://foodie-hub-rho-sage.vercel.app",
+    origin: ["http://localhost:5173", "https://foodie-hub-rho-sage.vercel.app"],
   }),
 );
 

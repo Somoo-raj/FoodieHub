@@ -33,6 +33,29 @@
   border-color: #ff6b35;
 }
 
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-wrapper input {
+  width: 100%;
+  padding-right: 45px;
+  box-sizing: border-box;
+}
+
+.pass-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent !important;
+  border: none;
+  color: #ff6b35 !important;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
 .login-form button {
   padding: 14px;
   border: none;
