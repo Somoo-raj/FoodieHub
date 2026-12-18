@@ -44,10 +44,10 @@ app.get("/", (req, res) => {
 
 app.post("/signup", async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, phone, password } = req.body;
 
     // Check required fields.
-    if (!name || !email || !password) {
+    if (!name || !email || !phone || !password) {
       return res.status(400).json({
         message: "All fields are required",
       });
@@ -69,6 +69,7 @@ app.post("/signup", async (req, res) => {
     const newUser = new User({
       name,
       email,
+      phone,
       password: hashedPassword,
     });
 

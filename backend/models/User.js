@@ -19,6 +19,13 @@ const userSchema = new mongoose.Schema({
     trim: true,
   },
 
+  // store the user's phone number.
+  phone: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+
   // store the user's password.
   password: {
     type: String,

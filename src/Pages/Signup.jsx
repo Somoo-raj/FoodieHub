@@ -11,6 +11,7 @@ function Signup() {
     const [formData, setFormData] = useState({
         name: "",
         email: "",
+        phone: "",
         password: "",
         confirmPassword: ""
     });
@@ -49,6 +50,7 @@ function Signup() {
                 body: JSON.stringify({
                     name: formData.name,
                     email: formData.email,
+                    phone: formData.phone,
                     password: formData.password
                 })
             });
@@ -66,9 +68,13 @@ function Signup() {
             setFormData({
                 name: "",
                 email: "",
+                phone: "",
                 password: "",
                 confirmPassword: ""
             });
+
+            console.log(setFormData);
+
 
             setSignupSuccess(true);
 
@@ -104,6 +110,14 @@ function Signup() {
                     placeholder="Enter your email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    required
+                />
+
+                <input
+                    type="tel"
+                    placeholder="Enter your mobile number"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     required
                 />
 
