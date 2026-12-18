@@ -47,6 +47,8 @@ function Login() {
             localStorage.setItem("token", data.token);
 
             // save the logged-in user's details.
+            console.log("Login user data:", data.user);
+
             localStorage.setItem("user", JSON.stringify(data.user));
 
             // show login success message.

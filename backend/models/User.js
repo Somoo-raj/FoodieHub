@@ -3,6 +3,14 @@
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
+  // store the user's name.
+  name: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+
+  // store the user's email.
   email: {
     type: String,
     required: true,
@@ -11,6 +19,7 @@ const userSchema = new mongoose.Schema({
     trim: true,
   },
 
+  // store the user's password.
   password: {
     type: String,
     required: true,

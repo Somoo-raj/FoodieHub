@@ -24,8 +24,8 @@ function Navbar() {
         localStorage.removeItem("token");
         // remove logged-in user details.
         localStorage.removeItem("user");
-        // refresh the page to update navbar.
-        window.location.reload();
+        // redirect to login page after logout.
+        window.location.href = "/login";
     }
 
     return (
