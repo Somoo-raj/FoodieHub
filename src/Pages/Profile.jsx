@@ -3,9 +3,55 @@ import { AuthContext } from "../context/AuthContext";
 import "./Profile.css";
 
 function Profile() {
-    const { user } = useContext(AuthContext);
+    const { user, login } = useContext(AuthContext);
 
     const [activeSection, setActiveSection] = useState("Personal Information");
+
+    const [isEditing, setIsEditing] = useState(false);
+
+    const [saving, setSaving] = useState(false);
+    const [profileMessage, setProfileMessage] = useState("");
+
+    const [editName, setEditName] = useState(user?.name || "");
+    const [editPhone, setEditPhone] = useState(user?.phone || "");
+
+    async function handleSaveProfile() {
+        try {
+            setSaving(true);
+            setProfileMessage("");
+
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/profile`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        token,
+                        name: editName,
+                        phone: editPhone,
+                    }),
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Profile update failed");
+            }
+
+            localStorage.setItem("user", JSON.stringify(data.user));
+            login(data.user)
+
+            setIsEditing(false);
+            setProfileMessage("Profile update successfully!");
+
+        } catch (error) {
+            setProfileMessage(error.message);
+        } finally {
+            setSaving(false);
+        }
+    };
 
     return (
         <div className="profile-container">
@@ -13,11 +59,11 @@ function Profile() {
                 <h2>My Account</h2>
 
                 <div className="profile-menu">
-                    <button onClick={() => setActiveSection("Personal Information")}>Personal Information</button>
-                    <button onClick={() => setActiveSection("Manage Addresses")}>Manage Addresses</button>
-                    <button onClick={() => setActiveSection("Login & Security")}>Login & Security</button>
-                    <button onClick={() => setActiveSection("My Orders")}>My Orders</button>
-                    <button onClick={() => setActiveSection("Wishlist")}>Wishlist</button>
+                    <button className={activeSection === "Personal Information" ? "active" : ""} onClick={() => setActiveSection("Personal Information")}>Personal Information</button>
+                    <button className={activeSection === "Manage Addresses" ? "active" : ""} onClick={() => setActiveSection("Manage Addresses")}>Manage Addresses</button>
+                    <button className={activeSection === "Login & Security" ? "active" : ""} onClick={() => setActiveSection("Login & Security")}>Login & Security</button>
+                    <button className={activeSection === "My Orders" ? "active" : ""} onClick={() => setActiveSection("My Orders")}>My Orders</button>
+                    <button className={activeSection === "Wishlist" ? "active" : ""} onClick={() => setActiveSection("Wishlist")}>Wishlist</button>
                 </div>
             </div>
 
@@ -30,21 +76,45 @@ function Profile() {
 
                         <div className="profile-info">
                             <p>
-                                <strong>Name:</strong> {user?.name || "Not available"}
+                                <strong>Name :</strong> {user?.name || "Not available"}
                             </p>
 
                             <p>
-                                <strong>Email:</strong> {user?.email || "Not available"}
+                                <strong>Email :</strong> {user?.email || "Not available"}
                             </p>
 
                             <p>
-                                <strong>Phone:</strong> {user?.phone || "Not available"}
+                                <strong>Phone :</strong> {user?.phone || "Not available"}
                             </p>
                         </div>
 
-                        <button className="edit-profile-btn">
-                            Edit Profile
-                        </button>
+                        {!isEditing ? (
+                            <button className="edit-profile-btn" onClick={() => setIsEditing(true)}>
+                                Edit Profile
+                            </button>
+                        ) : (
+                            <div className="edit-profile-form">
+                                <input
+                                    type="text"
+                                    value={editName}
+                                    onChange={(e) => setEditName(e.target.value)}
+                                    placeholder="Enter your name"
+                                />
+                                <input
+                                    type="tel"
+                                    value={editPhone}
+                                    onChange={(e) => setEditPhone(e.target.value)}
+                                    placeholder="Enter your phone number"
+                                />
+
+                                <button onClick={() => setIsEditing(false)}>Cancel</button>
+                                <button onClick={handleSaveProfile} disabled={saving}>{saving ? "Saving..." : "Save Changes"}</button>
+                            </div>
+                        )}
+
+                        {profileMessage && (
+                            <p className="profile-message">{profileMessage}</p>
+                        )}
                     </>
                 )}
 

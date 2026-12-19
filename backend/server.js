@@ -148,6 +148,45 @@ app.post("/login", async (req, res) => {
   }
 });
 
+app.put("/profile", async (req, res) => {
+  try {
+    const { token, name, phone } = req.body;
+
+    if (!token) {
+      return res.status(401).json({
+        message: "Name and phone are required",
+      });
+    }
+
+    const user = await User.findByIdAndUpdate(
+      decoded.userId,
+      { name: name.trim(), phone: phone.trim() },
+      { new: true, runValidators: true },
+    ).select("-password");
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    res.status(200).json({
+      message: "Profile updated successfully",
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+      },
+    });
+  } catch (error) {
+    console.log("Profile Update Error:", error);
+    res.status(401).json({
+      message: "Invalid token or request",
+    });
+  }
+});
+
 // protected route: only users with a valid JWT token can access it.
 app.get("/profile", authMiddleware, (req, res) => {
   // send the verified user's ID back to the frontend.
