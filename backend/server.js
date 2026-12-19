@@ -152,6 +152,8 @@ app.put("/profile", async (req, res) => {
   try {
     const { token, name, phone } = req.body;
 
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
     if (!token) {
       return res.status(401).json({
         message: "Name and phone are required",

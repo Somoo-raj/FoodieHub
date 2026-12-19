@@ -17,6 +17,10 @@ function Profile() {
 
     async function handleSaveProfile() {
         try {
+            const token = localStorage.getItem("token");
+            console.log("token exist:", Boolean(token));
+
+
             setSaving(true);
             setProfileMessage("");
 
