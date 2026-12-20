@@ -112,33 +112,72 @@ function Profile() {
         }
     };
 
-    function handleSaveAddress() {
-        if (Object.values(address).some(value => !value.trim())) {
-            alert("Please fill all address fields");
+    async function handleSaveAddress() {
+    if (Object.values(address).some(value => !value.trim())) {
+        alert("Please fill all address fields");
+        return;
+    }
+
+    const token = localStorage.getItem("token");
+
+    let updatedAddresses;
+
+    if (editIndex !== null) {
+        updatedAddresses = [...saveAddresses];
+        updatedAddresses[editIndex] = {
+            ...address,
+            isDefault: saveAddresses[editIndex].isDefault || false,
+        };
+    } else {
+        updatedAddresses = [
+            ...saveAddresses,
+            { ...address, isDefault: false },
+        ];
+    }
+
+    try {
+        const response = await fetch(
+            `${import.meta.env.VITE_API_URL}/addresses`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({
+                    addresses: updatedAddresses,
+                }),
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message || "Failed to save address");
             return;
         }
 
-        if (editIndex !== null) {
-            const updatedAddresses = [...saveAddresses];
-            updatedAddresses[editIndex] = { ...address };
+        setSaveAddresses(data.addresses);
 
-            setSaveAddresses(updatedAddresses);
-        } else {
-            setSaveAddresses([...saveAddresses, { ...address }]);
+        setAddress({
+            fullName: "",
+            phone: "",
+            street: "",
+            area: "",
+            city: "",
+            state: "",
+            pincode: "",
+        });
 
-            setAddress({
-                fullName: "",
-                phone: "",
-                street: "",
-                area: "",
-                city: "",
-                state: "",
-                pincode: "",
-            });
-        }
+        setEditIndex(null);
         setShowAddressForm(false);
-    }
 
+        alert("Address saved successfully!");
+    } catch (error) {
+        console.log("Save Address Error:", error);
+        alert("Something went wrong");
+    }
+}
     function handleEditAddress(item, index) {
         setAddress({ ...item });
         setEditIndex(index);
