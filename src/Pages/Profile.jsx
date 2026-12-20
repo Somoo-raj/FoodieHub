@@ -317,7 +317,46 @@ function Profile() {
                                 <p>{item.street}, {item.area}</p>
                                 <p>{item.city}, {item.state} - {item.pincode}</p>
                                 <button className="edit-address-btn" onClick={() => handleEditAddress(item, index)}>Edit Address</button>
-                                <button className="default-address-btn" onClick={() => setDefaultAddress(index)}>{defaultAddress === index ? "Default Address ✓" : "Set as Default"}</button>
+                                <button
+    className="default-address-btn"
+    onClick={async () => {
+        const updatedAddresses = saveAddresses.map((item, i) => ({
+            ...item,
+            isDefault: i === index,
+        }));
+
+        const token = localStorage.getItem("token");
+
+        try {
+            const response = await fetch(
+                `${import.meta.env.VITE_API_URL}/addresses`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`,
+                    },
+                    body: JSON.stringify({
+                        addresses: updatedAddresses,
+                    }),
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+                setSaveAddresses(data.addresses);
+            } else {
+                alert(data.message || "Failed to update default address");
+            }
+        } catch (error) {
+            console.log(error);
+            alert("Something went wrong");
+        }
+    }}
+>
+    {saveAddresses[index].isDefault ? "Default Address ✓" : "Set as Default"}
+</button>
                                 <button className="delete-address-btn" onClick={async () => {
     const updatedAddresses = saveAddresses.filter(
         (_, i) => i !== index
