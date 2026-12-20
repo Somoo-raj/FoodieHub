@@ -1,9 +1,15 @@
 import { useContext, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import "./Profile.css";
 
+{/* show login and signup only when user is not logged in. */ }
+{/* show user name and logout when user is logged in. */ }
+
 function Profile() {
     const { user, login } = useContext(AuthContext);
+
+    const navigate = useNavigate();
 
     const [activeSection, setActiveSection] = useState("Personal Information");
 
@@ -59,6 +65,12 @@ function Profile() {
 
     return (
         <div className="profile-container">
+            {!user && (
+                <div className="profile-auth">
+                    <h2>Welcome to YumOra!</h2>
+                    <p>Please login or create an account to continue.</p>
+                </div>
+            )}
             <div className="profile-sidebar">
                 <h2>My Account</h2>
 

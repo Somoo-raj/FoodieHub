@@ -44,22 +44,7 @@ function Navbar() {
                 <NavLink to="/menu" onClick={closeMenu}>Menu</NavLink>
                 <NavLink to="/orders" onClick={closeMenu}>Orders</NavLink>
                 <NavLink to="/cart" className={({ isActive }) => isActive ? "active cart-link" : "cart-link"} onClick={closeMenu}>🛒 Cart ({cartCount})</NavLink>
-                {/* show login and signup only when user is not logged in. */}
-                {!user && (
-                    <>
-                        <NavLink to="/login" onClick={closeMenu}>Login</NavLink>
-                        <NavLink to="/signup" onClick={closeMenu}>Sign Up</NavLink>
-                    </>
-                )}
-
-                {/* show user name and logout when user is logged in. */}
-                {user && (
-                    <div className="user-menu">
-                        <span>{user.name}</span>
-                        <button onClick={handleLogout}>Logout</button>
-                    </div>
-                )}
-
+                <NavLink to="/profile" onClick={closeMenu}>👤Profile</NavLink>
                 <NavLink to="/admin" onClick={closeMenu}>Admin</NavLink>
             </div>
         </nav>
