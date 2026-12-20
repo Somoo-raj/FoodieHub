@@ -233,7 +233,7 @@ app.put("/addresses", authMiddleware, async (req, res) => {
     }
 
     const user = await User.findByIdAndUpdate(
-      rew.userId,
+      req.userId,
       { addresses },
       { new: true, runValidators: true },
     ).select("addresses");
