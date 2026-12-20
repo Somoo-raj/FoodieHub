@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import "./Profile.css";
@@ -28,6 +28,37 @@ function Profile() {
     });
 
     const [saveAddresses, setSaveAddresses] = useState([]);
+
+    useEffect(() => {
+        async function fetchAddresses() {
+            const token = localStorage.getItem("token");
+
+            if (!token) return;
+
+            try {
+                const response = await fetch(`${import.meta.env.VITE_API_URL}/addresses`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                        },
+                    }
+                );
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    setSaveAddresses(data.addresses);
+                }
+            } catch (error) {
+                console.log("Fetch Addresses Error:", error);
+
+            }
+        }
+
+        if (user) {
+            fetchAddresses();
+        }
+    }, [user]);
 
     const [editIndex, setEditIndex] = useState(null);
 

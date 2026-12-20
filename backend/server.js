@@ -198,6 +198,64 @@ app.get("/profile", authMiddleware, (req, res) => {
   });
 });
 
+// Get all saved addresses of logged-in user.
+app.get("/addresses", authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findById(req.userId).select("addresses");
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    res.status(200).json({
+      message: user.addresses,
+    });
+  } catch (error) {
+    console.log("Get Addresses Error:", error);
+
+    res.status(500).json({
+      message: "Failed to fetch addresses",
+    });
+  }
+});
+
+// Save user's addresses.
+app.put("/addresses", authMiddleware, async (req, res) => {
+  try {
+    const { addresses } = req.body;
+
+    if (!Array.isArray(addresses)) {
+      return res.status(400).json({
+        message: "Invalid addresses data",
+      });
+    }
+
+    const user = await User.findByIdAndUpdate(
+      rew.userId,
+      { addresses },
+      { new: true, runValidators: true },
+    ).select("addresses");
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    res.status(200).json({
+      message: "Addresses saved successfully",
+      addresses: user.addresses,
+    });
+  } catch (error) {
+    console.log("Save Addresses Error:", error);
+    res.status(500).json({
+      message: "Failed to save addresses",
+    });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });

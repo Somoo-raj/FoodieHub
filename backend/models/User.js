@@ -31,6 +31,18 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+
+  // Store user saved addresses.
+  addresses: [
+    { fullName: { type: String, required: true } },
+    { phone: { type: String, required: true } },
+    { street: { type: String, required: true } },
+    { area: { type: String, required: true } },
+    { city: { type: String, required: true } },
+    { state: { type: String, required: true } },
+    { pincode: { type: String, required: true } },
+    { isDefault: { type: Boolean, default: false } },
+  ],
 });
 
 const User = mongoose.model("User", userSchema);
