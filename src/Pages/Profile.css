@@ -72,6 +72,10 @@
 }
 
 .profile-info p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
   background: #252525;
   padding: 16px 20px;
   border-radius: 9px;
@@ -84,6 +88,7 @@
   color: #ff8c42;
   display: inline-block;
   min-width: 75px;
+  text-align: left;
 }
 
 .profile-info h2 {

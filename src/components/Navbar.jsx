@@ -1,3 +1,4 @@
+import { UserRound } from "lucide-react";
 import { useContext, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { CartContext } from "../context/CartContext";
@@ -44,7 +45,10 @@ function Navbar() {
                 <NavLink to="/menu" onClick={closeMenu}>Menu</NavLink>
                 <NavLink to="/orders" onClick={closeMenu}>Orders</NavLink>
                 <NavLink to="/cart" className={({ isActive }) => isActive ? "active cart-link" : "cart-link"} onClick={closeMenu}>🛒 Cart ({cartCount})</NavLink>
-                <NavLink to="/profile" onClick={closeMenu}>👤Profile</NavLink>
+                <NavLink to="/profile" onClick={closeMenu}><span className="profile-avatar" style={{
+                    backgroundColor: ["#2563eb", "#16a34a", "#9333ea", "#ea580c", "#db2777"]
+                    [(user.name || "").trim().charCodeAt(0) % 5]
+                }}>{user ? user.name?.charAt(0).toUpperCase() : <UserRound size={21} />}</span></NavLink>
                 <NavLink to="/admin" onClick={closeMenu}>Admin</NavLink>
             </div>
         </nav>

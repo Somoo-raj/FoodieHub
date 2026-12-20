@@ -69,6 +69,22 @@
   cursor: pointer;
 }
 
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-block;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #383838;
+  padding: 4px 5px;
+  color: white;
+  background: #252525;
+  font-size: 17px;
+  font-weight: bold;
+  box-sizing: border-box;
+}
+
 @media (max-width: 768px) {
   .nav {
     position: relative;
@@ -107,7 +123,7 @@
     width: 100%;
     box-sizing: border-box;
     gap: 8px;
-    margin-top: 10px;
+    margin-top: 12px;
     padding: 12px;
     background: linear-gradient(
       to bottom,
@@ -116,18 +132,17 @@
       rgba(0, 0, 0, 0.2) 65%,
       rgba(0, 0, 0, 0.7) 100%
     );
-    border: 1px solid #383838;
+    border: 1px solid #333;
     border-radius: 12px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
   }
 
   .nav-links.show {
     display: flex;
   }
 
-  .nav-links a {
-    width: 100%;
-    box-sizing: border-box;
+  .profile-avatar {
+    padding: 6px 5px;
   }
 
   /* .nav-links {
