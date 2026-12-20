@@ -15,6 +15,24 @@ function Profile() {
 
     const [isEditing, setIsEditing] = useState(false);
 
+    const [ShowAddressForm, setShowAddressForm] = useState(false);
+
+    const [address, setAddress] = useState({
+        fullName: "",
+        phone: "",
+        street: "",
+        area: "",
+        city: "",
+        state: "",
+        pincode: "",
+    });
+
+    const [saveAddresses, setSaveAddresses] = useState([]);
+
+    const [editIndex, setEditIndex] = useState(null);
+
+    const [defaultAddress, setDefaultAddress] = useState(null);
+
     const [saving, setSaving] = useState(false);
     const [profileMessage, setProfileMessage] = useState("");
 
@@ -63,6 +81,39 @@ function Profile() {
         }
     };
 
+    function handleSaveAddress() {
+        if (Object.values(address).some(value => !value.trim())) {
+            alert("Please fill all address fields");
+            return;
+        }
+
+        if (editIndex !== null) {
+            const updatedAddresses = [...saveAddresses];
+            updatedAddresses[editIndex] = { ...address };
+
+            setSaveAddresses(updatedAddresses);
+        } else {
+            setSaveAddresses([...saveAddresses, { ...address }]);
+
+            setAddress({
+                fullName: "",
+                phone: "",
+                street: "",
+                area: "",
+                city: "",
+                state: "",
+                pincode: "",
+            });
+        }
+        setShowAddressForm(false);
+    }
+
+    function handleEditAddress(item, index) {
+        setAddress({ ...item });
+        setEditIndex(index);
+        setShowAddressForm(true);
+    }
+
     return (
         <div className="profile-container">
             {!user && (
@@ -84,7 +135,6 @@ function Profile() {
             </div>
 
             <div className="profile-content">
-                <h2>My Profile</h2>
 
                 {activeSection === "Personal Information" && (
                     <>
@@ -135,7 +185,75 @@ function Profile() {
                 )}
 
                 {activeSection === "Manage Addresses" && (
-                    <h2>Manage Addresses</h2>
+                    <>
+                        <h2>Manage Addresses</h2>
+
+                        <button className="add-adress-btn" onClick={() => setShowAddressForm(true)}>+ Add New Address</button>
+
+                        {ShowAddressForm && (
+                            <div className="address-form">
+                                <input
+                                    type="text"
+                                    placeholder="Full Name"
+                                    value={address.fullName}
+                                    onChange={(e) => setAddress({ ...address, fullName: e.target.value })}
+                                />
+                                <input
+                                    type="tel"
+                                    placeholder="Phone Number"
+                                    value={address.phone}
+                                    onChange={(e) => setAddress({ ...address, phone: e.target.value })}
+                                />
+                                <input
+                                    type="text"
+                                    placeholder="House / Flat / Street"
+                                    value={address.street}
+                                    onChange={(e) => setAddress({ ...address, street: e.target.value })}
+                                />
+                                <input
+                                    type="text"
+                                    placeholder="Area / Locality"
+                                    value={address.area}
+                                    onChange={(e) => setAddress({ ...address, area: e.target.value })}
+                                />
+                                <input
+                                    type="text"
+                                    placeholder="City"
+                                    value={address.city}
+                                    onChange={(e) => setAddress({ ...address, city: e.target.value })}
+                                />
+                                <input
+                                    type="text"
+                                    placeholder="State"
+                                    value={address.state}
+                                    onChange={(e) => setAddress({ ...address, state: e.target.value })}
+                                />
+                                <input
+                                    type="text"
+                                    placeholder="Pincode"
+                                    value={address.pincode}
+                                    onChange={(e) => setAddress({ ...address, pincode: e.target.value })}
+                                />
+
+                                <button onClick={handleSaveAddress}>Save Address</button>
+                                <button onClick={() => setShowAddressForm(false)}>Cancel</button>
+                            </div>
+                        )}
+
+                        {saveAddresses.map((item, index) => (
+                            <div className="saved-address-card" key={index}>
+                                <h3>{item.fullName}</h3>
+                                <p>{item.phone}</p>
+                                <p>{item.street}, {item.area}</p>
+                                <p>{item.city}, {item.state} - {item.pincode}</p>
+                                <button className="edit-address-btn" onClick={() => handleEditAddress(item, index)}>Edit Address</button>
+                                <button className="default-address-btn" onClick={() => setDefaultAddress(index)}>{defaultAddress === index ? "Default Address ✓" : "Set as Default"}</button>
+                                <button className="delete-address-btn" onClick={() => {
+                                    setSaveAddresses(saveAddresses.filter((_, i) => i !== index));
+                                }}>Delete</button>
+                            </div>
+                        ))}
+                    </>
                 )}
 
                 {activeSection === "Login & Security" && (
