@@ -260,6 +260,23 @@
   color: white;
 }
 
+.log-out-btn {
+  display: block;
+  width: fit-content !important;
+  min-height: 0;
+  height: auto;
+  width: fit-content;
+  align-self: self-start;
+  flex: 0 0 auto;
+  padding: 12px 28px;
+  margin: 20px auto;
+  background: linear-gradient(135deg, #ff6b35, #ff8c00);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
 @media (max-width: 600px) {
   .profile-container {
     flex-direction: column;

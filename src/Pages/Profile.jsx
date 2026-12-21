@@ -192,223 +192,237 @@ function Profile() {
                 <div className="profile-auth">
                     <h2>Welcome to YumOra!</h2>
                     <p>Please login or create an account to continue.</p>
+                    <button onClick={() => navigate("/login")}>Login</button>
+                    <button onClick={() => navigate("/signup")}>Sign Up</button>
                 </div>
             )}
-            <div className="profile-sidebar">
-                <h2>My Account</h2>
 
-                <div className="profile-menu">
-                    <button className={activeSection === "Personal Information" ? "active" : ""} onClick={() => setActiveSection("Personal Information")}>Personal Information</button>
-                    <button className={activeSection === "Manage Addresses" ? "active" : ""} onClick={() => setActiveSection("Manage Addresses")}>Manage Addresses</button>
-                    <button className={activeSection === "Login & Security" ? "active" : ""} onClick={() => setActiveSection("Login & Security")}>Login & Security</button>
-                    <button className={activeSection === "My Orders" ? "active" : ""} onClick={() => setActiveSection("My Orders")}>My Orders</button>
-                    <button className={activeSection === "Wishlist" ? "active" : ""} onClick={() => setActiveSection("Wishlist")}>Wishlist</button>
-                </div>
-            </div>
+            {user && (
+                <>
+                    <div className="profile-sidebar">
+                        <h2>My Account</h2>
 
-            <div className="profile-content">
-
-                {activeSection === "Personal Information" && (
-                    <>
-                        <h2>Personal Information</h2>
-
-                        <div className="profile-info">
-                            <p>
-                                <strong>Name :</strong> {user?.name || "Not available"}
-                            </p>
-
-                            <p>
-                                <strong>Email :</strong> {user?.email || "Not available"}
-                            </p>
-
-                            <p>
-                                <strong>Phone :</strong> {user?.phone || "Not available"}
-                            </p>
+                        <div className="profile-menu">
+                            <button className={activeSection === "Personal Information" ? "active" : ""} onClick={() => setActiveSection("Personal Information")}>Personal Information</button>
+                            <button className={activeSection === "Manage Addresses" ? "active" : ""} onClick={() => setActiveSection("Manage Addresses")}>Manage Addresses</button>
+                            <button className={activeSection === "Login & Security" ? "active" : ""} onClick={() => setActiveSection("Login & Security")}>Login & Security</button>
+                            <button className={activeSection === "My Orders" ? "active" : ""} onClick={() => setActiveSection("My Orders")}>My Orders</button>
+                            <button className={activeSection === "Wishlist" ? "active" : ""} onClick={() => setActiveSection("Wishlist")}>Wishlist</button>
                         </div>
+                    </div>
 
-                        {!isEditing ? (
-                            <button className="edit-profile-btn" onClick={() => setIsEditing(true)}>
-                                Edit Profile
-                            </button>
-                        ) : (
-                            <div className="edit-profile-form">
-                                <input
-                                    type="text"
-                                    value={editName}
-                                    onChange={(e) => setEditName(e.target.value)}
-                                    placeholder="Enter your name"
-                                />
-                                <input
-                                    type="tel"
-                                    value={editPhone}
-                                    onChange={(e) => setEditPhone(e.target.value)}
-                                    placeholder="Enter your phone number"
-                                />
+                    <div className="profile-content">
 
-                                <button onClick={() => setIsEditing(false)}>Cancel</button>
-                                <button onClick={handleSaveProfile} disabled={saving}>{saving ? "Saving..." : "Save Changes"}</button>
-                            </div>
+                        {activeSection === "Personal Information" && (
+                            <>
+                                <h2>Personal Information</h2>
+
+                                <div className="profile-info">
+                                    <p>
+                                        <strong>Name :</strong> {user?.name || "Not available"}
+                                    </p>
+
+                                    <p>
+                                        <strong>Email :</strong> {user?.email || "Not available"}
+                                    </p>
+
+                                    <p>
+                                        <strong>Phone :</strong> {user?.phone || "Not available"}
+                                    </p>
+                                </div>
+
+                                {!isEditing ? (
+                                    <button className="edit-profile-btn" onClick={() => setIsEditing(true)}>
+                                        Edit Profile
+                                    </button>
+                                ) : (
+                                    <div className="edit-profile-form">
+                                        <input
+                                            type="text"
+                                            value={editName}
+                                            onChange={(e) => setEditName(e.target.value)}
+                                            placeholder="Enter your name"
+                                        />
+                                        <input
+                                            type="tel"
+                                            value={editPhone}
+                                            onChange={(e) => setEditPhone(e.target.value)}
+                                            placeholder="Enter your phone number"
+                                        />
+
+                                        <button onClick={() => setIsEditing(false)}>Cancel</button>
+                                        <button onClick={handleSaveProfile} disabled={saving}>{saving ? "Saving..." : "Save Changes"}</button>
+                                    </div>
+                                )}
+
+                                {profileMessage && (
+                                    <p className="profile-message">{profileMessage}</p>
+                                )}
+                            </>
                         )}
 
-                        {profileMessage && (
-                            <p className="profile-message">{profileMessage}</p>
-                        )}
-                    </>
-                )}
+                        {activeSection === "Manage Addresses" && (
+                            <>
+                                <h2>Manage Addresses</h2>
 
-                {activeSection === "Manage Addresses" && (
-                    <>
-                        <h2>Manage Addresses</h2>
+                                <button className="add-adress-btn" onClick={() => setShowAddressForm(true)}>+ Add New Address</button>
 
-                        <button className="add-adress-btn" onClick={() => setShowAddressForm(true)}>+ Add New Address</button>
+                                {ShowAddressForm && (
+                                    <div className="address-form">
+                                        <input
+                                            type="text"
+                                            placeholder="Full Name"
+                                            value={address.fullName}
+                                            onChange={(e) => setAddress({ ...address, fullName: e.target.value })}
+                                        />
+                                        <input
+                                            type="tel"
+                                            placeholder="Phone Number"
+                                            value={address.phone}
+                                            onChange={(e) => setAddress({ ...address, phone: e.target.value })}
+                                        />
+                                        <input
+                                            type="text"
+                                            placeholder="House / Flat / Street"
+                                            value={address.street}
+                                            onChange={(e) => setAddress({ ...address, street: e.target.value })}
+                                        />
+                                        <input
+                                            type="text"
+                                            placeholder="Area / Locality"
+                                            value={address.area}
+                                            onChange={(e) => setAddress({ ...address, area: e.target.value })}
+                                        />
+                                        <input
+                                            type="text"
+                                            placeholder="City"
+                                            value={address.city}
+                                            onChange={(e) => setAddress({ ...address, city: e.target.value })}
+                                        />
+                                        <input
+                                            type="text"
+                                            placeholder="State"
+                                            value={address.state}
+                                            onChange={(e) => setAddress({ ...address, state: e.target.value })}
+                                        />
+                                        <input
+                                            type="text"
+                                            placeholder="Pincode"
+                                            value={address.pincode}
+                                            onChange={(e) => setAddress({ ...address, pincode: e.target.value })}
+                                        />
 
-                        {ShowAddressForm && (
-                            <div className="address-form">
-                                <input
-                                    type="text"
-                                    placeholder="Full Name"
-                                    value={address.fullName}
-                                    onChange={(e) => setAddress({ ...address, fullName: e.target.value })}
-                                />
-                                <input
-                                    type="tel"
-                                    placeholder="Phone Number"
-                                    value={address.phone}
-                                    onChange={(e) => setAddress({ ...address, phone: e.target.value })}
-                                />
-                                <input
-                                    type="text"
-                                    placeholder="House / Flat / Street"
-                                    value={address.street}
-                                    onChange={(e) => setAddress({ ...address, street: e.target.value })}
-                                />
-                                <input
-                                    type="text"
-                                    placeholder="Area / Locality"
-                                    value={address.area}
-                                    onChange={(e) => setAddress({ ...address, area: e.target.value })}
-                                />
-                                <input
-                                    type="text"
-                                    placeholder="City"
-                                    value={address.city}
-                                    onChange={(e) => setAddress({ ...address, city: e.target.value })}
-                                />
-                                <input
-                                    type="text"
-                                    placeholder="State"
-                                    value={address.state}
-                                    onChange={(e) => setAddress({ ...address, state: e.target.value })}
-                                />
-                                <input
-                                    type="text"
-                                    placeholder="Pincode"
-                                    value={address.pincode}
-                                    onChange={(e) => setAddress({ ...address, pincode: e.target.value })}
-                                />
+                                        <button onClick={handleSaveAddress}>Save Address</button>
+                                        <button onClick={() => setShowAddressForm(false)}>Cancel</button>
+                                    </div>
+                                )}
 
-                                <button onClick={handleSaveAddress}>Save Address</button>
-                                <button onClick={() => setShowAddressForm(false)}>Cancel</button>
-                            </div>
-                        )}
+                                {saveAddresses.map((item, index) => (
+                                    <div className="saved-address-card" key={index}>
+                                        <h3>{item.fullName}</h3>
+                                        <p>{item.phone}</p>
+                                        <p>{item.street}, {item.area}</p>
+                                        <p>{item.city}, {item.state} - {item.pincode}</p>
+                                        <button className="edit-address-btn" onClick={() => handleEditAddress(item, index)}>Edit Address</button>
+                                        <button className="default-address-btn"
+                                            onClick={async () => {
+                                                const updatedAddresses = saveAddresses.map((item, i) => ({
+                                                    ...item,
+                                                    isDefault: i === index,
+                                                }));
 
-                        {saveAddresses.map((item, index) => (
-                            <div className="saved-address-card" key={index}>
-                                <h3>{item.fullName}</h3>
-                                <p>{item.phone}</p>
-                                <p>{item.street}, {item.area}</p>
-                                <p>{item.city}, {item.state} - {item.pincode}</p>
-                                <button className="edit-address-btn" onClick={() => handleEditAddress(item, index)}>Edit Address</button>
-                                <button className="default-address-btn"
-                                    onClick={async () => {
-                                        const updatedAddresses = saveAddresses.map((item, i) => ({
-                                            ...item,
-                                            isDefault: i === index,
-                                        }));
+                                                const token = localStorage.getItem("token");
 
-                                        const token = localStorage.getItem("token");
+                                                try {
+                                                    const response = await fetch(
+                                                        `${import.meta.env.VITE_API_URL}/addresses`,
+                                                        {
+                                                            method: "PUT",
+                                                            headers: {
+                                                                "Content-Type": "application/json",
+                                                                Authorization: `Bearer ${token}`,
+                                                            },
+                                                            body: JSON.stringify({
+                                                                addresses: updatedAddresses,
+                                                            }),
+                                                        }
+                                                    );
 
-                                        try {
-                                            const response = await fetch(
-                                                `${import.meta.env.VITE_API_URL}/addresses`,
-                                                {
-                                                    method: "PUT",
-                                                    headers: {
-                                                        "Content-Type": "application/json",
-                                                        Authorization: `Bearer ${token}`,
-                                                    },
-                                                    body: JSON.stringify({
-                                                        addresses: updatedAddresses,
-                                                    }),
+                                                    const data = await response.json();
+
+                                                    if (response.ok) {
+                                                        setSaveAddresses(data.addresses);
+                                                    } else {
+                                                        alert(data.message || "Failed to update default address");
+                                                    }
+                                                } catch (error) {
+                                                    console.log(error);
+                                                    alert("Something went wrong");
                                                 }
+                                            }}
+                                        >{saveAddresses[index].isDefault ? "Default Address ✓" : "Set as Default"}
+                                        </button>
+                                        <button className="delete-address-btn" onClick={async () => {
+                                            const updatedAddresses = saveAddresses.filter(
+                                                (_, i) => i !== index
                                             );
 
-                                            const data = await response.json();
+                                            const token = localStorage.getItem("token");
 
-                                            if (response.ok) {
-                                                setSaveAddresses(data.addresses);
-                                            } else {
-                                                alert(data.message || "Failed to update default address");
+                                            try {
+                                                const response = await fetch(
+                                                    `${import.meta.env.VITE_API_URL}/addresses`,
+                                                    {
+                                                        method: "PUT",
+                                                        headers: {
+                                                            "Content-Type": "application/json",
+                                                            Authorization: `Bearer ${token}`,
+                                                        },
+                                                        body: JSON.stringify({
+                                                            addresses: updatedAddresses,
+                                                        }),
+                                                    }
+                                                );
+
+                                                const data = await response.json();
+
+                                                if (response.ok) {
+                                                    setSaveAddresses(data.addresses);
+                                                } else {
+                                                    alert(data.message || "Failed to delete address");
+                                                }
+                                            } catch (error) {
+                                                console.log(error);
+                                                alert("Something went wrong");
                                             }
-                                        } catch (error) {
-                                            console.log(error);
-                                            alert("Something went wrong");
-                                        }
-                                    }}
-                                >{saveAddresses[index].isDefault ? "Default Address ✓" : "Set as Default"}
-                                </button>
-                                <button className="delete-address-btn" onClick={async () => {
-                                    const updatedAddresses = saveAddresses.filter(
-                                        (_, i) => i !== index
-                                    );
+                                        }}>Delete</button>
+                                    </div>
+                                ))}
+                            </>
+                        )}
 
-                                    const token = localStorage.getItem("token");
+                        {activeSection === "Login & Security" && (
+                            <h2>Login & Security</h2>
+                        )}
 
-                                    try {
-                                        const response = await fetch(
-                                            `${import.meta.env.VITE_API_URL}/addresses`,
-                                            {
-                                                method: "PUT",
-                                                headers: {
-                                                    "Content-Type": "application/json",
-                                                    Authorization: `Bearer ${token}`,
-                                                },
-                                                body: JSON.stringify({
-                                                    addresses: updatedAddresses,
-                                                }),
-                                            }
-                                        );
+                        {activeSection === "My Orders" && (
+                            <h2>My Orders</h2>
+                        )}
 
-                                        const data = await response.json();
+                        {activeSection === "Wishlist" && (
+                            <h2>Wishlist</h2>
+                        )}
 
-                                        if (response.ok) {
-                                            setSaveAddresses(data.addresses);
-                                        } else {
-                                            alert(data.message || "Failed to delete address");
-                                        }
-                                    } catch (error) {
-                                        console.log(error);
-                                        alert("Something went wrong");
-                                    }
-                                }}>Delete</button>
-                            </div>
-                        ))}
-                    </>
-                )}
+                    </div>
 
-                {activeSection === "Login & Security" && (
-                    <h2>Login & Security</h2>
-                )}
-
-                {activeSection === "My Orders" && (
-                    <h2>My Orders</h2>
-                )}
-
-                {activeSection === "Wishlist" && (
-                    <h2>Wishlist</h2>
-                )}
-
-            </div>
+                    <button className="log-out-btn" onClick={() => {
+                        localStorage.removeItem("token");
+                        localStorage.removeItem("user");
+                        login(null);
+                        navigate("/profile");
+                    }}>Logout</button>
+                </>
+            )}
         </div>
     )
 }

@@ -46,24 +46,24 @@ function Navbar() {
                 <NavLink to="/orders" onClick={closeMenu}>Orders</NavLink>
                 <NavLink to="/cart" className={({ isActive }) => isActive ? "active cart-link" : "cart-link"} onClick={closeMenu}>🛒 Cart ({cartCount})</NavLink>
                 <NavLink to="/profile" onClick={closeMenu}>
-    <span
-        className="profile-avatar"
-        style={{
-            backgroundColor: [
-                "#2563eb",
-                "#16a34a",
-                "#9333ea",
-                "#ea580c",
-                "#db2777"
-            ][(user?.name || "").trim().charCodeAt(0) % 5]
-        }}
-    >
-        {user?.name
-            ? user.name.charAt(0).toUpperCase()
-            : <UserRound size={21} />
-        }
-    </span>
-</NavLink>
+                    <span
+                        className="profile-avatar"
+                        style={{
+                            backgroundColor: [
+                                "#041029",
+                                "#043014",
+                                "#1a072b",
+                                "#2e1203",
+                                "#220512"
+                            ][(user?.name || "").trim().charCodeAt(0) % 5]
+                        }}
+                    >
+                        {user?.name
+                            ? user.name.charAt(0).toUpperCase()
+                            : <UserRound size={21} />
+                        }
+                    </span>
+                </NavLink>
                 <NavLink to="/admin" onClick={closeMenu}>Admin</NavLink>
             </div>
         </nav>
