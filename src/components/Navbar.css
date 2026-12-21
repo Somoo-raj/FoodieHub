@@ -5,9 +5,9 @@
   align-items: center;
   background: linear-gradient(
     to bottom,
-    #292019e7 0%,
-    rgba(0, 0, 0, 0.281) 35%,
-    rgba(0, 0, 0, 0.295) 55%,
+    #292019b6 0%,
+    rgba(0, 0, 0, 0.3) 55%,
+    rgba(0, 0, 0, 0.3) 55%,
     rgba(0, 0, 0, 0.7) 100%
   );
   padding: 20px clamp(12px, 3vw, 40px);

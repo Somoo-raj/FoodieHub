@@ -5,12 +5,14 @@
   margin: 40px auto;
   padding: 20px;
   color: white;
+  background: linear-gradient(135deg, #171717, #292019);
+  border-radius: 12px;
 }
 
 .profile-sidebar {
   width: 280px;
   flex-shrink: 0;
-  background: #171717;
+  background: linear-gradient(135deg, #171717, #292019);
   padding: 20px;
   border-radius: 12px;
 }
@@ -57,7 +59,7 @@
 .profile-content {
   flex: 1;
   min-height: 350px;
-  background: #171717;
+  background: linear-gradient(135deg, #171717, #292019);
   padding: 30px;
   border-radius: 12px;
 }
@@ -84,7 +86,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  background: #252525;
+  background: linear-gradient(135deg, #171717, #292019);
   padding: 16px 20px;
   border-radius: 9px;
   color: #ddd;
@@ -163,7 +165,7 @@
   max-width: 500px;
   margin-top: 20px;
   padding: 20px;
-  background: #202020;
+  background: linear-gradient(135deg, #171717, #292019);
   border: 1px solid #383838;
   border-radius: 12px;
 }
@@ -199,7 +201,7 @@
 }
 
 .saved-address-card {
-  background: #202020;
+  background: linear-gradient(135deg, #171717, #292019);
   border: 1px solid #383838;
   border-radius: 10px;
   padding: 18px;
@@ -334,8 +336,8 @@
 }
 
 .stat-card {
-  background: #171717;
-  border: 1px solid #383838;
+  background: linear-gradient(135deg, #171717, #292019);
+  border: 1px solid #493020;
   border-radius: 12px;
   padding: 20px;
   text-align: center;
