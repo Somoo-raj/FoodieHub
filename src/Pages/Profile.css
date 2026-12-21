@@ -400,6 +400,22 @@
     gap: 15px;
   }
 
+  .profile-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 20px 0;
+    padding: 12px;
+    overflow-x: hidden;
+}
+
+.profile-auth {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 25px 15px;
+    margin: 0;
+}
+
   .profile-sidebar {
     width: 100%;
     box-sizing: border-box;
