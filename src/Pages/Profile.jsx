@@ -186,6 +186,19 @@ function Profile() {
         setShowAddressForm(true);
     }
 
+    function handleSectionChange(section) {
+        setActiveSection(section);
+
+        if (window.innerWidth <= 600) {
+            setTimeout(() => {
+                document.querySelector(".profile-content")?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                });
+            }, 100);
+        }
+    }
+
     return (
         <div className="profile-container">
             {!user && (
@@ -203,11 +216,11 @@ function Profile() {
                         <h2>My Account</h2>
 
                         <div className="profile-menu">
-                            <button className={activeSection === "Personal Information" ? "active" : ""} onClick={() => setActiveSection("Personal Information")}>Personal Information</button>
-                            <button className={activeSection === "Manage Addresses" ? "active" : ""} onClick={() => setActiveSection("Manage Addresses")}>Manage Addresses</button>
-                            <button className={activeSection === "Login & Security" ? "active" : ""} onClick={() => setActiveSection("Login & Security")}>Login & Security</button>
-                            <button className={activeSection === "My Orders" ? "active" : ""} onClick={() => setActiveSection("My Orders")}>My Orders</button>
-                            <button className={activeSection === "Wishlist" ? "active" : ""} onClick={() => setActiveSection("Wishlist")}>Wishlist</button>
+                            <button className={activeSection === "Personal Information" ? "active" : ""} onClick={() => handleSectionChange("Personal Information")}>Personal Information</button>
+                            <button className={activeSection === "Manage Addresses" ? "active" : ""} onClick={() => handleSectionChange("Manage Addresses")}>Manage Addresses</button>
+                            <button className={activeSection === "Login & Security" ? "active" : ""} onClick={() => handleSectionChange("Login & Security")}>Login & Security</button>
+                            <button className={activeSection === "My Orders" ? "active" : ""} onClick={() => handleSectionChange("My Orders")}>My Orders</button>
+                            <button className={activeSection === "Wishlist" ? "active" : ""} onClick={() => handleSectionChange("Wishlist")}>Wishlist</button>
                         </div>
                     </div>
 
