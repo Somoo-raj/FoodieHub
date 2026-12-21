@@ -5,9 +5,9 @@
   align-items: center;
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.2) 35%,
-    rgba(0, 0, 0, 0.2) 65%,
+    #292019e7 0%,
+    rgba(0, 0, 0, 0.281) 35%,
+    rgba(0, 0, 0, 0.295) 55%,
     rgba(0, 0, 0, 0.7) 100%
   );
   padding: 20px clamp(12px, 3vw, 40px);
@@ -70,16 +70,16 @@
 }
 
 .profile-avatar {
+  position: relative;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  display: inline-block;
+  flex-shrink: 0;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid #383838;
-  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b35, #ff8c00);
   color: white;
-  background: #252525;
   font-size: 17px;
   font-weight: bold;
   box-sizing: border-box;
@@ -127,9 +127,9 @@
     padding: 12px;
     background: linear-gradient(
       to bottom,
-      rgba(0, 0, 0, 1) 0%,
-      rgba(0, 0, 0, 0.2) 35%,
-      rgba(0, 0, 0, 0.2) 65%,
+      #292019a6 0%,
+      rgba(0, 0, 0, 0.493) 35%,
+      rgba(0, 0, 0, 0.541) 55%,
       rgba(0, 0, 0, 0.7) 100%
     );
     border: 1px solid #333;
@@ -139,10 +139,6 @@
 
   .nav-links.show {
     display: flex;
-  }
-
-  .profile-avatar {
-    padding: 6px 5px;
   }
 
   /* .nav-links {
