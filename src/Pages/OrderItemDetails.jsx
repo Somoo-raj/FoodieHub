@@ -11,6 +11,8 @@ function OrderItemDetails() {
 
     const isAdmin = location.pathname.startsWith("/admin-item");
 
+    const isProfileOrder = location.state?.fromProfile;
+
     // const isOrder = location.pathname.startsWith("/order-item");
 
     const { orderId, itemIndex } = useParams();
@@ -70,12 +72,24 @@ function OrderItemDetails() {
                         </div>
                     </dl>
 
-                    <button type="button" onClick={() => navigate(isAdmin ? "/admin" : isCartItem ? "/cart" : "/orders")}>
-                        {isAdmin ? "Back to Admin" : isCartItem ? "Back to Cart" : "Back to Orders"}
+                    <button type="button" onClick={() => {
+                        if (isAdmin) {
+                            navigate("/admin");
+                        } else if (isCartItem) {
+                            navigate("/cart");
+                        } else if (isProfileOrder) {
+                            navigate("/profile", {
+                                state: { activeSection: "My Orders" }
+                            });
+                        } else {
+                            navigate("/orders")
+                        }
+                    }}>
+                        {isAdmin ? "Back to Admin" : isCartItem ? "Back to Cart" : isProfileOrder ? "Back to My Orders" : "Back to Orders"}
                     </button>
                 </div>
             </section>
-        </main>
+        </main >
     )
 }
 

@@ -1,19 +1,23 @@
 import { useContext, useState, useEffect } from "react";
 import { CartContext } from "../context/CartContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import "./Profile.css";
-
-{/* show login and signup only when user is not logged in. */ }
-{/* show user name and logout when user is logged in. */ }
 
 function Profile() {
     const { user, login } = useContext(AuthContext);
     const { orders, menuFoods } = useContext(CartContext);
 
     const navigate = useNavigate();
+    const location = useLocation();
 
     const [activeSection, setActiveSection] = useState("Personal Information");
+
+    useEffect(() => {
+        if (location.state?.activeSection) {
+            setActiveSection(location.state.activeSection);
+        }
+    }, [location.state]);
 
     const [toastMessage, setToastMessage] = useState("");
 
@@ -499,7 +503,8 @@ function Profile() {
                                                     <div className="my-order-items">
                                                         {order.items.map((item, index) => (
                                                             <div className="my-order-item"
-                                                                key={`${item.id}-${index}`}>
+                                                                key={`${item.id}-${index}`}
+                                                                onClick={() => navigate(`/order-item/${order.id}/${index}`, { state: { fromProfile: true } })}>
                                                                 <img src={item.image} alt={item.name} />
 
                                                                 <div>

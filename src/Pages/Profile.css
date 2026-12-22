@@ -472,11 +472,6 @@
   transition: 0.3s ease;
 }
 
-.order-card:hover {
-  border-color: #ff8c42;
-  transform: translateY(-2px);
-}
-
 .order-card h3 {
   color: #ff8c42;
   margin-bottom: 15px;
@@ -507,6 +502,12 @@
   border-radius: 10px;
   transition: 0.3s ease;
   box-sizing: border-box;
+  cursor: pointer;
+}
+
+.my-order-item:hover {
+  border-color: #ff8c42;
+  transform: translateY(-2px);
 }
 
 .my-order-item img {
