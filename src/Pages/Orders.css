@@ -128,7 +128,8 @@
 }
 
 .item-availability {
-  color: red !important;
+  color: #ff8c42 !important;
+  font-weight: bold;
 }
 
 @media (max-width: 600px) {

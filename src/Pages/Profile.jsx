@@ -9,7 +9,7 @@ import "./Profile.css";
 
 function Profile() {
     const { user, login } = useContext(AuthContext);
-    const { orders } = useContext(CartContext);
+    const { orders, menuFoods } = useContext(CartContext);
 
     const navigate = useNavigate();
 
@@ -505,6 +505,11 @@ function Profile() {
                                                                 <div>
                                                                     <h4>{item.name}</h4>
                                                                     <p>Quantity : {item.quantity}</p>
+                                                                    {/* for availability */}
+                                                                    {menuFoods.find((food) => String(food.id) === String(item.id))
+                                                                        ?.isAvailable === false && (
+                                                                            <p className="item-unavailable">Unavailable</p>
+                                                                        )}
                                                                 </div>
                                                             </div>
                                                         ))}
