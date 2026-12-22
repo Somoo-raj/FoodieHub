@@ -452,6 +452,83 @@
   font-size: 14px;
 }
 
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.order-card {
+  padding: 20px;
+  background: #252525;
+  border: 1px solid #444;
+  border-radius: 10px;
+  transition: 0.3s ease;
+}
+
+.order-card:hover {
+  border-color: #ff8c42;
+  transform: translateY(-2px);
+}
+
+.order-card h3 {
+  color: #ff8c42;
+  margin-bottom: 15px;
+}
+
+.order-card p {
+  color: #ddd;
+  margin: 9px 0;
+  font-size: 14px;
+}
+
+.my-order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.my-order-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  background: #1c1c1c;
+  border-radius: 8px;
+}
+
+.my-order-item img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.my-order-item h4 {
+  color: #ff8c42;
+  margin-bottom: 7px;
+}
+
+.my-order-item p {
+  color: #ccc;
+  font-size: 13px;
+}
+
+.my-order-item > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 12px;
+}
+
+.my-order-item h4,
+.my-order-item p {
+  margin: 0;
+}
+
 @media (max-width: 600px) {
   .profile-container {
     box-sizing: border-box;

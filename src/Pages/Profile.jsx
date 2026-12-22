@@ -1,4 +1,5 @@
 import { useContext, useState, useEffect } from "react";
+import { CartContext } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import "./Profile.css";
@@ -8,6 +9,7 @@ import "./Profile.css";
 
 function Profile() {
     const { user, login } = useContext(AuthContext);
+    const { orders } = useContext(CartContext);
 
     const navigate = useNavigate();
 
@@ -270,7 +272,7 @@ function Profile() {
                         <div className="profile-stats">
                             <div className="stat-card">
                                 <h3>My Orders</h3>
-                                <p>0</p>
+                                <p>{orders.length}</p>
                             </div>
                             <div className="stat-card">
                                 <h3>Saved Addresses</h3>
@@ -481,10 +483,36 @@ function Profile() {
                                 <div className="my-orders">
                                     <h2>My Orders</h2>
 
-                                    <div className="empty-orders">
-                                        <h3>No Orders Yet !</h3>
-                                        <p>Your delicious food orders will appear here.</p>
-                                    </div>
+                                    {orders.length === 0 ? (
+                                        <div className="empty-orders">
+                                            <h3>No Orders Yet !</h3>
+                                            <p>Your delicious food orders will appear here.</p>
+                                        </div>
+                                    ) : (
+                                        <div className="orders-list">
+                                            {orders.map((order) => (
+                                                <div className="order-card" key={order.id}>
+                                                    <h3>Order #{order.id}</h3>
+                                                    <p>Date : {order.date}</p>
+                                                    <p>Total : ₹ {order.total}</p>
+                                                    <p>Status : {order.status}</p>
+                                                    <div className="my-order-items">
+                                                        {order.items.map((item, index) => (
+                                                            <div className="my-order-item"
+                                                                key={`${item.id}-${index}`}>
+                                                                <img src={item.image} alt={item.name} />
+
+                                                                <div>
+                                                                    <h4>{item.name}</h4>
+                                                                    <p>Quantity : {item.quantity}</p>
+                                                                </div>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
                                 </div>
                             )}
 
