@@ -210,7 +210,7 @@ app.get("/addresses", authMiddleware, async (req, res) => {
     }
 
     res.status(200).json({
-      message: user.addresses,
+      addresses: user.addresses,
     });
   } catch (error) {
     console.log("Get Addresses Error:", error);
