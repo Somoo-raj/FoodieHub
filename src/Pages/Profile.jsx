@@ -48,7 +48,7 @@ function Profile() {
 
                 if (response.ok) {
                     setSaveAddresses(
-                        Array.isArray(data.addresses) ? data.addresses : []
+                        Array.isArray(data.addresses) ? data.addresses : Array.isArray(data.message) ? data.message : []
                     );
                 }
             } catch (error) {
@@ -153,6 +153,7 @@ function Profile() {
             );
 
             const data = await response.json();
+            console.log("fetch addresses:", data);
 
             if (!response.ok) {
                 alert(data.message || "Failed to save address");
