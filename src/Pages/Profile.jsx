@@ -476,8 +476,16 @@ function Profile() {
                                 <h2>Login & Security</h2>
                             )}
 
+                            {/* my orders section */}
                             {activeSection === "My Orders" && (
-                                <h2>My Orders</h2>
+                                <div className="my-orders">
+                                    <h2>My Orders</h2>
+
+                                    <div className="empty-orders">
+                                        <h3>No Orders Yet !</h3>
+                                        <p>Your delicious food orders will appear here.</p>
+                                    </div>
+                                </div>
                             )}
 
                             {activeSection === "Wishlist" && (

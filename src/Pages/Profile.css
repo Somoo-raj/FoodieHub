@@ -424,6 +424,34 @@
   }
 }
 
+.my-orders h2 {
+  color: #ff6b35;
+  margin-bottom: 25px;
+}
+
+.empty-orders {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+  padding: 25px;
+  background: #252525;
+  border: 1px solid #555;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.empty-orders h3 {
+  color: #ff8c42;
+  margin-bottom: 12px;
+}
+
+.empty-orders p {
+  color: #aaa;
+  font-size: 14px;
+}
+
 @media (max-width: 600px) {
   .profile-container {
     box-sizing: border-box;
