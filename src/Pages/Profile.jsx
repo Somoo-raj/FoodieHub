@@ -13,6 +13,8 @@ function Profile() {
 
     const [activeSection, setActiveSection] = useState("Personal Information");
 
+    const [toastMessage, setToastMessage] = useState("");
+
     const [isEditing, setIsEditing] = useState(false);
 
     const [ShowAddressForm, setShowAddressForm] = useState(false);
@@ -61,6 +63,17 @@ function Profile() {
             fetchAddresses();
         }
     }, [user]);
+
+    // automatically hide toast message after 3 seconds.
+    useEffect(() => {
+        if (!toastMessage) return;
+
+        const timer = setTimeout(() => {
+            setToastMessage("");
+        }, 3000);
+
+        return () => clearTimeout(timer);
+    }, [toastMessage]);
 
     const [editIndex, setEditIndex] = useState(null);
 
@@ -116,7 +129,7 @@ function Profile() {
 
     async function handleSaveAddress() {
         if (Object.values(address).some(value => !value.trim())) {
-            alert("Please fill all address fields");
+            setToastMessage("Please fill all address fields");
             return;
         }
 
@@ -155,7 +168,7 @@ function Profile() {
             const data = await response.json();
 
             if (!response.ok) {
-                alert(data.message || "Failed to save address");
+                setToastMessage(data.message || "Failed to save address");
                 return;
             }
 
@@ -174,10 +187,10 @@ function Profile() {
             setEditIndex(null);
             setShowAddressForm(false);
 
-            alert("Address saved successfully!");
+            setToastMessage("Address saved successfully!");
         } catch (error) {
             console.log("Save Address Error:", error);
-            alert("Something went wrong");
+            setToastMessage("Something went wrong");
         }
     }
     function handleEditAddress(item, index) {
@@ -201,6 +214,12 @@ function Profile() {
 
     return (
         <div className="profile-container">
+            {toastMessage && (
+                <div className="profile-toast">
+                    {toastMessage}
+                </div>
+            )}
+
             {!user && (
                 <div className="profile-auth">
                     <h2>Welcome to YumOra!</h2>
@@ -393,11 +412,11 @@ function Profile() {
                                                         if (response.ok) {
                                                             setSaveAddresses(data.addresses);
                                                         } else {
-                                                            alert(data.message || "Failed to update default address");
+                                                            setToastMessage(data.message || "Failed to update default address");
                                                         }
                                                     } catch (error) {
                                                         console.log(error);
-                                                        alert("Something went wrong");
+                                                        setToastMessage("Something went wrong");
                                                     }
                                                 }}
                                             >{saveAddresses[index].isDefault ? "Default Address ✓" : "Set as Default"}
@@ -429,11 +448,11 @@ function Profile() {
                                                     if (response.ok) {
                                                         setSaveAddresses(data.addresses);
                                                     } else {
-                                                        alert(data.message || "Failed to delete address");
+                                                        setToastMessage(data.message || "Failed to delete address");
                                                     }
                                                 } catch (error) {
                                                     console.log(error);
-                                                    alert("Something went wrong");
+                                                    setToastMessage("Something went wrong");
                                                 }
                                             }}>Delete</button>
                                         </div>

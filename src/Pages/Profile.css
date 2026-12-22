@@ -10,39 +10,39 @@
 /* Login & Signup Buttons */
 
 .profile-auth {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    width: 100%;
-    min-height: 400px;
-    padding: 30px;
-    background: #171717;
-    border-radius: 15px;
-    text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 400px;
+  padding: 30px;
+  background: #171717;
+  border-radius: 15px;
+  text-align: center;
 }
 
 .profile-auth button {
-    width: 220px;
-    padding: 14px 20px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #ff6b35, #ff8c00);
-    color: white;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s ease;
+  width: 220px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff6b35, #ff8c00);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
 }
 
 .profile-auth button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 18px rgba(255, 107, 53, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(255, 107, 53, 0.35);
 }
 
 .profile-auth button:active {
-    transform: scale(0.97);
+  transform: scale(0.97);
 }
 
 .profile-sidebar {
@@ -390,6 +390,38 @@
   font-size: 28px;
   font-weight: bold;
   margin: 0;
+}
+
+/* temporary toast notification */
+.profile-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  width: max-content;
+  max-width: 90%;
+  padding: 14px 24px;
+  background: #171717;
+  color: #ff8c42;
+  border: 1px solid #ff6b35;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(255, 107, 53, 0.25);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  animation: toastDrop 0.3s ease;
+}
+
+@keyframes toastDrop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -15px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 
 @media (max-width: 600px) {
