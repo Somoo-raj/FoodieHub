@@ -261,7 +261,8 @@ function Profile() {
                             </div>
 
                             <div className="profile-welcome">
-                                <h2>Welcome back, {user?.name}!</h2>
+                                <h2>Welcome back</h2>
+                                <h2> {user?.name} !</h2>
                                 <p>Manage your account and enjoy your YumOra experience.</p>
                             </div>
                         </div>
