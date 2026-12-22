@@ -128,7 +128,18 @@ function Profile() {
     };
 
     async function handleSaveAddress() {
-        if (Object.values(address).some(value => !value.trim())) {
+
+        // check only required address fields and ingnore extra properties like _id, isDefault.
+        const requiredFields = [
+            "fullName",
+            "phone",
+            "street",
+            "area",
+            "city",
+            "state",
+            "pincode",
+        ]
+        if (requiredFields.some(field => !String(address[field] ?? "").trim())) {
             setToastMessage("Please fill all address fields");
             return;
         }
