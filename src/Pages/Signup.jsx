@@ -1,5 +1,5 @@
 import { Eye, EyeOff } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 // navigation to redirect users after successful signup.
 import { useNavigate } from "react-router-dom";
@@ -18,6 +18,19 @@ function Signup() {
 
     const [signupSuccess, setSignupSuccess] = useState(false);
 
+    const [toastMessage, setToastMessage] = useState("");
+
+    // automatically hide toast message after 3 seconds.
+    useEffect(() => {
+        if (!toastMessage) return;
+
+        const timer = setTimeout(() => {
+            setToastMessage("");
+        }, 3000);
+
+        return () => clearTimeout(timer);
+    }, [toastMessage]);
+
     const [showPass, setShowPass] = useState(false);
 
     const [showConfirmPass, setShowConfirmPass] = useState(false);
@@ -32,7 +45,7 @@ function Signup() {
 
         // check whether both passwords match.
         if (formData.password !== formData.confirmPassword) {
-            alert("Password do not match!");
+            setToastMessage("Password do not match!");
             return;
         }
 
@@ -60,7 +73,7 @@ function Signup() {
 
             // show an error if signup was unsuccessful.
             if (!response.ok) {
-                alert(data.message);
+                setToastMessage(data.message);
                 return;
             }
 
@@ -73,6 +86,8 @@ function Signup() {
                 confirmPassword: ""
             });
 
+            setToastMessage("Account created successfully!");
+
             setSignupSuccess(true);
 
             // redirect user to the login page.
@@ -83,7 +98,7 @@ function Signup() {
         } catch (error) {
             // handle network or server connection errors.
             console.log("Signup error:", error);
-            alert("Unable to connect to the server.");
+            setToastMessage("Unable to connect to the server.");
 
         }
 
@@ -91,6 +106,12 @@ function Signup() {
 
     return (
         <div className="signup-container">
+            {toastMessage && (
+                <div className="profile-toast">
+                    {toastMessage}
+                </div>
+            )}
+
             <h2>Create Your Account</h2>
 
             {/* call handleSignup when the form is submitted. */}
@@ -152,15 +173,7 @@ function Signup() {
                         {showConfirmPass ? <EyeOff size={20} /> : <Eye size={20} />}
                     </button>
                 </div>
-
-                {signupSuccess ? (
-                    // show success message after registeration.
-                    <p style={{ color: "green", fontSize: "18px", fontWeight: "600" }}>
-                        Account created successfully!
-                    </p>
-                ) : (
-                    <button type="submit">Create Account</button>
-                )}
+                <button type="submit" disabled={signupSuccess || !!toastMessage}>{signupSuccess ? "Signing..." : "Create Account"}</button>
             </form>
         </div>
     )

@@ -1,5 +1,5 @@
 import { Eye, EyeOff } from "lucide-react";
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
@@ -16,6 +16,19 @@ function Login() {
     const [showPass, setShowPass] = useState(false);
 
     const { login } = useContext(AuthContext);
+
+    const [toastMessage, setToastMessage] = useState("");
+
+    // automatically hide toast message after 3 seconds.
+    useEffect(() => {
+        if (!toastMessage) return;
+
+        const timer = setTimeout(() => {
+            setToastMessage("");
+        }, 3000);
+
+        return () => clearTimeout(timer);
+    }, [toastMessage]);
 
     // initialize navigation for redirecting after login.
     const navigate = useNavigate();
@@ -47,7 +60,7 @@ function Login() {
 
             // check whether login was unsuccessful.
             if (!response.ok) {
-                alert(data.message);
+                setToastMessage(data.message);
                 return
             }
 
@@ -57,6 +70,7 @@ function Login() {
             localStorage.setItem("user", JSON.stringify(data.user));
 
             login(data.user);
+            setToastMessage("Login Successful!");
 
             setLoginSuccess(true);
 
@@ -69,17 +83,23 @@ function Login() {
             // redirect user after successful login.
             setTimeout(() => {
                 navigate("/");
-            }, 2000);
+            }, 3000);
 
         } catch (error) {
             // handle server connection errors.
             console.log("Login error:", error);
-            alert("Unable to connect to the server.")
+            setToastMessage("Unable to connect to the server.")
         }
     };
 
     return (
         <div className="login-container">
+            {toastMessage && (
+                <div className="profile-toast">
+                    {toastMessage}
+                </div>
+            )}
+
             <h2>Welcome back!</h2>
 
             {/* login form for existing users. */}
@@ -113,14 +133,9 @@ function Login() {
                 </div>
 
                 {/* Login form submit button. */}
-                {loginSuccess ? (
-                    // show success message after login.
-                    <p style={{ color: "green", fontSize: "18px", fontWeight: "600" }}>
-                        Login Successful!
-                    </p>
-                ) : (
-                    <button type="submit">Login</button>
-                )}
+                <button type="submit" disabled={loginSuccess || !!toastMessage}>{
+                    loginSuccess ? "Logging..." : "Login"
+                }</button>
             </form>
         </div>
     )
