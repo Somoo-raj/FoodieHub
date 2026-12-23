@@ -1,8 +1,10 @@
 const express = require("express");
 
 const bcrypt = require("bcryptjs");
-
+// import user model
 const User = require("./models/User");
+// import order model
+const Order = require("./models/Order");
 
 const jwt = require("jsonwebtoken");
 
@@ -252,6 +254,94 @@ app.put("/addresses", authMiddleware, async (req, res) => {
     console.log("Save Addresses Error:", error);
     res.status(500).json({
       message: "Failed to save addresses",
+    });
+  }
+});
+
+// save a new order in mongoDB.
+app.post("/orders", authMiddleware, async (req, res) => {
+  try {
+    const {
+      customer,
+      id,
+      deliveryType,
+      paymentMethod,
+      paymentStatus,
+      selectedUPIApp,
+      items,
+      total,
+      date,
+      status,
+    } = req.body;
+
+    // validate required order information.
+    if (
+      !Number.isFinite(Number(id)) ||
+      !deliveryType ||
+      !paymentMethod ||
+      !Array.isArray(items) ||
+      items.length === 0 ||
+      !Number.isFinite(Number(total)) ||
+      Number(total) < 0
+    ) {
+      return res.status(400).json({
+        message: "Invalid order details",
+      });
+    }
+
+    // prevent duplicate order IDs.
+    const existingOrder = await Order.findOne({ id });
+    if (existingOrder) {
+      return res.status(409).json({
+        message: "Order ID already exists",
+      });
+    }
+
+    // create order using the logged-in user's ID.
+    const newOrder = new Order({
+      id,
+      user: req.userId,
+      customer,
+      deliveryType,
+      paymentMethod,
+      paymentStatus,
+      selectedUPIApp,
+      items,
+      total: Number(total),
+      date,
+      status: status || "Placed",
+    });
+
+    await newOrder.save();
+
+    res.status(201).json({
+      message: "Order placed successfully",
+      order: newOrder,
+    });
+  } catch (error) {
+    console.log("Create Order Error:", error);
+
+    res.status(500).json({
+      message: "Failed to place order",
+    });
+  }
+});
+
+// fetch orders belonging to the logged-in user.
+app.get("/orders", authMiddleware, async (req, res) => {
+  try {
+    const orders = await Order.find({
+      user: req.userId,
+    }).sort({ createdAt: -1 });
+
+    res.status(200).json({
+      orders,
+    });
+  } catch (error) {
+    console.log("Fetch Orders Error:", error);
+
+    res.status(500).json({
+      message: "Failed to fetch order",
     });
   }
 });

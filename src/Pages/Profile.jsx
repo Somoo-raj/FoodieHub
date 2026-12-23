@@ -6,7 +6,7 @@ import "./Profile.css";
 
 function Profile() {
     const { user, login } = useContext(AuthContext);
-    const { orders, menuFoods } = useContext(CartContext);
+    const { orders, setOrders, menuFoods } = useContext(CartContext);
 
     const navigate = useNavigate();
     const location = useLocation();
@@ -67,6 +67,44 @@ function Profile() {
 
         if (user) {
             fetchAddresses();
+        }
+    }, [user]);
+
+    // fetch logged-in user's orders from MongoDB.
+    useEffect(() => {
+        async function fetchOrders() {
+            const token = localStorage.getItem("token");
+
+            if (!token) return;
+
+            try {
+                const response = await fetch(`${import.meta.env.VITE_API_URL}/orders`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                        },
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Failed to fetch orders");
+                }
+
+                // store database orders in shared CartContext.
+                // this setter will be added in the next step.
+                setOrders(
+                    Array.isArray(data.orders) ? data.orders : []
+                );
+
+            } catch (error) {
+                console.log("Fetch Orders Error:", error);
+            }
+        }
+
+        if (user) {
+            fetchOrders();
         }
     }, [user]);
 

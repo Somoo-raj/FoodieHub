@@ -40,6 +40,9 @@ function Checkout() {
     // Track whether the order has been successfully placed.
     const [orderPlaced, setOrderPlaced] = useState(false);
 
+    // prevent multiple order request while one is processing.
+    const [isPlacingOrder, setIsPlacingOrder] = useState(false);
+
     // Control visibility of the UPI application choices.
     const [showUPIApps, setShowUPIApps] = useState(false);
 
@@ -64,10 +67,28 @@ function Checkout() {
         handlePlaceOrder();
     }
 
-    // Create a new order, clear the cart, and display the success state.
-    const handlePlaceOrder = () => {
-        setOrders((prevOrders) => [
-            ...prevOrders, {
+    // save the order in MongoDB before clearing the cart.
+    const handlePlaceOrder = async () => {
+        // preven duplicate requests.
+        if (isPlacingOrder || isOrderPlaced) return;
+        if (paymentMethod === "UPI" && !selectedUPIApp) {
+            alert("Please select a UPI app");
+            return;
+        }
+
+        setIsPlacingOrder(true);
+
+        try {
+            // get the login token from browser storage.
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                alert("Please login before placing an order.");
+                return;
+            }
+
+            // prepare the order data for the backend.
+            const newOrder = {
                 id: Date.now(),
                 customer: submittedData,
                 deliveryType: deliveryType,
@@ -78,13 +99,45 @@ function Checkout() {
                 total: totalPrice,
                 date: new Date().toLocaleString(),
                 status: "Placed",
-            },
-        ]);
+            };
 
-        setOrderPlaced(true);
-        setIsOrderPlaced(true);
-        setCart([]);
-    }
+            // send the order to the backend.
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/orders`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`,
+                    },
+                    body: JSON.stringify(newOrder),
+                }
+            );
+
+            const data = await response.json();
+            // stop if the backend returns an error.
+            if (!response.ok) {
+                throw new Error(data.message || "Failed to place order");
+            }
+
+            // update react state only after successfull database save.
+            setOrders((prevOrders) => [
+                ...prevOrders,
+                data.order,
+            ]);
+
+            setOrderPlaced(true);
+            setIsOrderPlaced(true);
+            setCart([]);
+
+        } catch (error) {
+            console.log("Order Error:", error);
+            alert(error.message || "Something went wrong. Please try again.");
+
+        } finally {
+            setIsPlacingOrder(false);
+        }
+
+    };
 
     // Validate customer details and prepare them for payment and order creation.
     const handleSubmit = (e) => {
@@ -269,7 +322,7 @@ function Checkout() {
                             </div>
 
                             {selectedUPIApp && !isOrderPlaced && (
-                                <button type="button" className="pay-now-btn" onClick={handlePlaceOrder}>Pay Now</button>
+                                <button type="button" className="pay-now-btn" onClick={handlePlaceOrder} disabled={isPlacingOrder}>{isPlacingOrder ? "Processing..." : "Pay Now"}</button>
                             )}
 
                             {isOrderPlaced && (
@@ -370,7 +423,7 @@ function Checkout() {
 
                     <h3 className="summary-total">Total : ₹ {totalPrice}</h3>
                     {paymentMethod !== "UPI" && (
-                        <button className="place-order-btn" onClick={handlePayment}>Place Order</button>
+                        <button className="place-order-btn" onClick={handlePayment} disabled={isPlacingOrder}>{isPlacingOrder ? "Placing Order..." : "Place Order"}</button>
                     )}
                 </div>
             )}
