@@ -21,6 +21,10 @@ function OrderItemDetails() {
 
     const navigate = useNavigate();
 
+    const orderStages = ["Placed", "Preparing", "Ready", "Delivered"];
+
+    const currentStages = orderStages.indexOf(orders.status || "Placed");
+
     const order = orders.find((item) => String(item.id) === String(orderId));
 
     const food = isCartItem ? cart[Number(itemIndex)] : order?.items[Number(itemIndex)];
@@ -71,6 +75,17 @@ function OrderItemDetails() {
                             <dd>₹{food.price * food.quantity}</dd>
                         </div>
                     </dl>
+
+                    <div className="order-progress">
+                        {orderStages.map((stage, index) => (
+                            <div className="progress-step" key={stage}>
+                                <div className={`progress-circle ${index <= currentStages ? "active" : ""}`}>
+                                    {index + 1}
+                                </div>
+                                <span>{stage}</span>
+                            </div>
+                        ))}
+                    </div>
 
                     <button type="button" onClick={() => {
                         if (isAdmin) {
