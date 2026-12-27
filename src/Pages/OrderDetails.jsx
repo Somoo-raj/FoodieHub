@@ -1,3 +1,4 @@
+import { ClipboardCheck, ChefHat, PackageCheck, Bike } from "lucide-react";
 import { useContext } from "react";
 import { useParams } from "react-router-dom";
 import { CartContext } from "../context/CartContext";
@@ -18,6 +19,10 @@ function OrderDetails() {
 
     // Define the sequence used for order tracking.
     const statusSteps = ["Placed", "Preparing", "Ready", "Delivered"];
+
+    const stageIcons = [ClipboardCheck, ChefHat, PackageCheck, Bike];
+
+    const currentStages = statusSteps.indexOf(orders.status || "Placed");
 
     // Display a fallback when the requested order does not exist.
     if (!order) {
@@ -97,7 +102,12 @@ function OrderDetails() {
                         <div className="tracking-steps">
                             {statusSteps.map((step, index) => (
                                 <div key={step} className={index <= currentStep ? "step active" : "step"}>
-                                    <span>{index + 1}</span>
+                                    <div className={`progress-circle ${index <= currentStep ? "active" : ""}`}>
+                                        {(() => {
+                                            const StageIcon = stageIcons[index];
+                                            return <StageIcon size={22} />;
+                                        })()}
+                                    </div>
                                     <p>{step}</p>
                                 </div>
                             ))}

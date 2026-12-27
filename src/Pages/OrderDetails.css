@@ -153,25 +153,11 @@
 .step:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: 17px;
-  top: 45px;
-  height: 20px;
+  left: 20px;
+  top: 47px;
+  height: 15px;
   width: 2px;
   background: #555;
-}
-
-.step span {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #444;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  flex-shrink: 0;
-  transition: 0.3s ease;
 }
 
 .step p {
@@ -179,19 +165,13 @@
   margin: 0;
 }
 
-.step.active span {
-  background: green;
-  color: #111;
-  box-shadow: 0 0 12px rgba(0, 255, 0, 0.5);
-}
-
 .step.active p {
-  color: green;
+  color: #ff6b35;
   font-weight: bold;
 }
 
 .step.active:not(:last-child)::after {
-  background: green;
+  background: #ff6b35;
 }
 
 .payment-status {
@@ -204,6 +184,32 @@
   color: #ff8a32;
   font-weight: bold;
   font-size: 14px;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+}
+
+.progress-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #444;
+  color: white;
+  font-weight: bold;
+}
+
+.progress-circle.active {
+  background: #ff6b35;
 }
 
 @media (max-width: 600px) {
