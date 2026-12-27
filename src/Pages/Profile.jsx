@@ -331,7 +331,7 @@ function Profile() {
 
                             {activeSection === "Personal Information" && (
                                 <>
-                                    <h2>Personal Information</h2>
+                                    <h2><UserRound size={19} />Personal Information</h2>
 
                                     <div className="profile-info">
                                         <p>
@@ -379,7 +379,7 @@ function Profile() {
 
                             {activeSection === "Manage Addresses" && (
                                 <>
-                                    <h2>Manage Addresses</h2>
+                                    <h2><MapPin size={19} />Manage Addresses</h2>
 
                                     <button className="add-adress-btn" onClick={() => setShowAddressForm(true)}>+ Add New Address</button>
 
@@ -518,13 +518,13 @@ function Profile() {
                             )}
 
                             {activeSection === "Login & Security" && (
-                                <h2>Login & Security</h2>
+                                <h2><ShieldCheck size={19} />Login & Security</h2>
                             )}
 
                             {/* my orders section */}
                             {activeSection === "My Orders" && (
                                 <div className="my-orders">
-                                    <h2>My Orders</h2>
+                                    <h2><Package size={19} />My Orders</h2>
 
                                     {orders.length === 0 ? (
                                         <div className="empty-orders">
@@ -566,7 +566,7 @@ function Profile() {
                             )}
 
                             {activeSection === "Wishlist" && (
-                                <h2>Wishlist</h2>
+                                <h2><Heart size={19} />Wishlist</h2>
                             )}
 
                         </div>

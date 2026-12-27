@@ -108,8 +108,18 @@
 }
 
 .profile-content h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   color: #ff6b35;
   margin-bottom: 25px;
+}
+
+.profile-content svg {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
 }
 
 .profile-content h3 {
