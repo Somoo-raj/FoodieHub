@@ -37,6 +37,7 @@ const orderSchema = new mongoose.Schema(
         name: String,
         image: String,
         quantity: Number,
+        price: Number,
       },
     ],
     total: {
