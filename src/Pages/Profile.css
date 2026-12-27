@@ -119,6 +119,7 @@
 .profile-content svg {
   width: 23px;
   height: 23px;
+  padding-bottom: 3px;
   flex-shrink: 0;
 }
 

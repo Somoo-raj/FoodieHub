@@ -85,7 +85,7 @@
   box-sizing: border-box;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
   .nav {
     position: relative;
     display: flex;
@@ -98,7 +98,7 @@
 
   .nav-brand {
     order: 1;
-    font-size: 27px;
+    font-size: 29px;
     padding: 8px 10px;
   }
 
