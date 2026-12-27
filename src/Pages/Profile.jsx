@@ -1,3 +1,4 @@
+import { UserRound, MapPin, ShieldCheck, Package, Heart, ShoppingBag, MapPinned } from "lucide-react";
 import { useContext, useState, useEffect } from "react";
 import { CartContext } from "../context/CartContext";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -290,11 +291,11 @@ function Profile() {
                         <h2>My Account</h2>
 
                         <div className="profile-menu">
-                            <button className={activeSection === "Personal Information" ? "active" : ""} onClick={() => handleSectionChange("Personal Information")}>Personal Information</button>
-                            <button className={activeSection === "Manage Addresses" ? "active" : ""} onClick={() => handleSectionChange("Manage Addresses")}>Manage Addresses</button>
-                            <button className={activeSection === "Login & Security" ? "active" : ""} onClick={() => handleSectionChange("Login & Security")}>Login & Security</button>
-                            <button className={activeSection === "My Orders" ? "active" : ""} onClick={() => handleSectionChange("My Orders")}>My Orders</button>
-                            <button className={activeSection === "Wishlist" ? "active" : ""} onClick={() => handleSectionChange("Wishlist")}>Wishlist</button>
+                            <button className={activeSection === "Personal Information" ? "active" : ""} onClick={() => handleSectionChange("Personal Information")}><UserRound size={19} />Personal Information</button>
+                            <button className={activeSection === "Manage Addresses" ? "active" : ""} onClick={() => handleSectionChange("Manage Addresses")}><MapPin size={19} />Manage Addresses</button>
+                            <button className={activeSection === "Login & Security" ? "active" : ""} onClick={() => handleSectionChange("Login & Security")}><ShieldCheck size={19} />Login & Security</button>
+                            <button className={activeSection === "My Orders" ? "active" : ""} onClick={() => handleSectionChange("My Orders")}><Package size={19} />My Orders</button>
+                            <button className={activeSection === "Wishlist" ? "active" : ""} onClick={() => handleSectionChange("Wishlist")}><Heart size={19} />Wishlist</button>
                         </div>
                     </div>
 

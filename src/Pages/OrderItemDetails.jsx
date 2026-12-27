@@ -1,3 +1,4 @@
+import { ClipboardCheck, ChefHat, PackageCheck, Bike } from "lucide-react";
 import { useContext } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { CartContext } from "../context/CartContext";
@@ -22,6 +23,8 @@ function OrderItemDetails() {
     const navigate = useNavigate();
 
     const orderStages = ["Placed", "Preparing", "Ready", "Delivered"];
+
+    const stageIcons = [ClipboardCheck, ChefHat, PackageCheck, Bike];
 
     const currentStages = orderStages.indexOf(orders.status || "Placed");
 
@@ -76,16 +79,21 @@ function OrderItemDetails() {
                         </div>
                     </dl>
 
-                    <div className="order-progress">
-                        {orderStages.map((stage, index) => (
-                            <div className="progress-step" key={stage}>
-                                <div className={`progress-circle ${index <= currentStages ? "active" : ""}`}>
-                                    {index + 1}
+                    {!isAdmin && (
+                        <div className="order-progress">
+                            {orderStages.map((stage, index) => (
+                                <div className="progress-step" key={stage}>
+                                    <div className={`progress-circle ${index <= currentStages ? "active" : ""}`}>
+                                        {(() => {
+                                            const StageIcon = stageIcons[index];
+                                            return <StageIcon size={22} />;
+                                        })()}
+                                    </div>
+                                    <span>{stage}</span>
                                 </div>
-                                <span>{stage}</span>
-                            </div>
-                        ))}
-                    </div>
+                            ))}
+                        </div>
+                    )}
 
                     <button type="button" onClick={() => {
                         if (isAdmin) {

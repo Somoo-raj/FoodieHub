@@ -1,8 +1,9 @@
-import { UserRound } from "lucide-react";
+import { UserRound, ChefHat } from "lucide-react";
 import { useContext, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { CartContext } from "../context/CartContext";
 import { NavLink, useNavigate } from "react-router-dom"
+import YumOraLogo from "./YumOraLogo";
 import "./Navbar.css";
 
 function Navbar() {
@@ -36,7 +37,7 @@ function Navbar() {
 
     return (
         <nav className="nav">
-            <h2 className="nav-brand">Yum<span>Ora</span></h2>
+            <h2 className="nav-brand"><YumOraLogo /><span>Ora</span></h2>
             {/* Toggle the mobile menu icon and visibility state. */}
             <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "✘" : "☰"}</button>
             {/* Render navigation links and show the current cart item count. */}
